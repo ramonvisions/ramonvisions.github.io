@@ -7,7 +7,7 @@
   const slides = $$(".hero [data-slide]"), dots = $$(".hero__dots button");
   if (slides.length > 1) {
     let i = 0, timer;
-    const show = (n) => { i = n; slides.forEach((s, k) => s.classList.toggle("on", k === n)); dots.forEach((d, k) => d.classList.toggle("on", k === n)); };
+    const show = (n) => { if (document.querySelector(".intro.is-frozen")) return; i = n; slides.forEach((s, k) => s.classList.toggle("on", k === n)); dots.forEach((d, k) => d.classList.toggle("on", k === n)); };
     const start = () => { clearInterval(timer); timer = setInterval(() => show((i + 1) % slides.length), 5000); };
     dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.go); start(); }));
     start();
