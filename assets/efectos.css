@@ -311,3 +311,8 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 .about--c .sign{align-items:center}
 /* firma en el color de acento */
 .intro__sig,.intro-wrap .signature{color:#d2ff02}
+/* tira de fotos: el fondo oscuro de Sobre mí se funde con el de la página */
+:root{--page:#eee}
+@media(prefers-color-scheme:dark){:root{--page:#1c1c1c}}
+.about--c{padding-bottom:clamp(40px,8vh,90px)}
+.intro-wrap::after{content:"";display:block;height:clamp(140px,26vh,280px);background:linear-gradient(180deg,#131313 0,var(--page) 100%)}
