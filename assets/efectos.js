@@ -173,10 +173,49 @@
 
   /* ---- scroll: portada, línea de tiempo, pie ---- */
   const hero = $(".hero"), big = $(".ftr__big"), ftr = $(".ftr");
+
+  /* ---- intro (como landonorris.com): portadas que se encogen desde el centro, firma que se dibuja,
+         textos en marquesina por detrás y bloque de texto centrado que se ilumina al leerlo ---- */
+  const intro = $(".intro"), sig = intro && $(".intro__sig", intro), mqs = $$(".mq", intro || document);
+  const SIGW = [0, .61, .83, 1], sigP = [];
+  if (sig && !reduce) {
+    sig.innerHTML = `<svg viewBox="-20 -20 1040 980" aria-hidden="true">${TR.map((d) => `<path d="${d}" pathLength="1" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>`).join("")}</svg>`;
+    sigP.push(...$$("path", sig));
+  }
+  const measureMq = () => mqs.forEach((m) => { m._w = $(".mq__t", m).scrollWidth / 3; });
+  measureMq(); addEventListener("resize", measureMq);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureMq(); req(); });
+  const aboutT = $(".about--c .big"), aboutW = [];
+  if (aboutT && !reduce) {
+    const walk = (n) => [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const parts = c.textContent.split(/(\s+)/), fr = document.createDocumentFragment();
+        parts.forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) fr.append(t); else { const sp = document.createElement("span"); sp.className = "w"; sp.textContent = t; aboutW.push(sp); fr.append(sp); } });
+        c.replaceWith(fr);
+      } else if (c.nodeType === 1) walk(c);
+    });
+    walk(aboutT);
+  }
   let tick = false;
   const onScroll = () => {
     tick = false; const vh = innerHeight;
-    if (hero && !reduce && innerWidth >= 810) hero.style.setProperty("--p", clamp(scrollY / (vh * .8)).toFixed(3));
+    if (intro && !reduce && root.classList.contains("js")) {
+      const top = intro.getBoundingClientRect().top, range = Math.max(1, intro.offsetHeight - vh);
+      const sc = clamp(-top / range), dx = Math.max(0, -top), k = 1 - Math.pow(1 - clamp(sc / .42), 3);
+      const to = innerWidth < 810 ? .5 : .34, f = 1 - (1 - to) * k;
+      intro.style.setProperty("--sc", f.toFixed(4));
+      intro.style.setProperty("--rad", (18 * k / f).toFixed(1) + "px");
+      intro.style.setProperty("--ui", clamp(1 - k * 3.2).toFixed(3));
+      intro.style.setProperty("--mq", clamp((sc - .06) / .22).toFixed(3));
+      intro.classList.toggle("is-small", k > .35);
+      mqs.forEach((m) => m.style.setProperty("--mx", (+m.dataset.mq < 0 ? -dx * .5 : -m._w + dx * .5).toFixed(1) + "px"));
+      const q = clamp((sc - .4) / .38);
+      sigP.forEach((pa, i) => { const a = SIGW[i], b = SIGW[i + 1], v = clamp((q - a) / (b - a)); pa.style.strokeDashoffset = (1 - v).toFixed(4); pa.style.opacity = v > 0 ? 1 : 0; });
+    }
+    if (aboutW.length) {
+      const r = aboutT.getBoundingClientRect(), pr = clamp((vh * .82 - r.top) / (r.height + vh * .3)), n = aboutW.length;
+      aboutW.forEach((w, i) => { w.style.opacity = (.2 + .8 * clamp(pr / .6 * (n + 3) - i)).toFixed(2); });
+    }
     tls.forEach(({ el, its }) => {
       const r = el.getBoundingClientRect(), mark = vh * .62;
       el.style.setProperty("--tl", clamp((mark - r.top) / r.height).toFixed(3));
