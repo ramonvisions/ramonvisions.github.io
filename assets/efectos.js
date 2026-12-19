@@ -186,6 +186,17 @@
   measureMq(); addEventListener("resize", measureMq);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureMq(); req(); });
   const aboutT = $(".about--c .big"), aboutW = [];
+  const uls = [];
+  document.querySelectorAll(".about--c .big").forEach((p) => {
+    ["ramonvisions", "Fotografía y Creación Audiovisual", "identidad documental", "iluminación de un set"].forEach((ph) => {
+      const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) {
+        const i = n.textContent.indexOf(ph); if (i < 0) continue;
+        const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + ph.length);
+        const sp = document.createElement("span"); sp.className = "ul"; if (reduce) sp.style.setProperty("--u", 1); rg.surroundContents(sp); uls.push(sp); break;
+      }
+    });
+  });
   if (aboutT && !reduce) {
     const walk = (n) => [...n.childNodes].forEach((c) => {
       if (c.nodeType === 3) {
@@ -220,6 +231,7 @@
       const r = aboutT.getBoundingClientRect(), pr = clamp((vh * .82 - r.top) / (r.height + vh * .3)), n = aboutW.length;
       aboutW.forEach((w, i) => { w.style.opacity = (.2 + .8 * clamp(pr / .6 * (n + 3) - i)).toFixed(2); });
     }
+    if (!reduce) uls.forEach((u) => { const t = u.getBoundingClientRect().top; u.style.setProperty("--u", clamp((vh * .8 - t) / (vh * .22)).toFixed(3)); });
     tls.forEach(({ el, its }) => {
       const r = el.getBoundingClientRect(), mark = vh * .62;
       el.style.setProperty("--tl", clamp((mark - r.top) / r.height).toFixed(3));
