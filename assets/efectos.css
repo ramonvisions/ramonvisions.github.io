@@ -205,3 +205,9 @@ p{text-wrap:pretty}
 .it p{line-height:1.4}
 .faq summary{font-size:18px;line-height:1.35;letter-spacing:-.015em}
 .faq details p{line-height:1.55}
+
+/* Trabajos por tipo */
+.wk{margin-top:clamp(48px,7vw,88px)}.wk+.wk{margin-top:clamp(56px,8vw,104px)}
+.wk__h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.wk__h .slash{margin:0}.wk__l{display:flex;gap:8px;flex-wrap:wrap}.wk__l .chip{justify-self:auto}
+.wk .grid{margin-top:20px}
