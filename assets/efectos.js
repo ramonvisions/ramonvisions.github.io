@@ -105,7 +105,7 @@
     let full = "", tA, tB, tC, count = -1, size = 0;
     if (h2) {
       full = h2.dataset.type || h2.textContent.trim(); h2.removeAttribute("data-type");
-      h2.setAttribute("aria-label", full); h2.setAttribute("role", "text"); h2.textContent = "";
+      h2.setAttribute("aria-label", full); h2.textContent = "";
       const wrap = document.createElement("span"); wrap.setAttribute("aria-hidden", "true"); wrap.className = "tw";
       tA = document.createTextNode(""); tB = document.createElement("span"); tB.className = "tw__b"; tC = document.createElement("span"); tC.className = "tw__r";
       wrap.append(tA, tB, tC); h2.append(wrap);
