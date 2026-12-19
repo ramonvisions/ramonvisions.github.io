@@ -312,7 +312,7 @@ void main(){
     if (!dots || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     var cv = document.createElement("canvas"); cv.className = "dots-fx"; cv.setAttribute("aria-hidden", "true");
     dots.after(cv); var cx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
-    var S = 24, O = 12, R = 190, dark = matchMedia("(prefers-color-scheme: dark)");
+    var S = 24, O = 12, R = 150, dark = matchMedia("(prefers-color-scheme: dark)");
     var m = { x: -999, y: -999, tx: -999, ty: -999, a: 0, ta: 0 }, rip = [], run = false, last = 0;
     function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener("resize", size);
@@ -328,14 +328,14 @@ void main(){
       for (var i = rip.length - 1; i >= 0; i--) { rip[i].t += dt; if (rip[i].t > 1.1) rip.splice(i, 1); }
       cx.clearRect(0, 0, W, H);
       var col = dark.matches ? "255,255,255" : "19,19,19";
-      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + (.05 * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
+      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + (.025 * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
       cx.fillStyle = halo; cx.fillRect(m.x - R * 1.2, m.y - R * 1.2, R * 2.4, R * 2.4);
       var x0 = Math.max(0, Math.floor((m.x - R - O) / S)), x1 = Math.ceil((m.x + R - O) / S), y0 = Math.max(0, Math.floor((m.y - R - O) / S)), y1 = Math.ceil((m.y + R - O) / S);
       if (m.a > .01) for (var gy = y0; gy <= y1; gy++) for (var gx = x0; gx <= x1; gx++) {
         var px = O + gx * S, py = O + gy * S, dx = px - m.x, dy = py - m.y, d = Math.sqrt(dx * dx + dy * dy);
         var t = 0, ox = 0, oy = 0, r = 1, al = 0;
-        if (d < R) { t = 1 - d / R; t = t * t * (3 - 2 * t); var f = t * t * 15 / (d || 1); ox = dx * f; oy = dy * f; r = 1 + 2.4 * t; al = (.12 + .72 * t) * m.a; }
-        for (var q = 0; q < rip.length; q++) { var rd = Math.abs(Math.sqrt((px - rip[q].x) * (px - rip[q].x) + (py - rip[q].y) * (py - rip[q].y)) - rip[q].t * 420); if (rd < 34) { var w = (1 - rd / 34) * (1 - rip[q].t / 1.1); r += 2.6 * w; al = Math.max(al, .85 * w); } }
+        if (d < R) { t = 1 - d / R; t = t * t * (3 - 2 * t); var f = t * t * 9 / (d || 1); ox = dx * f; oy = dy * f; r = 1 + 1.3 * t; al = (.06 + .36 * t) * m.a; }
+        for (var q = 0; q < rip.length; q++) { var rd = Math.abs(Math.sqrt((px - rip[q].x) * (px - rip[q].x) + (py - rip[q].y) * (py - rip[q].y)) - rip[q].t * 420); if (rd < 34) { var w = (1 - rd / 34) * (1 - rip[q].t / 1.1); r += 1.6 * w; al = Math.max(al, .5 * w); } }
         if (al < .02) continue;
         cx.fillStyle = "rgba(" + col + "," + Math.min(al, .9).toFixed(3) + ")"; cx.beginPath(); cx.arc(px + ox, py + oy, r, 0, 6.2832); cx.fill();
       }
