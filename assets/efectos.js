@@ -213,22 +213,31 @@
   });
   if (fotos.length) {
     const v = document.createElement("div"); v.id = "rv-visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Visor de fotos");
-    v.innerHTML = `<div class="c"><img alt=""><div class="pn"><b>Cámara</b><span data-c></span><b>Objetivo</b><span data-o></span><b>Lugar</b><span data-l></span></div></div><button class="x" aria-label="Cerrar">✕</button><button class="p" aria-label="Anterior">‹</button><button class="n" aria-label="Siguiente">›</button><div class="ct"></div>`;
+    v.innerHTML = `<div class="c"><img alt=""><div class="pn"><b>Cámara</b><span data-c></span><b>Objetivo</b><span data-o></span><b>Lugar</b><span data-l></span></div></div><button class="x" aria-label="Cerrar">✕</button><a class="dl" download aria-label="Descargar foto" title="Descargar foto" href="#"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="p" aria-label="Foto anterior">‹</button><button class="n" aria-label="Foto siguiente">›</button><div class="ct"></div><div class="hint" aria-hidden="true"><span class="hint__a">‹</span> Desliza para pasar de foto <span class="hint__a">›</span></div><div class="thx" role="status" aria-live="polite">¡Gracias por descargarla! Si la subes, etiquétame en <a href="https://www.instagram.com/ramonvisions/" target="_blank" rel="noopener">@ramonvisions</a> 🧡</div>`;
     document.body.appendChild(v);
     if (DATOS) { v.classList.add("has-info"); $("[data-c]", v).textContent = DATOS.camara; $("[data-o]", v).textContent = DATOS.objetivo; $("[data-l]", v).textContent = DATOS.lugar; }
-    const im = $("img", v), ct = $(".ct", v); let cur = 0, open = false;
+    const im = $("img", v), ct = $(".ct", v), dl = $(".dl", v), hint = $(".hint", v), thx = $(".thx", v); let cur = 0, open = false, hT, tT;
+    const slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "foto";
     const pon = (i, dir = 0) => {
       cur = (i + fotos.length) % fotos.length; const src = $("img", fotos[cur]); ct.textContent = `${cur + 1} / ${fotos.length}`;
-      const set = () => { im.src = src.currentSrc || src.src; im.alt = src.alt; im.classList.remove("sale"); };
+      const u = src.currentSrc || src.src; dl.href = u; dl.setAttribute("download", `ramonvisions-${slug}-${String(cur + 1).padStart(2, "0")}.${(u.match(/\.(jpe?g|png|webp)(\?|$)/i) || [, "jpg"])[1].toLowerCase()}`);
+      const set = () => { im.src = u; im.alt = src.alt; im.classList.remove("sale"); };
       if (dir && !reduce) { im.style.setProperty("--dir", -dir * 40 + "px"); im.classList.add("sale"); setTimeout(set, 180); } else set();
     };
-    const abrir = function(i) { open = true; pon(i); v.classList.add("on"); root.style.overflow = "hidden"; $(".x", v).focus(); }
-    const cerrar = () => { open = false; v.classList.remove("on"); root.style.overflow = ""; };
-    $(".x", v).onclick = cerrar; $(".p", v).onclick = () => pon(cur - 1, -1); $(".n", v).onclick = () => pon(cur + 1, 1);
+    const marca = () => { try { sessionStorage.setItem("rv-sw", "1"); } catch (e) {} hint.classList.remove("on"); clearTimeout(hT); };
+    const ir = (d) => { marca(); pon(cur + d, d); };
+    const abrir = function (i) {
+      open = true; pon(i); v.classList.add("on"); root.style.overflow = "hidden"; $(".x", v).focus({ preventScroll: true });
+      let visto = false; try { visto = !!sessionStorage.getItem("rv-sw"); } catch (e) {}
+      if (!visto) { clearTimeout(hT); hT = setTimeout(() => { if (!open) return; hint.classList.add("on"); hT = setTimeout(() => hint.classList.remove("on"), 3200); }, 700); }
+    };
+    const cerrar = () => { open = false; v.classList.remove("on"); root.style.overflow = ""; hint.classList.remove("on"); thx.classList.remove("on"); clearTimeout(hT); clearTimeout(tT); };
+    $(".x", v).onclick = cerrar; $(".p", v).onclick = () => ir(-1); $(".n", v).onclick = () => ir(1);
+    dl.addEventListener("click", () => { clearTimeout(tT); tT = setTimeout(() => { thx.classList.add("on"); tT = setTimeout(() => thx.classList.remove("on"), 7000); }, 600); });
     v.addEventListener("click", (e) => { if (e.target === v || e.target.classList.contains("c")) cerrar(); });
-    addEventListener("keydown", (e) => { if (!open) return; if (e.key === "Escape") cerrar(); else if (e.key === "ArrowLeft") pon(cur - 1, -1); else if (e.key === "ArrowRight") pon(cur + 1, 1); });
+    addEventListener("keydown", (e) => { if (!open) return; if (e.key === "Escape") cerrar(); else if (e.key === "ArrowLeft") ir(-1); else if (e.key === "ArrowRight") ir(1); });
     let tx = null; v.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-    v.addEventListener("touchend", (e) => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) pon(cur + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
+    v.addEventListener("touchend", (e) => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) ir(d < 0 ? 1 : -1); });
     window.abrir = abrir;
   }
 
