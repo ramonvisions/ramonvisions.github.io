@@ -306,3 +306,6 @@ html.js .intro__sig{display:block}
 /* menos hueco entre la foto encogida y Sobre mí */
 .about--c{padding-top:clamp(56px,12vh,140px)}
 @media(max-width:809px){.about--c{padding-top:32px;margin-top:-8vh;margin-top:-8svh}}
+/* portada: se queda congelada y se pasa a blanco y negro al bajar; firma y botón centrados */
+html.js .intro .hero{filter:grayscale(var(--bw,0))}
+.about--c .sign{align-items:center}
