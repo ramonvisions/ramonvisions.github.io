@@ -96,3 +96,5 @@ figcaption{font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric
  .ftr__cols{gap:40px}.sign{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:809px){.nav{visibility:hidden;transition:none}.nav-open .nav{visibility:visible}.ready .nav{transition:transform .4s,visibility 0s .4s}.ready .nav-open .nav{transition:transform .4s}}
