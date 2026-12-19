@@ -5,9 +5,15 @@
   burger?.addEventListener("click", () => { const o = document.body.classList.toggle("nav-open"); burger.setAttribute("aria-expanded", o); });
   // volver arriba
   $("[data-top]")?.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); });
-  // portada: diapositivas
-  const slides = $$(".hero .slide");
-  if (slides.length > 1) { let i = 0; setInterval(() => { slides[i].classList.remove("on"); i = (i + 1) % slides.length; slides[i].classList.add("on"); }, 5000); }
+  // portada: diapositivas (fondo, título y botón cambian juntos)
+  const slides = $$(".hero [data-slide]"), dots = $$(".hero__dots button");
+  if (slides.length > 1) {
+    let i = 0, timer;
+    const show = (n) => { i = n; slides.forEach((s, k) => s.classList.toggle("on", k === n)); dots.forEach((d, k) => d.classList.toggle("on", k === n)); };
+    const start = () => { clearInterval(timer); timer = setInterval(() => show((i + 1) % slides.length), 5000); };
+    dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.go); start(); }));
+    start();
+  }
   // reloj local (Europe/Madrid)
   const clock = $("[data-clock] b");
   if (clock) { const f = () => clock.textContent = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(new Date()); f(); setInterval(f, 20000); }
