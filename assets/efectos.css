@@ -316,3 +316,8 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 @media(prefers-color-scheme:dark){:root{--page:#1c1c1c}}
 .about--c{padding-bottom:clamp(40px,8vh,90px)}
 .intro-wrap::after{content:"";display:block;height:clamp(140px,26vh,280px);background:linear-gradient(180deg,#131313 0,var(--page) 100%)}
+/* color de acento: puntos de la portada, cursor de la tira de fotos y selección de texto */
+.hero__dots button.on::after{background:#d2ff02}
+::selection{background:#d2ff02;color:#131313}
+.tw__c{background:#d2ff02;box-shadow:0 0 0 1px rgba(19,19,19,.55)}
+@media(prefers-color-scheme:dark){.tw__c{box-shadow:none}}
