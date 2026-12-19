@@ -14,7 +14,7 @@
     let flag = false; try { flag = !!sessionStorage.getItem("rv-tr"); sessionStorage.removeItem("rv-tr"); } catch {}
     if (!flag || reduce) { root.classList.remove("rv-cov"); return; }
     const c = mkCortina(); c.classList.add("cov"); root.classList.remove("rv-cov");
-    setTimeout(() => { c.classList.remove("cov"); void c.offsetWidth; c.classList.add("out"); setTimeout(() => c.remove(), 1000); cortina = null; }, 900);
+    setTimeout(() => { void c.offsetWidth; c.classList.add("out"); setTimeout(() => c.remove(), 1000); cortina = null; }, 900);
   };
   if (!reduce) {
     document.addEventListener("click", (e) => {
