@@ -93,3 +93,11 @@ background:linear-gradient(#fff,#fff) 0 0/22px 2px,linear-gradient(#fff,#fff) 0 
 #rv-cortina.out{transform:translateY(-101%);transition:transform .75s cubic-bezier(.76,0,.24,1)}
 html.rv-cov::after{content:"";position:fixed;inset:0;background:#131313 url(logo-blanco.png) center/clamp(170px,30vw,300px) auto no-repeat;z-index:2147482999}
 @media(prefers-reduced-motion:reduce){.hdr{animation:none}html.rv-cov::after{display:none}.hero{transform:none!important;border-radius:0!important;opacity:1!important}.ftr__big{transform:none;opacity:1}.items.tl .it{opacity:1;transform:none}}
+
+/* exposición: una columna, foto y su pareja en la galería (hover) */
+.expo{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,4vw,56px);margin-top:48px}
+.expo figure{position:relative;margin:0;width:100%;max-width:600px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#d8d8d8;cursor:pointer;outline-offset:4px}
+.expo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.expo .expo__alt{opacity:0;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
+@media(hover:hover) and (pointer:fine){.expo figure:hover .expo__alt{opacity:1}}
+.expo figure:focus-visible .expo__alt,.expo figure.alt .expo__alt{opacity:1}
