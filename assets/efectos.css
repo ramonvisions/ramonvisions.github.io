@@ -151,3 +151,5 @@ html{background:var(--bg)}
 .tw__c{display:inline-block;width:.06em;height:.92em;margin:0 -.1em 0 .04em;vertical-align:-.1em;background:currentColor;animation:rvBlink 1s steps(1) infinite}
 @keyframes rvBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.tw__c{animation:none}}
+
+#rv-cortina .topo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
