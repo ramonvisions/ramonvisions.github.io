@@ -211,3 +211,19 @@ p{text-wrap:pretty}
 .wk__h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .wk__h .slash{margin:0}.wk__l{display:flex;gap:8px;flex-wrap:wrap}.wk__l .chip{justify-self:auto}
 .wk .grid{margin-top:20px}
+
+/* inicio: bloque único de trabajos por tipo */
+.wk--sub{margin-top:clamp(40px,6vw,72px)}
+.wk__t{margin:0;font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-.02em}
+.worksHead + .wk--sub{margin-top:36px}
+/* inicio en móvil: tira de fotos que se desliza con el dedo */
+@media(max-width:809.98px){
+  .mosaic{display:flex;flex-direction:column;padding:8px 0 64px}
+  .mosaic .mosaic__t{order:-1;position:static;height:auto;margin:0 0 28px;padding:0 20px;display:block;text-align:left;font-size:clamp(32px,9.5vw,46px)!important;line-height:1.05;letter-spacing:-.04em}
+  .mosaic .tw__c{display:none}
+  .mos__mask{-webkit-mask-image:none;mask-image:none;opacity:1!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mos__mask::-webkit-scrollbar{display:none}
+  .mos__strip{width:max-content;margin-left:0;gap:12px;transform:none!important}
+  .mos__col{display:contents}
+  .mosaic .mos__col img{flex:none;width:72vw;max-width:300px;aspect-ratio:3/4;border-radius:12px;scroll-snap-align:center;transform:none!important}
+}
