@@ -156,3 +156,25 @@ html{background:var(--bg)}
 
 .form__st{margin:0;font-size:15px;min-height:1.4em;color:var(--muted)}.form__st.ok{color:#1f8a4c}.form__st.err{color:#c0392b}.form__st a{text-decoration:underline}
 .form .btn[disabled]{opacity:.6;cursor:progress}
+
+/* ---- álbumes: estructura de Framer ---- */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;margin-top:36px}
+@media(max-width:1199.98px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:809.98px){.grid{grid-template-columns:1fr}}
+.card{border-radius:16px}
+.card__in{aspect-ratio:1.31;border-radius:8px;background:var(--card)}
+.card__in img{filter:grayscale(1);opacity:.4;transition:filter .9s cubic-bezier(.2,.7,.2,1),opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.card__in::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%);opacity:0;transition:opacity .6s}
+.card__t{color:var(--ink);transition:color .6s}.card__t small{display:none}
+.card:hover .card__in img,.card.rv-c0:hover .card__in img{filter:none;opacity:1;transform:scale(1.1);transition-duration:.9s}
+.card:hover .card__in::after{opacity:1}
+.card:hover .card__t{color:#f4f4f4}
+@media(hover:none){.card__in img{filter:none;opacity:1}.card__in::after{opacity:1}.card__t{color:#f4f4f4}}
+/* páginas de álbum: cuadrícula 3:4 */
+.masonry{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.masonry figure{margin:0;break-inside:auto}
+.masonry img{aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}
+.masonry figure.rvf{overflow:visible;border-radius:16px}
+.masonry figcaption{display:none}
+@media(max-width:1199.98px){.masonry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:809.98px){.masonry{gap:24px 8px}.masonry figcaption{display:block;margin-top:8px}.rvf::before,.rvf::after,.rvf .ov{display:none}}
