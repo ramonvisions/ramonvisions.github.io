@@ -264,3 +264,6 @@ p{text-wrap:pretty}
 /* botones con icono */
 .btn--i{display:inline-flex;align-items:center;gap:10px}
 .btn--i .btn__i{flex:none}
+
+/* malla de puntos con ratón */
+.dots-fx{position:fixed;inset:0;pointer-events:none;z-index:0}
