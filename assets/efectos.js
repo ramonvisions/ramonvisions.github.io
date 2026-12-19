@@ -304,3 +304,42 @@ void main(){
   add({ rel: "icon", href: "/assets/icono-oscuro.png", type: "image/png", media: "(prefers-color-scheme: light)" });
   add({ rel: "icon", href: "/assets/icono-claro.png", type: "image/png", media: "(prefers-color-scheme: dark)" });
   add({ rel: "apple-touch-icon", href: "/assets/apple-touch-icon.png" }); } catch (e) {} })();
+
+/* malla de puntos que reacciona al ratón (escritorio) */
+;(function () {
+  try {
+    var dots = document.querySelector(".dots");
+    if (!dots || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var cv = document.createElement("canvas"); cv.className = "dots-fx"; cv.setAttribute("aria-hidden", "true");
+    dots.after(cv); var cx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
+    var S = 24, O = 12, R = 190, dark = matchMedia("(prefers-color-scheme: dark)");
+    var m = { x: -999, y: -999, tx: -999, ty: -999, a: 0, ta: 0 }, rip = [], run = false, last = 0;
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener("resize", size);
+    function go() { if (!run) { run = true; last = performance.now(); requestAnimationFrame(tick); } }
+    addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; m.tx = e.clientX; m.ty = e.clientY; m.ta = 1; if (m.a < .02) { m.x = m.tx; m.y = m.ty; } go(); }, { passive: true });
+    document.addEventListener("pointerleave", function () { m.ta = 0; go(); });
+    addEventListener("blur", function () { m.ta = 0; go(); });
+    addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") return; rip.push({ x: e.clientX, y: e.clientY, t: 0 }); go(); });
+    function tick(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      var k = 1 - Math.pow(.0009, dt);
+      m.x += (m.tx - m.x) * k; m.y += (m.ty - m.y) * k; m.a += (m.ta - m.a) * (1 - Math.pow(m.ta ? .002 : .02, dt));
+      for (var i = rip.length - 1; i >= 0; i--) { rip[i].t += dt; if (rip[i].t > 1.1) rip.splice(i, 1); }
+      cx.clearRect(0, 0, W, H);
+      var col = dark.matches ? "255,255,255" : "19,19,19";
+      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + (.05 * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
+      cx.fillStyle = halo; cx.fillRect(m.x - R * 1.2, m.y - R * 1.2, R * 2.4, R * 2.4);
+      var x0 = Math.max(0, Math.floor((m.x - R - O) / S)), x1 = Math.ceil((m.x + R - O) / S), y0 = Math.max(0, Math.floor((m.y - R - O) / S)), y1 = Math.ceil((m.y + R - O) / S);
+      if (m.a > .01) for (var gy = y0; gy <= y1; gy++) for (var gx = x0; gx <= x1; gx++) {
+        var px = O + gx * S, py = O + gy * S, dx = px - m.x, dy = py - m.y, d = Math.sqrt(dx * dx + dy * dy);
+        var t = 0, ox = 0, oy = 0, r = 1, al = 0;
+        if (d < R) { t = 1 - d / R; t = t * t * (3 - 2 * t); var f = t * t * 15 / (d || 1); ox = dx * f; oy = dy * f; r = 1 + 2.4 * t; al = (.12 + .72 * t) * m.a; }
+        for (var q = 0; q < rip.length; q++) { var rd = Math.abs(Math.sqrt((px - rip[q].x) * (px - rip[q].x) + (py - rip[q].y) * (py - rip[q].y)) - rip[q].t * 420); if (rd < 34) { var w = (1 - rd / 34) * (1 - rip[q].t / 1.1); r += 2.6 * w; al = Math.max(al, .85 * w); } }
+        if (al < .02) continue;
+        cx.fillStyle = "rgba(" + col + "," + Math.min(al, .9).toFixed(3) + ")"; cx.beginPath(); cx.arc(px + ox, py + oy, r, 0, 6.2832); cx.fill();
+      }
+      if (m.a > .01 || m.ta || rip.length) requestAnimationFrame(tick); else { run = false; cx.clearRect(0, 0, W, H); }
+    }
+  } catch (e) {}
+})();
