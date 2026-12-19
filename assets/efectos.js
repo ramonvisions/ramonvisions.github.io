@@ -7,6 +7,9 @@
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const same = (u) => { try { return new URL(u, location.href).origin === location.origin; } catch { return false; } };
 
+  /* modo oscuro: avisa al navegador (barra del móvil, controles) */
+  [["color-scheme", "light dark"], ["theme-color", "#eeeeee", "(prefers-color-scheme: light)"], ["theme-color", "#1c1c1c", "(prefers-color-scheme: dark)"]].forEach(([n, c, m]) => { const e = document.createElement("meta"); e.name = n; e.content = c; if (m) e.media = m; document.head.appendChild(e); });
+
   /* ---- cortina de página ---- */
   let cortina;
   const mkCortina = () => { if (cortina) return cortina; cortina = document.createElement("div"); cortina.id = "rv-cortina"; cortina.setAttribute("aria-hidden", "true"); cortina.innerHTML = `<img src="${BASE}/assets/logo-blanco.png" alt="">`; document.body.appendChild(cortina); return cortina; };
@@ -59,7 +62,7 @@
   $$(".signature").forEach((s) => {
     const label = s.textContent.trim();
     s.setAttribute("role", "img"); s.setAttribute("aria-label", label || "Firma");
-    s.innerHTML = `<svg viewBox="-20 -20 1040 980" aria-hidden="true">${TR.map((d) => `<path d="${d}" pathLength="1" fill="none" stroke="#131313" stroke-width="${reduce ? 14 : 14}" stroke-linecap="round" stroke-linejoin="round" ${reduce ? "" : 'stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"'}/>`).join("")}</svg>`;
+    s.innerHTML = `<svg viewBox="-20 -20 1040 980" aria-hidden="true">${TR.map((d) => `<path d="${d}" pathLength="1" fill="none" stroke="currentColor" stroke-width="${reduce ? 14 : 14}" stroke-linecap="round" stroke-linejoin="round" ${reduce ? "" : 'stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"'}/>`).join("")}</svg>`;
     if (reduce) return;
     const ps = $$("path", s);
     new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); ps.forEach((p, i) => { p.style.transition = `stroke-dashoffset ${TIM[i][1]}ms cubic-bezier(.45,0,.55,1) ${TIM[i][0]}ms`; p.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; })); }); }, { threshold: .6 }).observe(s);
