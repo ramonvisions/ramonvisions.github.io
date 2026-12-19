@@ -273,7 +273,7 @@ p{text-wrap:pretty}
 
 /* ===== Intro: portadas que se encogen, firma, textos por detrás y bloque centrado (como landonorris.com) ===== */
 .intro-wrap{--bg:#131313;--ink:#e4e4e4;--muted:rgba(255,255,255,.62);--faint:rgba(255,255,255,.4);--line:rgba(255,255,255,.08);background:#131313;color:#e4e4e4;position:relative}
-html.js .intro{height:300vh;height:300svh;position:relative}
+html.js .intro{height:270vh;height:270svh;position:relative}
 html.js .intro__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 html.js .intro .hero{position:absolute;inset:0;min-height:0;height:100%;z-index:2;transform:scale(var(--sc,1));border-radius:var(--rad,0);will-change:transform}
 html.js .intro .hero__in,html.js .intro .hero__dots{opacity:var(--ui,1)}
@@ -302,4 +302,7 @@ html.js .intro__sig{display:block}
 .about--c .w{transition:opacity .2s linear}
 @media(prefers-reduced-motion:reduce){html.js .intro{height:auto}html.js .intro__pin{position:relative;height:auto;overflow:visible}html.js .intro .hero{position:relative;height:auto;min-height:100svh;transform:none;border-radius:0}.intro__mq,.intro__sig{display:none!important}}
 /* intro en móvil: recorrido más corto, textos y firma más pequeños, foto algo más grande */
-@media(max-width:809px){html.js .intro{height:230vh;height:230svh}.intro__mq{font-size:clamp(36px,7vh,64px)}.intro__sig{top:80%;width:clamp(200px,60vw,340px)}}
+@media(max-width:809px){html.js .intro{height:190vh;height:190svh}.intro__mq{font-size:clamp(36px,7vh,64px)}.intro__sig{top:80%;width:clamp(200px,60vw,340px)}}
+/* menos hueco entre la foto encogida y Sobre mí */
+.about--c{padding-top:clamp(56px,12vh,140px)}
+@media(max-width:809px){.about--c{padding-top:32px;margin-top:-8vh;margin-top:-8svh}}
