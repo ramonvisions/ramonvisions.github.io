@@ -74,7 +74,7 @@
   tag(".about h2, .about .small, .about .clock, .about p.big, .about .sign, .sec > h2, .worksHead h2, .ftr h2", "big", 0);
   tag(".acc, .grid > .card:not(.rv-c0)", "", 0); $$(".grid > .card").forEach((c) => c.removeAttribute("data-rv"));
   tag(".form, .faq, .video", "photo", 0);
-  $$(".masonry figure, .strip img").forEach((el, i) => { el.dataset.rv = "photo"; el.style.setProperty("--d", (i % 3) * .08 + "s"); });
+  $$(".masonry figure, .strip img, .expo figure").forEach((el, i) => { el.dataset.rv = "photo"; el.style.setProperty("--d", (i % 3) * .08 + "s"); });
   tag(".ftr__cols, .ftr__bot", "", .1);
   tag(".two > h2, .two > .muted", "", .1);
   const vis = (el) => { if (!reduce) requestAnimationFrame(() => el.classList.add("rv-on")); else el.classList.add("rv-on"); };
@@ -88,6 +88,9 @@
     imgs.forEach((im, i) => { const c = i % cols; im.style.setProperty("--y", Math.round(innerHeight * mult[c]) + "px"); im.style.setProperty("--d", (c * .06) + "s"); });
     new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); mos.classList.add("rv-on"); }, { threshold: .15 }).observe(mos);
   } else mos?.classList.add("rv-on");
+
+  /* exposición: en táctil, tocar alterna la foto */
+  $$(".expo figure").forEach((f) => f.addEventListener("click", () => { if (!fine) f.classList.toggle("alt"); }));
 
   /* tarjetas: revelado + inclinación */
   const cards = $$(".card");
