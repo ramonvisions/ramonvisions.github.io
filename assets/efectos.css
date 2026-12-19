@@ -321,3 +321,5 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 ::selection{background:#d2ff02;color:#131313}
 .tw__c{background:#d2ff02;box-shadow:0 0 0 1px rgba(19,19,19,.55)}
 @media(prefers-color-scheme:dark){.tw__c{box-shadow:none}}
+/* móvil: sin la firma repetida de Sobre mí y menos hueco hasta la tira de fotos */
+@media(max-width:809px){.about--c .signature{display:none}.about--c .sign{margin-top:28px}.about--c{padding-bottom:16px}.intro-wrap::after{height:90px}}
