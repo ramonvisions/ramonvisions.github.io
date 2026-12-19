@@ -18,13 +18,32 @@
   // acordeón de servicios
   const items = $$(".acc__i");
   items.forEach((it) => it.addEventListener("mouseenter", () => { items.forEach((x) => x.classList.toggle("open", x === it)); }));
-  // formulario de contacto -> correo
+  // formulario de contacto -> se envía por correo con FormSubmit (sin servidor propio)
   const form = $(".form[data-mailto]");
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault(); const d = new FormData(form);
-    const body = `${d.get("mensaje")}\n\n— ${d.get("nombre")} (${d.get("email")})`;
-    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent("Contacto desde la web: " + d.get("nombre"))}&body=${encodeURIComponent(body)}`;
-  });
+  if (form) {
+    const btn = $("button[type=submit]", form), label = btn.textContent;
+    const st = document.createElement("p"); st.className = "form__st"; st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    const hp = document.createElement("input"); hp.type = "text"; hp.name = "_honey"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true"); hp.style.cssText = "position:absolute;left:-9999px;width:0;height:0;opacity:0";
+    form.append(hp, st);
+    const mailto = (d) => `mailto:${form.dataset.mailto}?subject=${encodeURIComponent("Contacto desde la web: " + d.get("nombre"))}&body=${encodeURIComponent(d.get("mensaje") + "\n\n— " + d.get("nombre") + " (" + d.get("email") + ")")}`;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); if (hp.value) return;
+      const d = new FormData(form); btn.disabled = true; btn.textContent = "Enviando…"; st.textContent = ""; st.className = "form__st";
+      try {
+        const r = await fetch("https://formsubmit.co/ajax/" + form.dataset.mailto, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ nombre: d.get("nombre"), email: d.get("email"), mensaje: d.get("mensaje"), _subject: "Contacto desde la web: " + d.get("nombre"), _template: "table", _captcha: "false", _honey: "" }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) === "false") throw new Error(j.message || "error");
+        form.reset(); st.className = "form__st ok"; st.textContent = "¡Mensaje enviado! Te responderé lo antes posible.";
+      } catch (err) {
+        st.className = "form__st err"; st.textContent = "No se ha podido enviar el mensaje. ";
+        const a = document.createElement("a"); a.href = mailto(d); a.textContent = "Escríbeme desde tu correo"; st.append(a, document.createTextNode("."));
+      }
+      btn.disabled = false; btn.textContent = label;
+    });
+  }
   // vídeo de YouTube con consentimiento
   const KEY = "rv-consentimiento-youtube";
   const load = (box) => { box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1" title="${box.dataset.title}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; };
