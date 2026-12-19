@@ -130,7 +130,7 @@
       if (mob.matches) { setText(full.length); strip.style.transform = ""; mask.style.opacity = ""; return; }
       if (reduce) { setText(full.length); return; }
       const r = strip.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh + r.height)), m = clamp((p - .45) / .55);
+      const p = clamp((vh - r.top) / (vh + r.height)), m = clamp(p);
       x = ia + (ib - ia) * m; strip.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       const mr = mask.getBoundingClientRect(), pc = clamp((vh * .95 - (mr.top + mr.height / 2)) / (vh * .55));
       mask.style.opacity = (1 - .72 * pc).toFixed(3);
