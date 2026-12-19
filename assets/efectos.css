@@ -267,3 +267,7 @@ p{text-wrap:pretty}
 
 /* malla de puntos con ratón */
 .dots-fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* Estelas en Flor: próximamente */
+.btn--soon{cursor:default;pointer-events:none;opacity:.85}
+.btn--soon:hover{transform:none}
