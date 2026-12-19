@@ -196,9 +196,11 @@
     });
     walk(aboutT);
   }
+  const prog = document.createElement("div"); prog.className = "rv-prog"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
   let tick = false;
   const onScroll = () => {
     tick = false; const vh = innerHeight;
+    { const mx = document.documentElement.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (mx > 0 ? clamp(scrollY / mx) : 0).toFixed(4) + ")"; }
     if (intro && !reduce && root.classList.contains("js")) {
       const top = intro.getBoundingClientRect().top, range = Math.max(1, intro.offsetHeight - vh);
       const sc = clamp(-top / range), dx = Math.max(0, -top), k = 1 - Math.pow(1 - clamp(sc / .42), 3);
