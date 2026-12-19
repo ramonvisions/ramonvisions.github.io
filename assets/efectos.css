@@ -127,3 +127,9 @@ html{background:var(--bg)}
 .card{background:var(--card)}
 .acc__i,.hero{background:#111}
 }
+
+/* textura topográfica del pie */
+.ftr{overflow:hidden}
+.ftr>*:not(.topo){position:relative;z-index:1}
+.ftr .topo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+@media(prefers-color-scheme:dark){.ftr .topo{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 220px);mask-image:linear-gradient(to bottom,transparent 0,#000 220px)}}
