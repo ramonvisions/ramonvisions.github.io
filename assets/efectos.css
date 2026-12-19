@@ -344,3 +344,8 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 .pagehead:not(.split) .lead{margin-inline:auto}
 .pagehead:not(.split) .btns{justify-content:center}
 .pagehead:not(.split) .video{width:100%;text-align:left}
+/* pie centrado (2): botón arriba, firma grande y línea legal centradas */
+.ftr__top>div:first-child{flex-direction:column-reverse;gap:22px}
+.ftr h2{margin-bottom:0}
+.ftr__big{text-align:center;padding-inline:.06em;transform-origin:50% 100%}
+.ftr__bot{justify-content:center;text-align:center}
