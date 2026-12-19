@@ -7,8 +7,7 @@ html.js.rv-ready [data-rv]{opacity:0;transform:translateY(20px);transition:opaci
 html.js.rv-ready [data-rv=photo]{transform:translateY(80px);transition:opacity .9s ease var(--d,0s),transform 1.5s cubic-bezier(.2,.9,.25,1.06) var(--d,0s)}
 html.js.rv-ready [data-rv=big]{transform:translateY(100px);transition:opacity 1.4s cubic-bezier(0,.56,.26,.97) var(--d,0s),transform 1.4s cubic-bezier(0,.56,.26,.97) var(--d,0s)}
 html.js.rv-ready [data-rv].rv-on{opacity:1;transform:none}
-/* portada: se encoge al bajar */
-@media(min-width:810px){.hero{transform-origin:50% 0;transform:scale(calc(1 - .12*var(--p,0)));border-radius:calc(28px*var(--p,0));opacity:calc(1 - .65*var(--p,0));will-change:transform}}
+/* portada: escena fija que se encoge desde el centro (ver bloque "Intro" al final) */
 /* mosaico: columnas que suben a distinta velocidad */
 .mosaic{overflow:hidden}
 html.js.rv-ready .mosaic img{transform:translateY(var(--y,0));transition:transform 1.5s cubic-bezier(.16,.9,.24,1) var(--d,0s)}
@@ -271,3 +270,34 @@ p{text-wrap:pretty}
 /* Estelas en Flor: próximamente */
 .btn--soon{cursor:default;pointer-events:none;opacity:.85}
 .btn--soon:hover{transform:none}
+
+/* ===== Intro: portadas que se encogen, firma, textos por detrás y bloque centrado (como landonorris.com) ===== */
+.intro-wrap{--bg:#131313;--ink:#e4e4e4;--muted:rgba(255,255,255,.62);--faint:rgba(255,255,255,.4);--line:rgba(255,255,255,.08);background:#131313;color:#e4e4e4;position:relative}
+html.js .intro{height:300vh;height:300svh;position:relative}
+html.js .intro__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+html.js .intro .hero{position:absolute;inset:0;min-height:0;height:100%;z-index:2;transform:scale(var(--sc,1));border-radius:var(--rad,0);will-change:transform}
+html.js .intro .hero__in,html.js .intro .hero__dots{opacity:var(--ui,1)}
+html.js .intro.is-small .hero *{pointer-events:none}
+.intro__mq{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;justify-content:center;gap:.02em;font-size:clamp(64px,19vh,190px);line-height:1;pointer-events:none;opacity:var(--mq,0)}
+html.js .intro__mq{display:flex}
+.mq{overflow:hidden;white-space:nowrap;padding-block:.04em}
+.mq__t{display:inline-flex;gap:.3em;transform:translate3d(var(--mx,0px),0,0);will-change:transform}
+.mq span{display:block}
+.mq--a{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.055em;text-transform:uppercase;color:#e4e4e4}
+.mq--a i{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;text-transform:none;color:rgba(228,228,228,.5)}
+.mq--b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:rgba(228,228,228,.5)}
+.intro__sig{position:absolute;left:50%;top:50%;z-index:3;width:clamp(240px,50vw,720px);transform:translate(-50%,-50%) rotate(-3deg);pointer-events:none;color:#fff;filter:drop-shadow(0 6px 22px rgba(0,0,0,.4));display:none}
+html.js .intro__sig{display:block}
+.intro__sig svg{display:block;width:100%;height:auto;overflow:visible}
+/* sobre mí: bloque de texto centrado */
+.about--c{display:block;text-align:center;max-width:1180px;padding-block:clamp(110px,24vh,260px)}
+.about--c .about__l{margin-bottom:clamp(28px,5vh,56px)}
+.about--c .about__r{max-width:none}
+.about--c .big{margin-inline:auto}
+.about--c .big:first-of-type{font-size:clamp(30px,5.2vw,82px);line-height:1.02;letter-spacing:-.055em;margin-bottom:.5em}
+.about--c .big:first-of-type em{font-size:1.12em;line-height:.9}
+.about--c .big+.big{font-size:clamp(18px,1.8vw,26px);line-height:1.22;max-width:760px;color:var(--muted)}
+.about--c .sign{flex-direction:column;justify-content:center;margin-top:44px;gap:28px}
+.about--c .btn{background:#e4e4e4;color:#131313}.about--c .btn:hover{background:#fff}
+.about--c .w{transition:opacity .2s linear}
+@media(prefers-reduced-motion:reduce){html.js .intro{height:auto}html.js .intro__pin{position:relative;height:auto;overflow:visible}html.js .intro .hero{position:relative;height:auto;min-height:100svh;transform:none;border-radius:0}.intro__mq,.intro__sig{display:none!important}}
