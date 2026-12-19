@@ -325,3 +325,7 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 @media(max-width:809px){.about--c .signature{display:none}.about--c .sign{margin-top:28px}.about--c{padding-bottom:16px}.intro-wrap::after{height:90px}}
 /* móvil: el © en su propia línea y los enlaces legales juntos debajo */
 @media(max-width:809px){.ftr__bot span{flex:0 0 100%}}
+/* barra de progreso de scroll en el color de acento */
+.rv-prog{position:fixed;left:0;top:0;right:0;height:3px;background:#d2ff02;transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none;will-change:transform}
+/* tarjetas de Trabajos (ordenador): flecha de acento y título que se desplaza al pasar el ratón */
+@media(hover:hover){.card__t strong{display:inline-block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.card__t strong::after{content:" \2197";color:#d2ff02;display:inline-block;opacity:0;transform:translate(-6px,6px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}.card:hover .card__t strong{transform:translateY(-3px)}.card:hover .card__t strong::after{opacity:1;transform:none}}
