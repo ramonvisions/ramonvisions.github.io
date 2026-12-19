@@ -54,3 +54,4 @@
   });
   $("[data-revoke]")?.addEventListener("click", (e) => { try { localStorage.removeItem(KEY); } catch {} e.target.textContent = "Consentimiento retirado"; });
 })();
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
