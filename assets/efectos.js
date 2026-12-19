@@ -208,6 +208,8 @@
       intro.style.setProperty("--ui", clamp(1 - k * 3.2).toFixed(3));
       intro.style.setProperty("--mq", clamp((sc - .06) / .22).toFixed(3));
       intro.classList.toggle("is-small", k > .35);
+      intro.classList.toggle("is-frozen", dx > 4);
+      intro.style.setProperty("--bw", k.toFixed(3));
       mqs.forEach((m) => m.style.setProperty("--mx", (+m.dataset.mq < 0 ? -dx * .5 : -m._w + dx * .5).toFixed(1) + "px"));
       const q = clamp((sc - .12) / .38);
       sigP.forEach((pa, i) => { const a = SIGW[i], b = SIGW[i + 1], v = clamp((q - a) / (b - a)); pa.style.strokeDashoffset = (1 - v).toFixed(4); pa.style.opacity = v > 0 ? 1 : 0; });
