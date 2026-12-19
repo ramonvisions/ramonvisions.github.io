@@ -278,9 +278,9 @@ void main(){
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     const size = () => { const k = Math.min(devicePixelRatio || 1, 1.5) * .75; cv.width = Math.max(2, Math.round(f.clientWidth * k)); cv.height = Math.max(2, Math.round(f.clientHeight * k)); gl.viewport(0, 0, cv.width, cv.height); };
     let on = false, raf = 0, t0 = performance.now(), off = 12;
-    const draw = (now) => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, off + (now - t0) / 1000); gl.uniform1f(uK, K); };
+    const draw = (now) => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (Date.now() / 1000) % 100000); gl.uniform1f(uK, K); };
     const frame = (now) => { if (!cv.isConnected) { raf = 0; gl.getExtension("WEBGL_lose_context")?.loseContext(); return; } draw(now); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = on && !reduce ? requestAnimationFrame(frame) : 0; };
-    size(); addEventListener("resize", () => { size(); if (!raf) frame(performance.now()); });
+    size(); draw(performance.now()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); addEventListener("resize", () => { size(); if (!raf) frame(performance.now()); });
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "100px" }).observe(f);
   }
   topo($(".ftr"), 1.9);
