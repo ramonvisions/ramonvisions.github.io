@@ -11,7 +11,9 @@ main,.hdr,.ftr{position:relative;z-index:1}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
 /* header */
 .hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px;max-width:var(--w);margin:0 auto;padding:28px var(--pad) 0;position:absolute;left:0;right:0;z-index:5}
-.logo{display:flex;flex-direction:column;line-height:.95;font-size:26px}.logo b{font-weight:800;letter-spacing:-.02em}.logo i{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;letter-spacing:.08em;margin-top:2px}
+.logo{display:block;width:clamp(120px,12vw,160px);line-height:0}.logo img{width:100%;height:auto}.logo__b{display:none!important}
+body:has(.hero) .logo__n,.nav-open .logo__n{display:none}
+body:has(.hero) .logo__b,.nav-open .logo__b{display:block!important}
 .nav{display:flex;flex-direction:column;gap:6px;font-size:14px;letter-spacing:-.06em}.nav a:hover,.nav a[aria-current]{opacity:.55}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;background:rgba(0,0,0,.08);font-size:14px;letter-spacing:-.04em;justify-self:end;width:max-content;transition:background .2s}
 .chip:hover{background:rgba(0,0,0,.16)}.chip--dark{background:var(--raised);color:#fff;border:1px solid rgba(255,255,255,.1)}.chip--dark:hover{background:#333}
