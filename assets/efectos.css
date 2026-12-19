@@ -301,3 +301,5 @@ html.js .intro__sig{display:block}
 .about--c .btn{background:#e4e4e4;color:#131313}.about--c .btn:hover{background:#fff}
 .about--c .w{transition:opacity .2s linear}
 @media(prefers-reduced-motion:reduce){html.js .intro{height:auto}html.js .intro__pin{position:relative;height:auto;overflow:visible}html.js .intro .hero{position:relative;height:auto;min-height:100svh;transform:none;border-radius:0}.intro__mq,.intro__sig{display:none!important}}
+/* intro en móvil: recorrido más corto, textos y firma más pequeños, foto algo más grande */
+@media(max-width:809px){html.js .intro{height:230vh;height:230svh}.intro__mq{font-size:clamp(36px,7vh,64px)}.intro__sig{top:80%;width:clamp(200px,60vw,340px)}}
