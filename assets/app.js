@@ -18,12 +18,6 @@
   // acordeón de servicios
   const items = $$(".acc__i");
   items.forEach((it) => it.addEventListener("mouseenter", () => { items.forEach((x) => x.classList.toggle("open", x === it)); }));
-  // texto con efecto de escritura
-  const t = $("[data-type]");
-  if (t && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const full = t.dataset.type; t.textContent = "";
-    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); let n = 0; const id = setInterval(() => { t.textContent = full.slice(0, ++n); if (n >= full.length) clearInterval(id); }, 70); }, { threshold: .4 }).observe(t);
-  }
   // formulario de contacto -> correo
   const form = $(".form[data-mailto]");
   form?.addEventListener("submit", (e) => {
