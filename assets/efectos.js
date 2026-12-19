@@ -285,3 +285,9 @@ void main(){
   }
   topo($(".ftr"), 1.9);
 })();
+
+/* iconos de pestaña (claro/oscuro) y apple-touch-icon */
+;(function () { try { var h = document.head, add = function (a) { var l = document.createElement("link"); for (var k in a) l.setAttribute(k, a[k]); h.appendChild(l); };
+  add({ rel: "icon", href: "/assets/icono-oscuro.png", type: "image/png", media: "(prefers-color-scheme: light)" });
+  add({ rel: "icon", href: "/assets/icono-claro.png", type: "image/png", media: "(prefers-color-scheme: dark)" });
+  add({ rel: "apple-touch-icon", href: "/assets/apple-touch-icon.png" }); } catch (e) {} })();
