@@ -180,6 +180,17 @@
     window.abrir = abrir;
   }
 
+  /* ---- texto en rodillo en la barra superior (como los Nav link de Framer) ---- */
+  $$(".hdr .nav a, .hdr .chip--ig").forEach((a) => {
+    if (a.querySelector(".roll")) return;
+    const t = a.textContent.trim(); if (!t) return;
+    a.textContent = "";
+    const r = document.createElement("span"); r.className = "roll";
+    const x = document.createElement("span"); x.textContent = t;
+    const y = document.createElement("span"); y.textContent = t; y.setAttribute("aria-hidden", "true");
+    r.append(x, y); a.append(r);
+  });
+
   /* ---- textura topográfica animada en el pie (como el shader de Framer) ---- */
   (() => {
     const f = $(".ftr"); if (!f) return;
