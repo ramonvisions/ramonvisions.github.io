@@ -349,3 +349,5 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 .ftr h2{margin-bottom:0}
 .ftr__big{text-align:center;padding-inline:.06em;transform-origin:50% 100%}
 .ftr__bot{justify-content:center;text-align:center}
+/* la línea legal del pie queda al borde de la pantalla y su animación de entrada no llegaba a activarse: siempre visible */
+html.js.rv-ready .ftr__bot[data-rv]{opacity:1!important;transform:none!important;transition:none!important}
