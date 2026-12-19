@@ -179,4 +179,49 @@
     v.addEventListener("touchend", (e) => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) pon(cur + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
     window.abrir = abrir;
   }
+
+  /* ---- textura topográfica animada en el pie (como el shader de Framer) ---- */
+  (() => {
+    const f = $(".ftr"); if (!f) return;
+    const cv = document.createElement("canvas"); cv.className = "topo"; cv.setAttribute("aria-hidden", "true"); f.insertBefore(cv, f.firstChild);
+    const gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: false, antialias: false }) || cv.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: false });
+    if (!gl) { cv.remove(); return; }
+    const v2 = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
+    if (!v2 && !gl.getExtension("OES_standard_derivatives")) { cv.remove(); return; }
+    const head = v2 ? "#version 300 es\nprecision highp float;\n" : "#extension GL_OES_standard_derivatives : enable\nprecision highp float;\n";
+    const vs = v2 ? "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}" : "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const fs = head + (v2 ? "out vec4 o;\n" : "") + `
+uniform vec2 R;uniform float T;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(17.1,9.7);a*=.5;}return s;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R.y*1.1+12.*3.1;
+  float t=T*.04;
+  vec2 q=vec2(fbm(uv+vec2(t,-t*.7)),fbm(uv+vec2(5.2-t*.5,1.3+t)));
+  float fld=fbm(uv+1.2*q+vec2(0.,t*.6));
+  float v=fld*16.;
+  float w=fwidth(v);
+  float d=abs(fract(v-.5)-.5)/max(w,1e-4);
+  float line=1.-smoothstep(0.,1.1,d);
+  float major=1.-smoothstep(0.,1.4,abs(fract(v/5.-.5)-.5)*5./max(w,1e-4));
+  float a=line*.22+major*.14;
+  ${v2 ? "o" : "gl_FragColor"}=vec4(1.,1.,1.,a);
+}`;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return gl.getShaderParameter(x, gl.COMPILE_STATUS) ? x : null; };
+    const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) { cv.remove(); return; }
+    const pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T");
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    const size = () => { const k = Math.min(devicePixelRatio || 1, 1.5) * .75; cv.width = Math.max(2, Math.round(f.clientWidth * k)); cv.height = Math.max(2, Math.round(f.clientHeight * k)); gl.viewport(0, 0, cv.width, cv.height); };
+    let on = false, raf = 0, t0 = performance.now(), off = 12;
+    const draw = (now) => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, off + (now - t0) / 1000); };
+    const frame = (now) => { draw(now); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = on && !reduce ? requestAnimationFrame(frame) : 0; };
+    size(); addEventListener("resize", () => { size(); if (!raf) frame(performance.now()); });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "100px" }).observe(f);
+  })();
 })();
