@@ -260,3 +260,7 @@ p{text-wrap:pretty}
 
 /* pie: el título grande no se corta */
 .ftr__big{font-size:clamp(48px,14.4vw,230px);overflow:visible;padding-right:.12em;box-sizing:border-box;max-width:100%}
+
+/* botones con icono */
+.btn--i{display:inline-flex;align-items:center;gap:10px}
+.btn--i .btn__i{flex:none}
