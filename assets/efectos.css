@@ -309,3 +309,5 @@ html.js .intro__sig{display:block}
 /* portada: se queda congelada y se pasa a blanco y negro al bajar; firma y botón centrados */
 html.js .intro .hero{filter:grayscale(var(--bw,0))}
 .about--c .sign{align-items:center}
+/* firma en el color de acento */
+.intro__sig,.intro-wrap .signature{color:#d2ff02}
