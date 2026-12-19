@@ -84,13 +84,61 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("rv-on"); } }), { threshold: .12, rootMargin: "0px 0px -4% 0px" });
   $$("[data-rv]").forEach((el) => { if (reduce) el.classList.add("rv-on"); else io.observe(el); });
 
-  /* mosaico */
+  /* mosaico (como "Scroll Images" de Framer): 9 columnas de 2 fotos que suben, se desplazan en horizontal,
+     se atenúan y llevan encima un texto que se escribe con el scroll */
   const mos = $(".mosaic");
-  if (mos && !reduce) {
-    const imgs = $$("img", mos), cols = innerWidth < 810 ? 3 : 6, mult = [1.9, 1.3, .7, 1.6, 1, .5];
-    imgs.forEach((im, i) => { const c = i % cols; im.style.setProperty("--y", Math.round(innerHeight * mult[c]) + "px"); im.style.setProperty("--d", (c * .06) + "s"); });
-    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); mos.classList.add("rv-on"); }, { threshold: .15 }).observe(mos);
-  } else mos?.classList.add("rv-on");
+  if (mos) {
+    const imgs = $$("img", mos), h2 = $(".mosaic__t", mos);
+    const mask = document.createElement("div"); mask.className = "mos__mask";
+    const strip = document.createElement("div"); strip.className = "mos__strip";
+    for (let c = 0; c < imgs.length; c += 2) {
+      const col = document.createElement("div"); col.className = "mos__col";
+      imgs.slice(c, c + 2).forEach((im) => col.append(im)); strip.append(col);
+    }
+    mask.append(strip); mos.insertBefore(mask, mos.firstChild);
+    const ys = [2000, 1400, 700, 1400, 2000, 700, 1400, 2000, 700];
+    imgs.forEach((im, i) => { const c = Math.floor(i / 2); im.style.setProperty("--y", Math.round(ys[c % ys.length] * Math.min(1, innerHeight / 900 + .2)) + "px"); im.style.setProperty("--d", (c * .04) + "s"); });
+    if (!reduce) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); mos.classList.add("rv-on"); }, { threshold: .1 }).observe(mos);
+    else mos.classList.add("rv-on");
+
+    /* texto que se escribe */
+    let full = "", tA, tB, tC, count = -1, size = 0;
+    if (h2) {
+      full = h2.dataset.type || h2.textContent.trim(); h2.removeAttribute("data-type");
+      h2.setAttribute("aria-label", full); h2.setAttribute("role", "text"); h2.textContent = "";
+      const wrap = document.createElement("span"); wrap.setAttribute("aria-hidden", "true"); wrap.className = "tw";
+      tA = document.createTextNode(""); tB = document.createElement("span"); tB.className = "tw__b"; tC = document.createElement("span"); tC.className = "tw__r";
+      wrap.append(tA, tB, tC); h2.append(wrap);
+    }
+    const setText = (n) => {
+      if (n === count || !h2) return; count = n;
+      const s = full.slice(0, n), cur = document.createElement("i"); cur.className = "tw__c";
+      tA.nodeValue = s.slice(0, -1); tB.textContent = s.slice(-1); tB.append(cur); tC.textContent = full.slice(n);
+    };
+    let ia = 0, ib = 0, x = 0, ticking = false;
+    const medir = () => {
+      const r = strip.getBoundingClientRect(), vw = document.documentElement.clientWidth || innerWidth;
+      const l = r.left - x, rr = r.right - x;
+      ia = -l; ib = vw - rr; if (ib > ia) ia = ib = 0;
+      if (h2) { size = Math.max(28, Math.min(104, h2.clientWidth * .08)); h2.style.fontSize = size + "px"; }
+      frame();
+    };
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const frame = () => {
+      ticking = false; const vh = innerHeight;
+      if (reduce) { setText(full.length); return; }
+      const r = strip.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh + r.height)), m = clamp((p - .45) / .55);
+      x = ia + (ib - ia) * m; strip.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      const mr = mask.getBoundingClientRect(), pc = clamp((vh * .95 - (mr.top + mr.height / 2)) / (vh * .55));
+      mask.style.opacity = (1 - .72 * pc).toFixed(3);
+      if (h2) { const t = h2.getBoundingClientRect(); setText(Math.round(clamp((vh * .9 - t.top) / (vh * .55)) * full.length)); }
+    };
+    const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    addEventListener("scroll", tick, { passive: true }); addEventListener("resize", medir);
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(medir).observe(mask);
+    setText(reduce ? full.length : 0); medir(); addEventListener("load", medir);
+  }
 
   /* exposición: en táctil, tocar alterna la foto */
   $$(".expo figure").forEach((f) => f.addEventListener("click", () => { if (!fine) f.classList.toggle("alt"); }));
