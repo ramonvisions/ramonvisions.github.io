@@ -88,8 +88,8 @@ background:linear-gradient(#fff,#fff) 0 0/22px 2px,linear-gradient(#fff,#fff) 0 
 #rv-cortina{position:fixed;inset:0;z-index:2147483000;background:#131313;display:grid;place-items:center;transform:translateY(101%);will-change:transform;pointer-events:none}
 #rv-cortina img{width:clamp(170px,30vw,300px);aspect-ratio:3.3/1;object-fit:contain;clip-path:inset(0 100% 0 0);position:relative}
 #rv-cortina.in{transform:none;transition:transform .6s cubic-bezier(.76,0,.24,1);pointer-events:auto}
-#rv-cortina.in img{clip-path:inset(0 0 0 0);transition:clip-path .6s cubic-bezier(.76,0,.24,1) .18s}
+#rv-cortina.in img{clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1) .5s}
 #rv-cortina.cov{transform:none;pointer-events:auto}#rv-cortina.cov img{clip-path:inset(0)}
 #rv-cortina.out{transform:translateY(-101%);transition:transform .75s cubic-bezier(.76,0,.24,1)}
-html.rv-cov::after{content:"";position:fixed;inset:0;background:#131313;z-index:2147482999}
+html.rv-cov::after{content:"";position:fixed;inset:0;background:#131313 url(logo-blanco.png) center/clamp(170px,30vw,300px) auto no-repeat;z-index:2147482999}
 @media(prefers-reduced-motion:reduce){.hdr{animation:none}html.rv-cov::after{display:none}.hero{transform:none!important;border-radius:0!important;opacity:1!important}.ftr__big{transform:none;opacity:1}.items.tl .it{opacity:1;transform:none}}

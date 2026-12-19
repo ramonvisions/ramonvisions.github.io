@@ -14,7 +14,7 @@
     let flag = false; try { flag = !!sessionStorage.getItem("rv-tr"); sessionStorage.removeItem("rv-tr"); } catch {}
     if (!flag || reduce) { root.classList.remove("rv-cov"); return; }
     const c = mkCortina(); c.classList.add("cov"); root.classList.remove("rv-cov");
-    setTimeout(() => { c.classList.remove("cov"); void c.offsetWidth; c.classList.add("out"); setTimeout(() => c.remove(), 900); cortina = null; }, 340);
+    setTimeout(() => { c.classList.remove("cov"); void c.offsetWidth; c.classList.add("out"); setTimeout(() => c.remove(), 1000); cortina = null; }, 900);
   };
   if (!reduce) {
     document.addEventListener("click", (e) => {
@@ -28,13 +28,13 @@
       e.preventDefault();
       const c = mkCortina(); void c.offsetWidth; c.classList.add("in");
       try { sessionStorage.setItem("rv-tr", "1"); } catch {}
-      setTimeout(() => { location.href = a.href; }, innerWidth < 810 ? 430 : 620);
+      setTimeout(() => { location.href = a.href; }, innerWidth < 810 ? 1150 : 1300);
     }, true);
   }
   addEventListener("pageshow", (e) => { if (e.persisted) { cortina?.remove(); cortina = null; root.classList.remove("rv-cov"); } });
   // chip "volver"
   $$(".pagehead .chip").forEach((a) => a.addEventListener("click", (e) => {
-    if (history.length > 1 && document.referrer && same(document.referrer)) { e.preventDefault(); e.stopImmediatePropagation(); try { sessionStorage.setItem("rv-tr", "1"); } catch {} if (!reduce) { const c = mkCortina(); void c.offsetWidth; c.classList.add("in"); setTimeout(() => history.back(), 450); } else history.back(); }
+    if (history.length > 1 && document.referrer && same(document.referrer)) { e.preventDefault(); e.stopImmediatePropagation(); try { sessionStorage.setItem("rv-tr", "1"); } catch {} if (!reduce) { const c = mkCortina(); void c.offsetWidth; c.classList.add("in"); setTimeout(() => history.back(), 1300); } else history.back(); }
   }, true));
 
   salida();
