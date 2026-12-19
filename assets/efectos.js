@@ -115,6 +115,7 @@
       const s = full.slice(0, n), cur = document.createElement("i"); cur.className = "tw__c";
       tA.nodeValue = s.slice(0, -1); tB.textContent = s.slice(-1); tB.append(cur); tC.textContent = full.slice(n);
     };
+    const mob = matchMedia("(max-width:809.98px)");
     let ia = 0, ib = 0, x = 0, ticking = false;
     const medir = () => {
       const r = strip.getBoundingClientRect(), vw = document.documentElement.clientWidth || innerWidth;
@@ -126,6 +127,7 @@
     const clamp = (v) => Math.max(0, Math.min(1, v));
     const frame = () => {
       ticking = false; const vh = innerHeight;
+      if (mob.matches) { setText(full.length); strip.style.transform = ""; mask.style.opacity = ""; return; }
       if (reduce) { setText(full.length); return; }
       const r = strip.getBoundingClientRect();
       const p = clamp((vh - r.top) / (vh + r.height)), m = clamp((p - .45) / .55);
