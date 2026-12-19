@@ -146,8 +146,10 @@
   /* tarjetas: revelado + inclinación */
   const cards = $$(".card");
   if (!reduce) {
-    const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { cio.unobserve(e.target); e.target.classList.remove("rv-c0"); } }), { threshold: .2 });
-    cards.forEach((c) => { if (c.getBoundingClientRect().top > innerHeight * .95) { c.classList.add("rv-c0"); cio.observe(c); } });
+    const pend = [];
+    cards.forEach((c) => { if (c.getBoundingClientRect().top > innerHeight * .95) { c.classList.add("rv-c0"); pend.push(c); } });
+    const chk = () => { for (let i = pend.length - 1; i >= 0; i--) { if (pend[i].getBoundingClientRect().top < innerHeight * .88) { pend[i].classList.remove("rv-c0"); pend.splice(i, 1); } } };
+    addEventListener("scroll", chk, { passive: true }); addEventListener("resize", chk); setTimeout(chk, 300);
   }
   if (fine && !reduce) cards.forEach((c) => {
     c.addEventListener("pointermove", (e) => {
