@@ -11,3 +11,7 @@ Si quieres otros nombres, cambia el atributo data-model de cada tarjeta en /mi-e
 
 Recomendaciones del archivo: formato GLB, objeto solo (sin suelo ni fondo), centrado en el origen,
 orientado con el frente hacia +Z, escala real en metros, menos de 3 MB y texturas de 1024-2048 px.
+
+NOTA: los tres modelos incluidos son propios (generados por codigo, sin logos ni textos) y aproximados a las fotos de producto.
+El codigo para regenerarlos esta en models/fuente (python3 gen_models.py carpeta_de_salida).
+Si algun dia tienes un modelo mejor, sustituye el .glb con el mismo nombre.

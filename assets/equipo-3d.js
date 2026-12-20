@@ -21,8 +21,8 @@
     const attrs = {
       src, alt: (img && img.alt) || "Modelo 3D", "camera-controls": "", "disable-pan": "", "disable-tap": "",
       "interaction-prompt": "none", "touch-action": "pan-y", "environment-image": "neutral", exposure: "1.1",
-      "shadow-intensity": "0", "interpolation-decay": "70", "min-camera-orbit": "auto auto 60%", "max-camera-orbit": "auto auto 125%",
-      "camera-orbit": "30deg 75deg auto", reveal: "auto", loading: "eager",
+      "shadow-intensity": "0", "interpolation-decay": "70", "min-camera-orbit": "auto auto 45%", "max-camera-orbit": "auto auto 130%",
+      "camera-orbit": box.dataset.orbit || "28deg 76deg auto", reveal: "auto", loading: "eager",
     };
     if (!reduce) { attrs["auto-rotate"] = ""; attrs["auto-rotate-delay"] = "0"; attrs["rotation-per-second"] = "12deg"; }
     Object.entries(attrs).forEach(([k, v]) => mv.setAttribute(k, v));
