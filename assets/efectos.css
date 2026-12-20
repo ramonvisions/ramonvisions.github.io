@@ -395,3 +395,13 @@ h1,.hero__title{letter-spacing:-.04em}
 .rs-menu a svg{flex:none}
 @media(max-width:809px){.rs-menu{display:none!important}}
 @media(prefers-reduced-motion:reduce){.rs-menu,.rs-menu a{transition:none!important}}
+
+/* resplandor animado del logo en la cortina */
+#rv-cortina::before{content:"";position:absolute;left:50%;top:50%;width:clamp(300px,56vw,620px);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(210,255,2,.34),rgba(210,255,2,.12) 55%,rgba(210,255,2,0));filter:blur(18px)}
+#rv-cortina.in::before{animation:rvGlowIn .7s ease .5s forwards,rvGlow 2.4s ease-in-out 1.2s infinite}
+#rv-cortina.cov::before{opacity:.9;animation:rvGlow 2.4s ease-in-out infinite}
+#rv-cortina img{filter:drop-shadow(0 0 14px rgba(210,255,2,.45));animation:rvLogoGlow 2.4s ease-in-out infinite}
+@keyframes rvGlowIn{to{opacity:.9}}
+@keyframes rvGlow{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes rvLogoGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(210,255,2,.28))}50%{filter:drop-shadow(0 0 22px rgba(210,255,2,.6))}}
+@media(prefers-reduced-motion:reduce){#rv-cortina::before,#rv-cortina img{animation:none}#rv-cortina.in::before,#rv-cortina.cov::before{opacity:.7}}
