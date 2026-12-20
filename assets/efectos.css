@@ -360,14 +360,10 @@ html.js.rv-ready .ftr__bot[data-rv]{opacity:1!important;transform:none!important
 .intro__pin>.topo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 @media(max-width:900px){.intro__pin>.topo{display:none}}
 
-/* logo reactivo: al pasar el ratón se rellena de acento con un barrido y se inclina (solo con ratón) */
+/* logo reactivo: la «o» de visions (el ojo) se colorea con el acento al pasar el ratón (solo con ratón) */
 @media(hover:hover) and (pointer:fine){
-.hdr .logo{position:relative;isolation:isolate;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.hdr .logo::before,.hdr .logo::after{content:"";position:absolute;pointer-events:none;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
-.hdr .logo::before{inset:-9px -14px;z-index:-1;border-radius:12px;background:#d2ff02;clip-path:inset(0 100% 0 0 round 12px)}
-.hdr .logo::after{inset:0;background:#131313;-webkit-mask:url(/assets/logo-blanco.png) center/100% 100% no-repeat;mask:url(/assets/logo-blanco.png) center/100% 100% no-repeat;clip-path:inset(-12px 100% -12px -16px)}
-.hdr .logo:hover,.hdr .logo:focus-visible{transform:rotate(-2.5deg) scale(1.06)}
-.hdr .logo:hover::before,.hdr .logo:focus-visible::before{clip-path:inset(0 0 0 0 round 12px)}
-.hdr .logo:hover::after,.hdr .logo:focus-visible::after{clip-path:inset(-12px -16px -12px -16px)}
+.hdr .logo{position:relative}
+.hdr .logo::after{content:"";position:absolute;inset:0;pointer-events:none;background:#d2ff02;-webkit-mask:url(/assets/logo-blanco.png) center/100% 100% no-repeat;mask:url(/assets/logo-blanco.png) center/100% 100% no-repeat;clip-path:inset(58% 31.5% 0 49.9%);opacity:0;transform:scale(1);transform-origin:59.6% 79%;transition:opacity .3s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.hdr .logo:hover::after,.hdr .logo:focus-visible::after{opacity:1;transform:scale(1.14)}
 }
-@media(prefers-reduced-motion:reduce){.hdr .logo,.hdr .logo::before,.hdr .logo::after{transition:none!important}.hdr .logo:hover,.hdr .logo:focus-visible{transform:none}}
+@media(prefers-reduced-motion:reduce){.hdr .logo::after{transition:opacity .01s!important}.hdr .logo:hover::after,.hdr .logo:focus-visible::after{transform:none}}
