@@ -85,10 +85,10 @@ background:linear-gradient(#fff,#fff) 0 0/22px 2px,linear-gradient(#fff,#fff) 0 
 .ftr__big{transform-origin:0 100%;transform:translateY(calc((1 - var(--pie,1))*34px)) scale(calc(.84 + .16*var(--pie,1)));opacity:calc(.25 + .75*var(--pie,1))}
 /* cortina entre páginas */
 #rv-cortina{position:fixed;inset:0;z-index:2147483000;background:#131313;display:grid;place-items:center;transform:translateY(101%);will-change:transform;pointer-events:none}
-#rv-cortina img{width:clamp(170px,30vw,300px);aspect-ratio:3.3/1;object-fit:contain;clip-path:inset(0 100% 0 0);position:relative}
+#rv-cortina img{width:clamp(170px,30vw,300px);aspect-ratio:3.3/1;object-fit:contain;clip-path:inset(0 0 100% 0);transform:translateY(55%) scale(.94);position:relative}
 #rv-cortina.in{transform:none;transition:transform .6s cubic-bezier(.76,0,.24,1);pointer-events:auto}
-#rv-cortina.in img{clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1) .5s}
-#rv-cortina.cov{transform:none;pointer-events:auto}#rv-cortina.cov img{clip-path:inset(0)}
+#rv-cortina.in img{clip-path:inset(0);transform:none;transition:clip-path .8s cubic-bezier(.16,1,.3,1) .5s,transform .8s cubic-bezier(.16,1,.3,1) .5s}
+#rv-cortina.cov{transform:none;pointer-events:auto}#rv-cortina.cov img{clip-path:inset(0);transform:none}
 #rv-cortina.out{transform:translateY(-101%);transition:transform .75s cubic-bezier(.76,0,.24,1)}
 html.rv-cov::after{content:"";position:fixed;inset:0;background:#131313 url(logo-blanco.png) center/clamp(170px,30vw,300px) auto no-repeat;z-index:2147482999}
 @media(prefers-reduced-motion:reduce){.hdr{animation:none}html.rv-cov::after{display:none}.hero{transform:none!important;border-radius:0!important;opacity:1!important}.ftr__big{transform:none;opacity:1}.items.tl .it{opacity:1;transform:none}}
@@ -395,12 +395,3 @@ h1,.hero__title{letter-spacing:-.04em}
 .rs-menu a svg{flex:none}
 @media(max-width:809px){.rs-menu{display:none!important}}
 @media(prefers-reduced-motion:reduce){.rs-menu,.rs-menu a{transition:none!important}}
-
-/* destello suave que recorre el borde del logo en la cortina (de esquina a esquina) */
-#rv-cortina::after{content:"";position:absolute;left:50%;top:50%;width:clamp(170px,30vw,300px);aspect-ratio:3.3/1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;
--webkit-mask:url(logo-blanco.png) center/contain no-repeat;mask:url(logo-blanco.png) center/contain no-repeat;
-background:linear-gradient(115deg,transparent 42%,#d2ff02 50%,transparent 58%) 100% 0/300% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(210,255,2,.5));clip-path:inset(0 100% 0 0)}
-#rv-cortina.in::after{opacity:.8;clip-path:inset(0);transition:clip-path .7s cubic-bezier(.76,0,.24,1) .5s;animation:rvSweep 2.2s ease-in-out 1.2s infinite}
-#rv-cortina.cov::after{opacity:.8;clip-path:inset(0);animation:rvSweep 2.2s ease-in-out infinite}
-@keyframes rvSweep{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-@media(prefers-reduced-motion:reduce){#rv-cortina::after{animation:none!important;opacity:0}}
