@@ -396,12 +396,11 @@ h1,.hero__title{letter-spacing:-.04em}
 @media(max-width:809px){.rs-menu{display:none!important}}
 @media(prefers-reduced-motion:reduce){.rs-menu,.rs-menu a{transition:none!important}}
 
-/* resplandor animado del logo en la cortina */
-#rv-cortina::before{content:"";position:absolute;left:50%;top:50%;width:clamp(300px,56vw,620px);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(210,255,2,.34),rgba(210,255,2,.12) 55%,rgba(210,255,2,0));filter:blur(18px)}
-#rv-cortina.in::before{animation:rvGlowIn .7s ease .5s forwards,rvGlow 2.4s ease-in-out 1.2s infinite}
-#rv-cortina.cov::before{opacity:.9;animation:rvGlow 2.4s ease-in-out infinite}
-#rv-cortina img{filter:drop-shadow(0 0 14px rgba(210,255,2,.45));animation:rvLogoGlow 2.4s ease-in-out infinite}
-@keyframes rvGlowIn{to{opacity:.9}}
-@keyframes rvGlow{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
-@keyframes rvLogoGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(210,255,2,.28))}50%{filter:drop-shadow(0 0 22px rgba(210,255,2,.6))}}
-@media(prefers-reduced-motion:reduce){#rv-cortina::before,#rv-cortina img{animation:none}#rv-cortina.in::before,#rv-cortina.cov::before{opacity:.7}}
+/* destello suave que recorre el borde del logo en la cortina (de esquina a esquina) */
+#rv-cortina::after{content:"";position:absolute;left:50%;top:50%;width:clamp(170px,30vw,300px);aspect-ratio:3.3/1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;
+-webkit-mask:url(logo-blanco.png) center/contain no-repeat;mask:url(logo-blanco.png) center/contain no-repeat;
+background:linear-gradient(115deg,transparent 42%,#d2ff02 50%,transparent 58%) 100% 0/300% 100% no-repeat;filter:drop-shadow(0 0 5px rgba(210,255,2,.5));clip-path:inset(0 100% 0 0)}
+#rv-cortina.in::after{opacity:.8;clip-path:inset(0);transition:clip-path .7s cubic-bezier(.76,0,.24,1) .5s;animation:rvSweep 2.2s ease-in-out 1.2s infinite}
+#rv-cortina.cov::after{opacity:.8;clip-path:inset(0);animation:rvSweep 2.2s ease-in-out infinite}
+@keyframes rvSweep{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){#rv-cortina::after{animation:none!important;opacity:0}}
