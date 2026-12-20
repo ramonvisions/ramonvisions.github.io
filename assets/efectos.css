@@ -367,3 +367,9 @@ html.js.rv-ready .ftr__bot[data-rv]{opacity:1!important;transform:none!important
 .hdr .logo:hover::after,.hdr .logo:focus-visible::after{opacity:1;transform:scale(1.14)}
 }
 @media(prefers-reduced-motion:reduce){.hdr .logo::after{transition:opacity .01s!important}.hdr .logo:hover::after,.hdr .logo:focus-visible::after{transform:none}}
+
+/* ---- títulos en Space Grotesk (el resto del texto sigue en Inter) ---- */
+h1,h2,h3,.hero__title,.slash,.card__t strong,.acc__t strong,.wk__t,.ftr__big,.mosaic__t{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+h1,.hero__title{letter-spacing:-.04em}
+.slash,.card__t strong,.wk__t,.acc__t strong{letter-spacing:-.02em}
+.ftr__big{letter-spacing:-.05em}
