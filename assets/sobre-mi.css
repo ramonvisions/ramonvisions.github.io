@@ -1,0 +1,29 @@
+/* Animaciones solo de "Sobre mí" (no afectan al resto de la web) */
+.sm-h1 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.sm-h1 .wi{display:inline-block;transform:translateY(112%);transition:transform 1.05s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*75ms)}
+.sm-go .sm-h1 .wi{transform:none}
+
+/* subrayado verde de marca */
+.mk{background:linear-gradient(#d2ff02,#d2ff02) 0 100%/0% .14em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.06em;transition:background-size 1.1s cubic-bezier(.6,0,.2,1) 1s}
+.sm-go .mk{background-size:100% .14em}
+.sm-hl{background:linear-gradient(#d2ff02,#d2ff02) 0 100%/calc(var(--u,0)*100%) .14em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.08em}
+
+/* retrato: se descubre de abajo arriba y la foto se mueve con el scroll */
+.pw{position:relative;width:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111;clip-path:inset(0 0 100% 0 round 16px)}
+.sm-go .pw{clip-path:inset(0 0 0 0 round 16px);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1) .25s}
+.pw .portrait{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;scale:1.28;transform:translate3d(0,var(--py,0px),0);transition:scale 2.2s cubic-bezier(.2,.8,.2,1) .25s;will-change:transform}
+.sm-go .pw .portrait{scale:1.08}
+
+/* banda con textos que se desplazan al hacer scroll */
+.smq{overflow:hidden;padding-block:clamp(18px,3vw,44px) clamp(8px,1.5vw,20px);user-select:none}
+.smq .mq{font-size:clamp(46px,9.5vw,164px);line-height:1;color:var(--ink)}
+.smq .mq--a{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.055em;text-transform:uppercase;color:var(--ink)}
+.smq .mq--a i{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;text-transform:none;color:var(--faint)}
+.smq .mq--b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--faint);margin-top:.04em}
+.smq .mq__t{gap:.35em}
+
+/* firma final */
+.sm-sign{display:flex;justify-content:center;padding-block:clamp(40px,8vw,110px) clamp(20px,4vw,50px)}
+.sm-sign .signature{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){.sm-h1 .wi,.mk,.pw,.pw .portrait{transition:none!important}}
