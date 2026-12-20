@@ -351,3 +351,8 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 .ftr__bot{justify-content:center;text-align:center}
 /* la línea legal del pie queda al borde de la pantalla y su animación de entrada no llegaba a activarse: siempre visible */
 html.js.rv-ready .ftr__bot[data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+
+/* cabeceras de álbum: aire entre título y subtítulo, sin que se pisen */
+.pagehead h1{line-height:1.06;margin-bottom:clamp(14px,2vw,24px);text-wrap:balance}
+.pagehead .crumb{margin-bottom:clamp(10px,1.4vw,16px)}
+@media(max-width:700px){.pagehead h1{font-size:clamp(38px,11vw,52px);line-height:1.08}}
