@@ -22,7 +22,7 @@
   if (!reduce) {
     document.addEventListener("click", (e) => {
       const a = e.target.closest && e.target.closest("a[href]");
-      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!a || a.hasAttribute("aria-haspopup") || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.target === "_blank" || a.hasAttribute("download") || !same(a.href)) return;
       const u = new URL(a.href);
       if (u.pathname === location.pathname && u.search === location.search) return;
@@ -414,4 +414,42 @@ void main(){
     add(document.querySelector(".nav"), true);
     add(document.querySelector(".ftr__cols > div"), false);
   } catch (e) {}
+})();
+
+/* ---- botón "Mis redes": al pulsar se despliegan Instagram y TikTok ---- */
+(() => {
+  const chip = document.querySelector(".hdr .chip--ig");
+  if (!chip) return;
+  const LINKS = [
+    { t: "Instagram", u: "https://www.instagram.com/ramonvisions/", i: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>' },
+    { t: "TikTok", u: "https://www.tiktok.com/@ramonvisions", i: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.4 5 4.7"/>' },
+  ];
+  const menu = document.createElement("div");
+  menu.className = "rs-menu"; menu.id = "rs-menu"; menu.setAttribute("role", "menu"); menu.hidden = true;
+  LINKS.forEach((l) => {
+    const a = document.createElement("a");
+    a.href = l.u; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("role", "menuitem");
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + l.i + "</svg><span>" + l.t + "</span>";
+    menu.append(a);
+  });
+  document.body.append(menu);
+  chip.setAttribute("aria-haspopup", "menu"); chip.setAttribute("aria-expanded", "false"); chip.setAttribute("aria-controls", "rs-menu");
+  let timer;
+  const place = () => {
+    const r = chip.getBoundingClientRect();
+    menu.style.top = r.bottom + window.scrollY + 8 + "px";
+    menu.style.right = document.documentElement.clientWidth - r.right + "px";
+  };
+  const open = () => { clearTimeout(timer); place(); menu.hidden = false; requestAnimationFrame(() => menu.classList.add("open")); chip.setAttribute("aria-expanded", "true"); };
+  const close = (back) => {
+    if (menu.hidden) return;
+    menu.classList.remove("open"); chip.setAttribute("aria-expanded", "false");
+    timer = setTimeout(() => { menu.hidden = true; }, 200);
+    if (back) chip.focus();
+  };
+  chip.addEventListener("click", (e) => { e.preventDefault(); menu.classList.contains("open") ? close() : open(); });
+  document.addEventListener("click", (e) => { if (!menu.contains(e.target) && !chip.contains(e.target)) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
+  addEventListener("resize", () => close());
+  addEventListener("scroll", () => close(), { passive: true });
 })();

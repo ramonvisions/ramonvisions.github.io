@@ -383,3 +383,15 @@ h1,.hero__title{letter-spacing:-.04em}
 .chk input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .form__st.ok{display:inline-block;justify-self:start;background:var(--accent);color:#131313;padding:10px 14px;border-radius:8px;font-weight:500}
 .nav a[aria-current]{opacity:1;background:var(--accent);color:#131313;border-radius:5px;padding:0 6px;margin-left:-6px;align-self:flex-start}
+
+/* ---- menú desplegable de "Mis redes" ---- */
+.rs-menu{position:absolute;z-index:70;min-width:180px;display:grid;gap:2px;padding:6px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);opacity:0;transform:translateY(-6px) scale(.96);transform-origin:top right;transition:opacity .2s ease,transform .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.rs-menu[hidden]{display:none}
+.rs-menu.open{opacity:1;transform:none;pointer-events:auto}
+.rs-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:14px;letter-spacing:-.006em;transition:background .15s,transform .2s;opacity:0;transform:translateY(-4px)}
+.rs-menu.open a{opacity:1;transform:none;transition:background .15s,opacity .25s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.rs-menu.open a:nth-child(1){transition-delay:0s,.04s,.04s}.rs-menu.open a:nth-child(2){transition-delay:0s,.09s,.09s}
+.rs-menu a:hover,.rs-menu a:focus-visible{background:var(--accent);color:#131313;outline:none}
+.rs-menu a svg{flex:none}
+@media(max-width:809px){.rs-menu{display:none!important}}
+@media(prefers-reduced-motion:reduce){.rs-menu,.rs-menu a{transition:none!important}}
