@@ -405,7 +405,8 @@ void main(){
     function add(box, sel) {
       if (!box || box.querySelector('a[href="/mi-equipo"]')) return;
       var s = box.querySelector('a[href="/sobre-mi"]'); if (!s) return;
-      var a = document.createElement("a"); a.href = "/mi-equipo"; a.textContent = "Mi equipo";
+      var a = s.cloneNode(true); a.href = "/mi-equipo"; a.removeAttribute("aria-current");
+      var sp = a.querySelectorAll("span"); if (sp.length) { for (var i = 0; i < sp.length; i++) if (!sp[i].children.length) sp[i].textContent = "Mi equipo"; } else a.textContent = "Mi equipo";
       if (sel && location.pathname.indexOf("/mi-equipo") === 0) { a.setAttribute("aria-current", "page"); s.removeAttribute("aria-current"); }
       s.after(a);
     }
