@@ -447,7 +447,17 @@ void main(){
     timer = setTimeout(() => { menu.hidden = true; }, 200);
     if (back) chip.focus();
   };
-  chip.addEventListener("click", (e) => { e.preventDefault(); menu.classList.contains("open") ? close() : open(); });
+  const hover = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  let leave;
+  const stay = () => clearTimeout(leave);
+  chip.addEventListener("click", (e) => { e.preventDefault(); if (hover) { open(); return; } menu.classList.contains("open") ? close() : open(); });
+  if (hover) {
+    chip.addEventListener("mouseenter", () => { stay(); if (!menu.classList.contains("open")) open(); });
+    [chip, menu].forEach((el) => {
+      el.addEventListener("mouseenter", stay);
+      el.addEventListener("mouseleave", () => { stay(); leave = setTimeout(() => close(), 180); });
+    });
+  }
   document.addEventListener("click", (e) => { if (!menu.contains(e.target) && !chip.contains(e.target)) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
   addEventListener("resize", () => close());
