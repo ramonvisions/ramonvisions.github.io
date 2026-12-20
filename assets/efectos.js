@@ -398,3 +398,18 @@ void main(){
     }
   } catch (e) {}
 })();
+
+/* enlace «Mi equipo» en el menú superior y en el pie */
+(function () {
+  try {
+    function add(box, sel) {
+      if (!box || box.querySelector('a[href="/mi-equipo"]')) return;
+      var s = box.querySelector('a[href="/sobre-mi"]'); if (!s) return;
+      var a = document.createElement("a"); a.href = "/mi-equipo"; a.textContent = "Mi equipo";
+      if (sel && location.pathname.indexOf("/mi-equipo") === 0) { a.setAttribute("aria-current", "page"); s.removeAttribute("aria-current"); }
+      s.after(a);
+    }
+    add(document.querySelector(".nav"), true);
+    add(document.querySelector(".ftr__cols > div"), false);
+  } catch (e) {}
+})();
