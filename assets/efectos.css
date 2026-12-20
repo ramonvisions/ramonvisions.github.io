@@ -373,3 +373,13 @@ h1,h2,h3,.hero__title,.slash,.card__t strong,.acc__t strong,.wk__t,.ftr__big,.mo
 h1,.hero__title{letter-spacing:-.04em}
 .slash,.card__t strong,.wk__t,.acc__t strong{letter-spacing:-.02em}
 .ftr__big{letter-spacing:-.05em}
+
+/* ---- color de acento (#d2ff02): checkbox, mensaje de envío y página actual ---- */
+:root{--accent:#d2ff02}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--faint);border-radius:5px;background:transparent;display:grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
+.chk input::after{content:"";width:10px;height:6px;border-left:2px solid #131313;border-bottom:2px solid #131313;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .15s}
+.chk input:checked{background:var(--accent);border-color:var(--accent)}
+.chk input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.chk input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.form__st.ok{display:inline-block;justify-self:start;background:var(--accent);color:#131313;padding:10px 14px;border-radius:8px;font-weight:500}
+.nav a[aria-current]{opacity:1;background:var(--accent);color:#131313;border-radius:5px;padding:0 6px;margin-left:-6px;align-self:flex-start}
