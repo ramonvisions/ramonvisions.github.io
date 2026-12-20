@@ -1,0 +1,13 @@
+MODELOS 3D DE "MI EQUIPO"
+=========================
+Sube aqui los tres archivos .glb con EXACTAMENTE estos nombres:
+
+  sony-a6700.glb          -> Camara Sony Alpha A6700
+  sony-e-18-135.glb       -> Objetivo Sony E 18-135 mm f/3.5-5.6 OSS
+  sony-fe-70-200-gm2.glb  -> Objetivo Sony FE 70-200 mm f/2.8 GM OSS II
+
+Mientras un archivo no exista, la tarjeta sigue mostrando su foto.
+Si quieres otros nombres, cambia el atributo data-model de cada tarjeta en /mi-equipo/index.html.
+
+Recomendaciones del archivo: formato GLB, objeto solo (sin suelo ni fondo), centrado en el origen,
+orientado con el frente hacia +Z, escala real en metros, menos de 3 MB y texturas de 1024-2048 px.
