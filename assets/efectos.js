@@ -352,6 +352,7 @@ void main(){
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "100px" }).observe(f);
   }
   topo($(".ftr"), 1.9);
+  if (matchMedia("(min-width:901px)").matches) topo($(".intro__pin"), 2.2);
 })();
 
 /* iconos de pestaña (claro/oscuro) y apple-touch-icon */
