@@ -409,7 +409,7 @@ void main(){
       var a = s.cloneNode(true); a.href = "/mi-equipo"; a.removeAttribute("aria-current");
       var sp = a.querySelectorAll("span"); if (sp.length) { for (var i = 0; i < sp.length; i++) if (!sp[i].children.length) sp[i].textContent = "Mi equipo"; } else a.textContent = "Mi equipo";
       if (sel && location.pathname.indexOf("/mi-equipo") === 0) { a.setAttribute("aria-current", "page"); s.removeAttribute("aria-current"); }
-      s.after(a);
+      (box.querySelector('a[href="/works"]') || s).after(a);
     }
     add(document.querySelector(".nav"), true);
     add(document.querySelector(".ftr__cols > div"), false);
