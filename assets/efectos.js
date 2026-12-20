@@ -383,8 +383,8 @@ void main(){
       m.x += (m.tx - m.x) * k; m.y += (m.ty - m.y) * k; m.a += (m.ta - m.a) * (1 - Math.pow(m.ta ? .002 : .02, dt));
       for (var i = rip.length - 1; i >= 0; i--) { rip[i].t += dt; if (rip[i].t > 1.1) rip.splice(i, 1); }
       cx.clearRect(0, 0, W, H);
-      var col = "210,255,2", lt = dark.matches ? 1 : 1.35;
-      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + ((dark.matches ? .09 : .17) * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
+      var col = "210,255,2", lt = dark.matches ? .6 : .85;
+      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + ((dark.matches ? .045 : .09) * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
       cx.fillStyle = halo; cx.fillRect(m.x - R * 1.2, m.y - R * 1.2, R * 2.4, R * 2.4);
       var x0 = Math.max(0, Math.floor((m.x - R - O) / S)), x1 = Math.ceil((m.x + R - O) / S), y0 = Math.max(0, Math.floor((m.y - R - O) / S)), y1 = Math.ceil((m.y + R - O) / S);
       if (m.a > .01) for (var gy = y0; gy <= y1; gy++) for (var gx = x0; gx <= x1; gx++) {
