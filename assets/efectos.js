@@ -470,7 +470,9 @@ void main(){
   if (!wrap || !ab) return;
   const cv = document.createElement("canvas"); cv.className = "about-fx"; cv.setAttribute("aria-hidden", "true");
   wrap.insertBefore(cv, wrap.firstChild);
-  const cx = cv.getContext("2d"); if (!cx) { cv.remove(); return; }
+  const lnA = document.createElement("div"), lnB = document.createElement("div");
+  lnA.className = lnB.className = "about-ln"; lnA.setAttribute("aria-hidden", "true"); lnB.setAttribute("aria-hidden", "true"); wrap.append(lnA, lnB);
+  const cx = cv.getContext("2d"); if (!cx) { cv.remove(); lnA.remove(); lnB.remove(); return; }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, mob = matchMedia("(max-width:809.98px)");
   const S = .6; let W = 0, H = 0, vis = false, raf = 0, last = 0, lines = [], grain = null;
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ra = (a, b) => a + (b - a) * rnd();
@@ -504,6 +506,7 @@ void main(){
   const size = () => {
     const top = ab.offsetTop, h = Math.max(0, wrap.offsetHeight - top);
     cv.style.top = top + "px"; cv.style.height = h + "px";
+    lnA.style.top = top + "px"; lnB.style.top = (top + ab.offsetHeight - 1) + "px";
     W = cv.width = Math.round(wrap.clientWidth * S); H = cv.height = Math.round(h * S);
     build(); draw(reduce ? 0 : performance.now() / 1000);
   };
