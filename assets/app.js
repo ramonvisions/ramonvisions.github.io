@@ -31,7 +31,7 @@
       const d = new FormData(form); btn.disabled = true; btn.textContent = "Enviando…"; st.textContent = ""; st.className = "form__st";
       try {
         const r = await fetch("https://formsubmit.co/ajax/" + form.dataset.mailto, {
-          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          method: "POST", signal: AbortSignal.timeout?.(15000), headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ nombre: d.get("nombre"), email: d.get("email"), mensaje: d.get("mensaje"), _subject: "Contacto desde la web: " + d.get("nombre"), _template: "table", _captcha: "false", _honey: "" }),
         });
         const j = await r.json().catch(() => ({}));
