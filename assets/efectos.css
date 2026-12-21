@@ -405,3 +405,15 @@ h1,.hero__title{letter-spacing:-.04em}
 .intro-wrap::after{height:var(--fade);background:linear-gradient(180deg,#131313 0,rgba(19,19,19,.88) 20%,rgba(19,19,19,.62) 40%,rgba(19,19,19,.34) 60%,rgba(19,19,19,.12) 80%,rgba(19,19,19,0) 100%)}
 @media(min-width:810px){.about--c{padding-bottom:clamp(32px,6vh,72px)}.intro-wrap+.mosaic{margin-top:clamp(24px,4vw,64px)}}
 @media(max-width:809px){.intro-wrap{--fade:90px}}
+
+/* botones grises (Deportiva, Eventos, Estudio...): opacos y por encima de los puntos, para que no se vean a través */
+.chip:not(.chip--dark):not(.chip--ig),body:not(:has(.hero)) .chip--ig{position:relative;background:#dcdcdc}
+.chip:not(.chip--dark):not(.chip--ig):hover,body:not(:has(.hero)) .chip--ig:hover{background:#cbcbcb}
+@media(prefers-color-scheme:dark){
+.chip:not(.chip--dark):not(.chip--ig),body:not(:has(.hero)) .chip--ig{background:#2b2b2b}
+.chip:not(.chip--dark):not(.chip--ig):hover,body:not(:has(.hero)) .chip--ig:hover{background:#383838}
+}
+
+/* "Sobre mí": estelas de luz animadas sobre el fondo negro (canvas), detrás de los textos */
+.intro-wrap{isolation:isolate}
+.about-fx{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 180px,#000 calc(100% - var(--fade) - 40px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 180px,#000 calc(100% - var(--fade) - 40px),transparent 100%)}

@@ -463,3 +463,52 @@ void main(){
   addEventListener("resize", () => close());
   addEventListener("scroll", () => close(), { passive: true });
 })();
+
+/* ---- estelas de luz animadas sobre el fondo negro de "Sobre mí" (sin vídeo: se dibujan en un canvas) ---- */
+(() => {
+  const wrap = document.querySelector(".intro-wrap"), ab = wrap && wrap.querySelector(".about--c");
+  if (!wrap || !ab) return;
+  const cv = document.createElement("canvas"); cv.className = "about-fx"; cv.setAttribute("aria-hidden", "true");
+  wrap.insertBefore(cv, wrap.firstChild);
+  const cx = cv.getContext("2d"); if (!cx) { cv.remove(); return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, mob = matchMedia("(max-width:809.98px)");
+  const S = .6; let W = 0, H = 0, vis = false, raf = 0, last = 0, lines = [];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ra = (a, b) => a + (b - a) * rnd();
+  const build = () => {
+    seed = 7; const n = mob.matches ? 9 : 17; lines = [];
+    for (let k = 0; k < n; k++) lines.push({
+      y: (k + .5) / n + ra(-.03, .03), a1: ra(.03, .09), f1: ra(.5, 1.5), s1: ra(.05, .13), p1: ra(0, 6.28),
+      a2: ra(.01, .035), f2: ra(1.6, 3.2), s2: ra(.08, .2), p2: ra(0, 6.28),
+      lw: ra(.6, 1.5), al: ra(.04, .1), lime: k % 4 === 1
+    });
+  };
+  const draw = (t) => {
+    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = "lighter"; cx.lineJoin = cx.lineCap = "round";
+    for (const l of lines) {
+      cx.beginPath();
+      for (let x = 0; x <= W + 10; x += 10) {
+        const u = x / W, y = H * (l.y + l.a1 * Math.sin(u * 6.283 * l.f1 + t * l.s1 + l.p1) + l.a2 * Math.sin(u * 6.283 * l.f2 - t * l.s2 + l.p2));
+        x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+      }
+      const c = l.lime ? "210,255,2" : "255,255,255";
+      cx.strokeStyle = "rgba(" + c + "," + (l.al * .3) + ")"; cx.lineWidth = l.lw * 6; cx.stroke();
+      cx.strokeStyle = "rgba(" + c + "," + (l.lime ? l.al * 1.1 : l.al) + ")"; cx.lineWidth = l.lw; cx.stroke();
+    }
+  };
+  const size = () => {
+    const top = ab.offsetTop, h = Math.max(0, wrap.offsetHeight - top);
+    cv.style.top = top + "px"; cv.style.height = h + "px";
+    W = cv.width = Math.round(wrap.clientWidth * S); H = cv.height = Math.round(h * S);
+    build(); draw(reduce ? 0 : performance.now() / 1000);
+  };
+  const loop = (ms) => {
+    raf = vis ? requestAnimationFrame(loop) : 0;
+    if (ms - last < 33) return; last = ms; draw(ms / 1000);
+  };
+  if (!reduce) new IntersectionObserver(([e]) => {
+    vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop);
+  }, { rootMargin: "100px" }).observe(cv);
+  addEventListener("resize", size); addEventListener("load", size);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(size).observe(wrap);
+  size();
+})();
