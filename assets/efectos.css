@@ -330,7 +330,10 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 /* tarjetas de Trabajos (ordenador): flecha de acento y título que se desplaza al pasar el ratón */
 @media(hover:hover){.card__t strong{display:inline-block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.card__t strong::after{content:" \2197";color:#d2ff02;display:inline-block;opacity:0;transform:translate(-6px,6px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}.card:hover .card__t strong{transform:translateY(-3px)}.card:hover .card__t strong::after{opacity:1;transform:none}}
 /* subrayados en color de acento que se dibujan al hacer scroll en Sobre mí */
-.about--c .ul{background:linear-gradient(#d2ff02,#d2ff02) 0 100%/calc(var(--u,0)*100%) .09em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.05em}
+.about--c .ul{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23d2ff02' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='3.4' d='M1.5 7.2C12 4.4 20 8.6 33 6S55 4.2 67 7.2 88 4.8 98.5 6.4'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='2.2' d='M4 9.6C20 7.8 38 10.8 56 9S86 9.8 96 8.4'/%3E%3C/g%3E%3C/svg%3E") 0 100%/calc(var(--u,0)*102%) .32em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:.14em}
+/* "Cada foto cuenta algo": halo suave para leerse sobre las fotos claras; menos hueco bajo el mosaico */
+.mosaic .mosaic__t{text-shadow:0 0 .35em var(--bg),0 0 .9em var(--bg)}
+.mosaic{padding-bottom:40px}
 /* ===== centrado (probar): cabecera de Trabajos, título de la tira en móvil, cierre del pie y cabeceras de página ===== */
 .worksHead{flex-direction:column;align-items:center;text-align:center;gap:22px}
 .worksHead .lead{margin-inline:auto}
