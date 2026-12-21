@@ -18,7 +18,7 @@
   // acordeón de servicios
   const items = $$(".acc__i");
   items.forEach((it) => it.addEventListener("mouseenter", () => { items.forEach((x) => x.classList.toggle("open", x === it)); }));
-  // formulario de contacto -> se envía por correo con FormSubmit (sin servidor propio)
+  // formulario de contacto -> se envía por correo con Web3Forms (sin servidor propio)
   const form = $(".form[data-mailto]");
   if (form) {
     const btn = $("button[type=submit]", form), label = btn.textContent;
@@ -30,9 +30,9 @@
       e.preventDefault(); if (hp.value) return;
       const d = new FormData(form); btn.disabled = true; btn.textContent = "Enviando…"; st.textContent = ""; st.className = "form__st";
       try {
-        const r = await fetch("https://formsubmit.co/ajax/" + form.dataset.mailto, {
+        const r = await fetch("https://api.web3forms.com/submit", {
           method: "POST", signal: AbortSignal.timeout?.(15000), headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ nombre: d.get("nombre"), email: d.get("email"), mensaje: d.get("mensaje"), _subject: "Contacto desde la web: " + d.get("nombre"), _template: "table", _captcha: "false", _honey: "" }),
+          body: JSON.stringify({ access_key: "bae70e81-7c75-4443-bfd4-0b41322e1cb2", name: d.get("nombre"), email: d.get("email"), message: d.get("mensaje"), subject: "Contacto desde la web: " + d.get("nombre") }),
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) === "false") throw new Error(j.message || "error");
