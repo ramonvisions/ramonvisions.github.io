@@ -399,3 +399,9 @@ h1,.hero__title{letter-spacing:-.04em}
 .rs-menu a svg{flex:none}
 @media(max-width:809px){.rs-menu{display:none!important}}
 @media(prefers-reduced-motion:reduce){.rs-menu,.rs-menu a{transition:none!important}}
+
+/* transición del fondo negro al fondo con puntos: degradado a transparente (los puntos aparecen poco a poco) y menos distancia hasta la tira de fotos */
+.intro-wrap{--fade:clamp(100px,16vh,190px);background:linear-gradient(#131313,#131313) 0 0/100% calc(100% - var(--fade)) no-repeat}
+.intro-wrap::after{height:var(--fade);background:linear-gradient(180deg,#131313 0,rgba(19,19,19,.88) 20%,rgba(19,19,19,.62) 40%,rgba(19,19,19,.34) 60%,rgba(19,19,19,.12) 80%,rgba(19,19,19,0) 100%)}
+@media(min-width:810px){.about--c{padding-bottom:clamp(32px,6vh,72px)}.intro-wrap+.mosaic{margin-top:clamp(24px,4vw,64px)}}
+@media(max-width:809px){.intro-wrap{--fade:90px}}
