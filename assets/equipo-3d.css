@@ -1,6 +1,7 @@
 /* Visores 3D de "Mi equipo": el modelo ocupa el mismo hueco que la foto y la foto queda como alternativa */
-.eqc__p model-viewer{position:absolute;inset:var(--p);width:calc(100% - 2*var(--p));height:calc(100% - 2*var(--p));background:transparent;--poster-color:transparent;--progress-bar-color:transparent;--progress-mask:transparent;opacity:0;transition:opacity .7s ease;outline:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.eqc__p model-viewer{position:absolute;inset:var(--p);width:calc(100% - 2*var(--p));height:calc(100% - 2*var(--p));background:transparent;--poster-color:transparent;--progress-bar-color:transparent;--progress-mask:transparent;opacity:0;transition:opacity .7s ease;cursor:grab;-webkit-tap-highlight-color:transparent}
 .eqc__p model-viewer:active{cursor:grabbing}
 .eqc__p.is3d model-viewer{opacity:1}
 .eqc__p.is3d img{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
 .eqc:hover .eqc__p.is3d img{transform:none}
+.eqc__p model-viewer:focus{outline:none}.eqc__p model-viewer:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}

@@ -18,8 +18,8 @@
 .smq{overflow:hidden;padding-block:clamp(18px,3vw,44px) clamp(8px,1.5vw,20px);user-select:none}
 .smq .mq{font-size:clamp(46px,9.5vw,164px);line-height:1;color:var(--ink)}
 .smq .mq--a{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.055em;text-transform:uppercase;color:var(--ink)}
-.smq .mq--a i{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;text-transform:none;color:var(--faint)}
-.smq .mq--b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--faint);margin-top:.04em}
+.smq .mq--a i{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;text-transform:none;color:var(--muted)}
+.smq .mq--b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--muted);margin-top:.04em}
 .smq .mq__t{gap:.35em}
 
 

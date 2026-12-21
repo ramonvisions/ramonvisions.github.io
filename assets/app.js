@@ -3,6 +3,7 @@
   // menú móvil
   const burger = $(".burger");
   burger?.addEventListener("click", () => { const o = document.body.classList.toggle("nav-open"); burger.setAttribute("aria-expanded", o); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && burger && document.body.classList.contains("nav-open")) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); burger.focus(); } });
   // portada: diapositivas (fondo, título y botón cambian juntos)
   const slides = $$(".hero [data-slide]"), dots = $$(".hero__dots button");
   if (slides.length > 1) {
