@@ -464,7 +464,7 @@ void main(){
   addEventListener("scroll", () => close(), { passive: true });
 })();
 
-/* ---- luces desenfocadas (bokeh) y grano animados sobre el fondo negro de "Sobre mí" (sin vídeo: se dibujan en un canvas) ---- */
+/* ---- grano de película animado sobre el fondo negro de "Sobre mí" (sin vídeo: se dibujan en un canvas) ---- */
 (() => {
   const wrap = document.querySelector(".intro-wrap"), ab = wrap && wrap.querySelector(".about--c");
   if (!wrap || !ab) return;
@@ -475,7 +475,7 @@ void main(){
   const S = .6; let W = 0, H = 0, vis = false, raf = 0, last = 0, lines = [], grain = null;
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ra = (a, b) => a + (b - a) * rnd();
   const build = () => {
-    seed = 7; const n = mob.matches ? 8 : 15; lines = [];
+    seed = 7; const n = 0; lines = [];
     for (let k = 0; k < n; k++) lines.push({
       x: ra(.04, .96), y: ra(.05, .95), r: ra(26, 105) * S, ax: ra(.02, .06), ay: ra(.02, .07),
       sx: ra(.04, .1), sy: ra(.05, .12), px: ra(0, 6.28), py: ra(0, 6.28), pp: ra(0, 6.28), sp: ra(.15, .4),
