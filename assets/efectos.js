@@ -521,3 +521,11 @@ void main(){
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(size).observe(wrap);
   size();
 })();
+
+/* ---- títulos grandes: el foco de luz sigue al cursor dentro del texto ---- */
+(() => {
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".pagehead h1, .ftr h2").forEach((t) => t.addEventListener("pointermove", (e) => {
+    const r = t.getBoundingClientRect(); t.style.setProperty("--gx", (e.clientX - r.left) + "px"); t.style.setProperty("--gy", (e.clientY - r.top) + "px");
+  }));
+})();

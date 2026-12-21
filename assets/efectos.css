@@ -420,3 +420,21 @@ h1,.hero__title{letter-spacing:-.04em}
 
 /* líneas finas arriba y abajo de "Sobre mí": tapan el corte duro de la textura de la portada */
 .about-ln{position:absolute;left:0;width:100%;height:1px;background:rgba(255,255,255,.16);pointer-events:none}
+
+/* títulos grandes: resplandor blanco interior al pasar el ratón (barrido de luz + foco que sigue al cursor) */
+@keyframes lightSweep{
+  0%{background-position:0 0,100% 0,0 0;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}
+  50%{filter:drop-shadow(0 0 14px rgba(255,255,255,.4))}
+  100%{background-position:0 0,0% 0,0 0;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .pagehead h1,.ftr h2{
+      width:fit-content;max-width:100%;
+      background-image:radial-gradient(circle 150px at var(--gx,-400px) var(--gy,-400px),rgba(255,255,255,var(--ga,0)),rgba(255,255,255,0) 100%),linear-gradient(105deg,rgba(255,255,255,0) 40%,#fff 50%,rgba(255,255,255,0) 60%),linear-gradient(var(--ink),var(--ink));
+      background-size:100% 100%,300% 100%,100% 100%;background-repeat:no-repeat;background-position:0 0,100% 0,0 0;
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .pagehead h1:hover,.ftr h2:hover{--ga:.9;animation:lightSweep 1.1s ease-in-out}
+  }
+}
