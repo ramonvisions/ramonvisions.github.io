@@ -83,67 +83,8 @@
   const vis = (el) => { if (!reduce) requestAnimationFrame(() => el.classList.add("rv-on")); else el.classList.add("rv-on"); };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("rv-on"); } }), { threshold: .12, rootMargin: "0px 0px -4% 0px" });
   $$("[data-rv]").forEach((el) => { if (reduce) el.classList.add("rv-on"); else io.observe(el); });
-
-  /* mosaico (como "Scroll Images" de Framer): 9 columnas de 2 fotos que suben, se desplazan en horizontal,
-     se atenúan y llevan encima un texto que se escribe con el scroll */
-  const mos = $(".mosaic");
-  if (mos) {
-    const imgs = $$("img", mos), h2 = $(".mosaic__t", mos);
-    const mask = document.createElement("div"); mask.className = "mos__mask";
-    const strip = document.createElement("div"); strip.className = "mos__strip";
-    for (let c = 0; c < imgs.length; c += 2) {
-      const col = document.createElement("div"); col.className = "mos__col";
-      imgs.slice(c, c + 2).forEach((im) => col.append(im)); strip.append(col);
-    }
-    mask.append(strip); mos.insertBefore(mask, mos.firstChild);
-    mask.setAttribute("role", "region"); mask.setAttribute("aria-label", "Fotos destacadas (desliza en horizontal)");
-    const fo = () => { if (mask.scrollWidth > mask.clientWidth + 1) mask.tabIndex = 0; else mask.removeAttribute("tabindex"); };
-    fo(); addEventListener("resize", fo, { passive: true }); addEventListener("load", fo);
-    const ys = [2000, 1400, 700, 1400, 2000, 700, 1400, 2000, 700];
-    imgs.forEach((im, i) => { const c = Math.floor(i / 2); im.style.setProperty("--y", Math.round(ys[c % ys.length] * Math.min(1, innerHeight / 900 + .2)) + "px"); im.style.setProperty("--d", (c * .04) + "s"); });
-    if (!reduce) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); mos.classList.add("rv-on"); }, { threshold: .1 }).observe(mos);
-    else mos.classList.add("rv-on");
-
-    /* texto que se escribe */
-    let full = "", tA, tB, tC, count = -1, size = 0;
-    if (h2) {
-      full = h2.dataset.type || h2.textContent.trim(); h2.removeAttribute("data-type");
-      h2.setAttribute("aria-label", full); h2.textContent = "";
-      const wrap = document.createElement("span"); wrap.setAttribute("aria-hidden", "true"); wrap.className = "tw";
-      tA = document.createTextNode(""); tB = document.createElement("span"); tB.className = "tw__b"; tC = document.createElement("span"); tC.className = "tw__r";
-      wrap.append(tA, tB, tC); h2.append(wrap);
-    }
-    const setText = (n) => {
-      if (n === count || !h2) return; count = n;
-      const s = full.slice(0, n), cur = document.createElement("i"); cur.className = "tw__c";
-      tA.nodeValue = s.slice(0, -1); tB.textContent = s.slice(-1); tB.append(cur); tC.textContent = full.slice(n);
-    };
-    const mob = matchMedia("(max-width:809.98px)");
-    let ia = 0, ib = 0, x = 0, ticking = false;
-    const medir = () => {
-      const r = strip.getBoundingClientRect(), vw = document.documentElement.clientWidth || innerWidth;
-      const l = r.left - x, rr = r.right - x;
-      ia = -l; ib = vw - rr; if (ib > ia) ia = ib = 0;
-      if (h2) { size = Math.max(28, Math.min(104, h2.clientWidth * .08)); h2.style.fontSize = size + "px"; }
-      frame();
-    };
-    const clamp = (v) => Math.max(0, Math.min(1, v));
-    const frame = () => {
-      ticking = false; const vh = innerHeight;
-      if (mob.matches) { setText(full.length); strip.style.transform = ""; mask.style.opacity = ""; return; }
-      if (reduce) { setText(full.length); return; }
-      const r = strip.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh + r.height)), m = clamp(p);
-      x = ia + (ib - ia) * m; strip.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      const mr = mask.getBoundingClientRect(), pc = clamp((vh * .95 - (mr.top + mr.height / 2)) / (vh * .55));
-      mask.style.opacity = (1 - .72 * pc).toFixed(3);
-      if (h2) { const t = h2.getBoundingClientRect(); setText(Math.round(clamp((vh * .9 - t.top) / (vh * .55)) * full.length)); }
-    };
-    const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-    addEventListener("scroll", tick, { passive: true }); addEventListener("resize", medir);
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(medir).observe(mask);
-    setText(reduce ? full.length : 0); medir(); addEventListener("load", medir);
-  }
+  /* utilidades compartidas con portada.js y galeria.js (se cargan solo en sus páginas) */
+  window.RV = { $, $$, root, reduce, fine, io, clamp };
 
   /* exposición: en táctil, tocar alterna la foto */
   $$(".expo figure").forEach((f) => f.addEventListener("click", () => { if (!fine) f.classList.toggle("alt"); }));
@@ -245,65 +186,6 @@
   const req = () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } };
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); onScroll();
 
-  /* ---- galerías: foco + visor ---- */
-  const grids = $$(".masonry, .strip");
-  const DATOS = (() => {
-    const p = location.pathname.replace(/\/+$/, "");
-    const L = (n, d) => ({ lugar: n + " — " + d });
-    let l = null;
-    if (/cd-tuilla-vs-tineo/.test(p)) l = L("Estadio El Candín", "Tuilla, Langreo (Asturias)");
-    else if (/hurbax/.test(p)) l = L("Recinto de El Náutico", "Playa de San Lorenzo, Gijón (Asturias)");
-    else if (/conciertos/.test(p) && /fotografia-de-eventos/.test(p)) l = L("Lennon's Bar", "Lugones, Siero (Asturias)");
-    return l ? { camara: "Sony A6700", objetivo: "Sony E 18-135 mm f/3.5-5.6 OSS", ...l } : null;
-  })();
-  const fotos = [];
-  grids.forEach((g) => {
-    g.classList.add("rvg");
-    $$(":scope > img, :scope > figure", g).forEach((n) => {
-      let f = n;
-      if (n.tagName === "IMG") { f = document.createElement("figure"); f.className = "rvf"; n.replaceWith(f); f.appendChild(n); delete n.dataset.rv; f.dataset.rv = "photo"; f.style.setProperty("--d", n.style.getPropertyValue("--d")); io.observe(f); }
-      else { f.classList.add("rvf"); }
-      const ov = document.createElement("span"); ov.className = "ov"; f.appendChild(ov);
-      const im = $("img", f); if (!im) return;
-      f.addEventListener("click", () => window.abrir && window.abrir(fotos.indexOf(f)));
-      im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", "Ver en grande: " + (im.alt || "foto"));
-      im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); window.abrir && window.abrir(fotos.indexOf(f)); } });
-      fotos.push(f);
-    });
-  });
-  if (fotos.length) {
-    const v = document.createElement("div"); v.id = "rv-visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Visor de fotos");
-    v.innerHTML = `<div class="c"><img alt=""><div class="pn"><b>Cámara</b><span data-c></span><b>Objetivo</b><span data-o></span><b>Lugar</b><span data-l></span></div></div><button class="x" aria-label="Cerrar">✕</button><a class="dl" download aria-label="Descargar foto" title="Descargar foto" href="#"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="p" aria-label="Foto anterior">‹</button><button class="n" aria-label="Foto siguiente">›</button><div class="ct"></div><div class="hint" aria-hidden="true"><span class="hint__a">‹</span> Desliza para pasar de foto <span class="hint__a">›</span></div><div class="thx" role="status" aria-live="polite">¡Gracias por descargarla! Si la subes, etiquétame en <a href="https://www.instagram.com/ramonvisions/" target="_blank" rel="noopener">@ramonvisions</a> 🧡</div>`;
-    document.body.appendChild(v); v.inert = true;
-    if (DATOS) { v.classList.add("has-info"); $("[data-c]", v).textContent = DATOS.camara; $("[data-o]", v).textContent = DATOS.objetivo; $("[data-l]", v).textContent = DATOS.lugar; }
-    const im = $("img", v), ct = $(".ct", v), dl = $(".dl", v), hint = $(".hint", v), thx = $(".thx", v); let cur = 0, open = false, hT, tT, prev = null;
-    const slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "foto";
-    const pon = (i, dir = 0) => {
-      cur = (i + fotos.length) % fotos.length; const src = $("img", fotos[cur]); ct.textContent = `${cur + 1} / ${fotos.length}`;
-      const u = src.currentSrc || src.src; dl.href = u; dl.setAttribute("download", `ramonvisions-${slug}-${String(cur + 1).padStart(2, "0")}.${(u.match(/\.(jpe?g|png|webp)(\?|$)/i) || [, "jpg"])[1].toLowerCase()}`);
-      const set = () => { im.src = u; im.alt = src.alt; im.classList.remove("sale"); };
-      if (dir && !reduce) { im.style.setProperty("--dir", -dir * 40 + "px"); im.classList.add("sale"); setTimeout(set, 180); } else set();
-    };
-    const marca = () => { try { sessionStorage.setItem("rv-sw", "1"); } catch (e) {} hint.classList.remove("on"); clearTimeout(hT); };
-    const ir = (d) => { marca(); pon(cur + d, d); };
-    const abrir = function (i) {
-      prev = document.activeElement; open = true; v.inert = false; pon(i); v.classList.add("on"); root.style.overflow = "hidden"; $(".x", v).focus({ preventScroll: true });
-      let visto = false; try { visto = !!sessionStorage.getItem("rv-sw"); } catch (e) {}
-      if (!visto) { clearTimeout(hT); hT = setTimeout(() => { if (!open) return; hint.classList.add("on"); hT = setTimeout(() => hint.classList.remove("on"), 3200); }, 700); }
-    };
-    const cerrar = () => { if (!open) return; open = false; v.inert = true; prev && prev.focus && prev.focus({ preventScroll: true }); v.classList.remove("on"); root.style.overflow = ""; hint.classList.remove("on"); thx.classList.remove("on"); clearTimeout(hT); clearTimeout(tT); };
-    $(".x", v).onclick = cerrar; $(".p", v).onclick = () => ir(-1); $(".n", v).onclick = () => ir(1);
-    dl.addEventListener("click", () => { clearTimeout(tT); tT = setTimeout(() => { thx.classList.add("on"); tT = setTimeout(() => thx.classList.remove("on"), 7000); }, 600); });
-    v.addEventListener("click", (e) => { if (e.target === v || e.target.classList.contains("c")) cerrar(); });
-    addEventListener("keydown", (e) => { if (!open) return;
-      if (e.key === "Tab") { const fs = $$("button, a[href]", v).filter((x) => x.offsetParent !== null); if (!fs.length) return; const a = fs[0], z = fs[fs.length - 1];
-        if (!v.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
-      if (e.key === "Escape") cerrar(); else if (e.key === "ArrowLeft") ir(-1); else if (e.key === "ArrowRight") ir(1); });
-    let tx = null; v.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-    v.addEventListener("touchend", (e) => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) ir(d < 0 ? 1 : -1); });
-    window.abrir = abrir;
-  }
-
   /* ---- texto en rodillo en la barra superior (como los Nav link de Framer) ---- */
   $$(".hdr .nav a, .hdr .chip--ig").forEach((a) => {
     if (a.querySelector(".roll")) return;
@@ -316,6 +198,8 @@
   });
 
   /* ---- textura topográfica animada en el pie (como el shader de Framer) ---- */
+  /* en móvil/táctil: menos resolución y 30 fps para ahorrar batería */
+  const lite = !fine || matchMedia("(max-width:809.98px)").matches;
   function topo(f, K) {
     if (!f) return;
     const cv = document.createElement("canvas"); cv.className = "topo"; cv.setAttribute("aria-hidden", "true"); f.insertBefore(cv, f.firstChild);
@@ -352,10 +236,10 @@ void main(){
     const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T"), uK = gl.getUniformLocation(pr, "K");
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    const size = () => { const k = Math.min(devicePixelRatio || 1, 1.5) * .75; cv.width = Math.max(2, Math.round(f.clientWidth * k)); cv.height = Math.max(2, Math.round(f.clientHeight * k)); gl.viewport(0, 0, cv.width, cv.height); };
-    let on = false, raf = 0, t0 = performance.now(), off = 12;
+    const size = () => { const k = Math.min(devicePixelRatio || 1, 1.5) * (lite ? .5 : .75); cv.width = Math.max(2, Math.round(f.clientWidth * k)); cv.height = Math.max(2, Math.round(f.clientHeight * k)); gl.viewport(0, 0, cv.width, cv.height); };
+    let on = false, raf = 0, t0 = performance.now(), off = 12, last = 0;
     const draw = (now) => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (Date.now() / 1000) % 100000); gl.uniform1f(uK, K); };
-    const frame = (now) => { if (!cv.isConnected) { raf = 0; gl.getExtension("WEBGL_lose_context")?.loseContext(); return; } draw(now); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = on && !reduce ? requestAnimationFrame(frame) : 0; };
+    const frame = (now) => { if (!cv.isConnected) { raf = 0; gl.getExtension("WEBGL_lose_context")?.loseContext(); return; } if (lite && now - last < 33) { raf = on && !reduce ? requestAnimationFrame(frame) : 0; return; } last = now; draw(now); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = on && !reduce ? requestAnimationFrame(frame) : 0; };
     size(); draw(performance.now()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); addEventListener("resize", () => { size(); if (!raf) frame(performance.now()); });
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "100px" }).observe(f);
   }
@@ -470,64 +354,6 @@ void main(){
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
   addEventListener("resize", () => close());
   addEventListener("scroll", () => close(), { passive: true });
-})();
-
-/* ---- grano de película animado sobre el fondo negro de "Sobre mí" (sin vídeo: se dibujan en un canvas) ---- */
-(() => {
-  const wrap = document.querySelector(".intro-wrap"), ab = wrap && wrap.querySelector(".about--c");
-  if (!wrap || !ab) return;
-  const cv = document.createElement("canvas"); cv.className = "about-fx"; cv.setAttribute("aria-hidden", "true");
-  wrap.insertBefore(cv, wrap.firstChild);
-  const lnA = document.createElement("div"), lnB = document.createElement("div");
-  lnA.className = lnB.className = "about-ln"; lnA.setAttribute("aria-hidden", "true"); lnB.setAttribute("aria-hidden", "true"); wrap.append(lnA, lnB);
-  const cx = cv.getContext("2d"); if (!cx) { cv.remove(); lnA.remove(); lnB.remove(); return; }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, mob = matchMedia("(max-width:809.98px)");
-  const S = .6; let W = 0, H = 0, vis = false, raf = 0, last = 0, lines = [], grain = null;
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ra = (a, b) => a + (b - a) * rnd();
-  const build = () => {
-    seed = 7; const n = 0; lines = [];
-    for (let k = 0; k < n; k++) lines.push({
-      x: ra(.04, .96), y: ra(.05, .95), r: ra(26, 105) * S, ax: ra(.02, .06), ay: ra(.02, .07),
-      sx: ra(.04, .1), sy: ra(.05, .12), px: ra(0, 6.28), py: ra(0, 6.28), pp: ra(0, 6.28), sp: ra(.15, .4),
-      al: ra(.05, .11), lime: k % 5 === 2
-    });
-    const g = document.createElement("canvas"); g.width = g.height = 128; const gx = g.getContext("2d"), im = gx.createImageData(128, 128);
-    for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
-    gx.putImageData(im, 0, 0); grain = cx.createPattern(g, "repeat");
-  };
-  const draw = (t) => {
-    cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = "lighter";
-    for (const l of lines) {
-      const x = (l.x + l.ax * Math.sin(t * l.sx + l.px)) * W, y = (l.y + l.ay * Math.sin(t * l.sy + l.py)) * H;
-      const a = l.al * (.7 + .3 * Math.sin(t * l.sp + l.pp)), c = l.lime ? "210,255,2" : "255,255,255";
-      const g = cx.createRadialGradient(x, y, 0, x, y, l.r);
-      g.addColorStop(0, "rgba(" + c + "," + a * .55 + ")"); g.addColorStop(.7, "rgba(" + c + "," + a * .8 + ")");
-      g.addColorStop(.92, "rgba(" + c + "," + a + ")"); g.addColorStop(1, "rgba(" + c + ",0)");
-      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, l.r, 0, 6.283); cx.fill();
-    }
-    if (grain) {
-      const k = Math.floor(t * 12); cx.globalCompositeOperation = "source-over"; cx.globalAlpha = .05;
-      cx.setTransform(1, 0, 0, 1, (k * 53) % 128, (k * 97) % 128); cx.fillStyle = grain;
-      cx.fillRect(-128, -128, W + 256, H + 256); cx.globalAlpha = 1; cx.setTransform(1, 0, 0, 1, 0, 0);
-    }
-  };
-  const size = () => {
-    const top = ab.offsetTop, h = Math.max(0, wrap.offsetHeight - top);
-    cv.style.top = top + "px"; cv.style.height = h + "px";
-    lnA.style.top = top + "px"; lnB.style.top = (top + ab.offsetHeight - 1) + "px";
-    W = cv.width = Math.round(wrap.clientWidth * S); H = cv.height = Math.round(h * S);
-    build(); draw(reduce ? 0 : performance.now() / 1000);
-  };
-  const loop = (ms) => {
-    raf = vis ? requestAnimationFrame(loop) : 0;
-    if (ms - last < 33) return; last = ms; draw(ms / 1000);
-  };
-  if (!reduce) new IntersectionObserver(([e]) => {
-    vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop);
-  }, { rootMargin: "100px" }).observe(cv);
-  addEventListener("resize", size); addEventListener("load", size);
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(size).observe(wrap);
-  size();
 })();
 
 /* ---- títulos grandes: el foco de luz sigue al cursor dentro del texto ---- */
