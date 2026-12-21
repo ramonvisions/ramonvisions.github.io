@@ -464,7 +464,7 @@ void main(){
   addEventListener("scroll", () => close(), { passive: true });
 })();
 
-/* ---- estelas de luz animadas sobre el fondo negro de "Sobre mí" (sin vídeo: se dibujan en un canvas) ---- */
+/* ---- luces desenfocadas (bokeh) y grano animados sobre el fondo negro de "Sobre mí" (sin vídeo: se dibujan en un canvas) ---- */
 (() => {
   const wrap = document.querySelector(".intro-wrap"), ab = wrap && wrap.querySelector(".about--c");
   if (!wrap || !ab) return;
@@ -472,27 +472,33 @@ void main(){
   wrap.insertBefore(cv, wrap.firstChild);
   const cx = cv.getContext("2d"); if (!cx) { cv.remove(); return; }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, mob = matchMedia("(max-width:809.98px)");
-  const S = .6; let W = 0, H = 0, vis = false, raf = 0, last = 0, lines = [];
+  const S = .6; let W = 0, H = 0, vis = false, raf = 0, last = 0, lines = [], grain = null;
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ra = (a, b) => a + (b - a) * rnd();
   const build = () => {
-    seed = 7; const n = mob.matches ? 9 : 17; lines = [];
+    seed = 7; const n = mob.matches ? 8 : 15; lines = [];
     for (let k = 0; k < n; k++) lines.push({
-      y: (k + .5) / n + ra(-.03, .03), a1: ra(.03, .09), f1: ra(.5, 1.5), s1: ra(.05, .13), p1: ra(0, 6.28),
-      a2: ra(.01, .035), f2: ra(1.6, 3.2), s2: ra(.08, .2), p2: ra(0, 6.28),
-      lw: ra(.6, 1.5), al: ra(.04, .1), lime: k % 4 === 1
+      x: ra(.04, .96), y: ra(.05, .95), r: ra(26, 105) * S, ax: ra(.02, .06), ay: ra(.02, .07),
+      sx: ra(.04, .1), sy: ra(.05, .12), px: ra(0, 6.28), py: ra(0, 6.28), pp: ra(0, 6.28), sp: ra(.15, .4),
+      al: ra(.05, .11), lime: k % 5 === 2
     });
+    const g = document.createElement("canvas"); g.width = g.height = 128; const gx = g.getContext("2d"), im = gx.createImageData(128, 128);
+    for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    gx.putImageData(im, 0, 0); grain = cx.createPattern(g, "repeat");
   };
   const draw = (t) => {
-    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = "lighter"; cx.lineJoin = cx.lineCap = "round";
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = "lighter";
     for (const l of lines) {
-      cx.beginPath();
-      for (let x = 0; x <= W + 10; x += 10) {
-        const u = x / W, y = H * (l.y + l.a1 * Math.sin(u * 6.283 * l.f1 + t * l.s1 + l.p1) + l.a2 * Math.sin(u * 6.283 * l.f2 - t * l.s2 + l.p2));
-        x ? cx.lineTo(x, y) : cx.moveTo(x, y);
-      }
-      const c = l.lime ? "210,255,2" : "255,255,255";
-      cx.strokeStyle = "rgba(" + c + "," + (l.al * .3) + ")"; cx.lineWidth = l.lw * 6; cx.stroke();
-      cx.strokeStyle = "rgba(" + c + "," + (l.lime ? l.al * 1.1 : l.al) + ")"; cx.lineWidth = l.lw; cx.stroke();
+      const x = (l.x + l.ax * Math.sin(t * l.sx + l.px)) * W, y = (l.y + l.ay * Math.sin(t * l.sy + l.py)) * H;
+      const a = l.al * (.7 + .3 * Math.sin(t * l.sp + l.pp)), c = l.lime ? "210,255,2" : "255,255,255";
+      const g = cx.createRadialGradient(x, y, 0, x, y, l.r);
+      g.addColorStop(0, "rgba(" + c + "," + a * .55 + ")"); g.addColorStop(.7, "rgba(" + c + "," + a * .8 + ")");
+      g.addColorStop(.92, "rgba(" + c + "," + a + ")"); g.addColorStop(1, "rgba(" + c + ",0)");
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, l.r, 0, 6.283); cx.fill();
+    }
+    if (grain) {
+      const k = Math.floor(t * 12); cx.globalCompositeOperation = "source-over"; cx.globalAlpha = .05;
+      cx.setTransform(1, 0, 0, 1, (k * 53) % 128, (k * 97) % 128); cx.fillStyle = grain;
+      cx.fillRect(-128, -128, W + 256, H + 256); cx.globalAlpha = 1; cx.setTransform(1, 0, 0, 1, 0, 0);
     }
   };
   const size = () => {
