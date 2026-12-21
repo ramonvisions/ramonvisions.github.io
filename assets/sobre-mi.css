@@ -22,8 +22,5 @@
 .smq .mq--b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--faint);margin-top:.04em}
 .smq .mq__t{gap:.35em}
 
-/* firma final */
-.sm-sign{display:flex;justify-content:center;padding-block:clamp(40px,8vw,110px) clamp(20px,4vw,50px)}
-.sm-sign .signature{color:var(--ink)}
 
 @media(prefers-reduced-motion:reduce){.sm-h1 .wi,.mk,.pw,.pw .portrait{transition:none!important}}
