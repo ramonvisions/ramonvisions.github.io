@@ -2,7 +2,7 @@
 (() => {
   const ct = document.querySelector(".ct"); if (!ct) return;
   const $ = (s) => ct.querySelector(s), form = $(".form"), op = $(".ct__op"), radios = [...op.querySelectorAll("input")], msg = $("textarea");
-  const yo = $(".ct__yo"), esc = $(".ct__es"), pal = $(".ct__pal"), base = msg.placeholder, capas = {};
+  const cam = $(".ct__ca"), esc = $(".ct__es"), pal = $(".ct__pal"), base = msg.placeholder, capas = {};
   const url = (r, w) => `/img/w/${r.dataset.foto}-${w}.webp`;
   const capa = (r) => {
     if (!r.dataset.foto) return null;
@@ -17,7 +17,7 @@
     pal.querySelectorAll("span").forEach((s) => s.classList.toggle("on", s.dataset.p === palabra));
     const c = r && capa(r);
     Object.values(capas).forEach((x) => { x.a.classList.toggle("on", x === c); x.p.classList.toggle("on", x === c); });
-    yo.classList.toggle("no", !!c);
+    cam.classList.toggle("no", !!c);
   };
   const elige = () => {
     const i = radios.findIndex((r) => r.checked), r = radios[i];
