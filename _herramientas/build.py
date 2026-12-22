@@ -12,7 +12,7 @@ Qué hace en cada página (salvo /redes/, que es independiente):
 Uso:  python3 _herramientas/imagenes.py   (solo si hay fotos nuevas)
       python3 _herramientas/build.py
 """
-import glob, hashlib, json, os, re
+import glob, hashlib, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -25,6 +25,37 @@ EXCLUIR = {"redes/index.html"}
 cab = open("_partials/cabecera.html").read().strip()
 pie = open("_partials/pie.html").read().strip()
 man = json.load(open("img/w/manifest.json")) if os.path.exists("img/w/manifest.json") else {}
+
+
+FICHAS = json.load(open("_herramientas/visor/fichas.json"))
+
+
+def parametros(fig):
+    """Parámetros de una foto: de los metadatos del archivo o, si no los guarda, del <figcaption>. '1/640|5.6|2500|135|20:57'"""
+    c = re.search(r"<figcaption>\s*(1/\d+|[\d.]+)s\s+f/([\d.]+)\s+ISO (\d+)\s+(\d+)mm", fig)
+    if c:
+        return "|".join([c.group(1), f"{float(c.group(2)):g}", c.group(3), c.group(4), ""])
+    k = re.search(r'\ssrc="/?img/([^"?]+)"', fig)
+    try:
+        from PIL import Image
+        x = Image.open("img/" + k.group(1)).getexif().get_ifd(0x8769)
+        t = float(x[0x829A])
+        return "|".join([f"1/{round(1 / t)}" if t < 1 else f"{t:g}", f"{float(x[0x829D]):g}", str(x[0x8827]), str(round(float(x[0x920A]))), str(x.get(0x9003, ""))[11:16]])
+    except ImportError:
+        m = re.search(r'data-p="([^"]*)"', fig)
+        return m.group(1) if m else ""
+    except Exception:
+        return ""
+
+
+def fichas(s, f):
+    """Visor: data-ficha en la galería (_herramientas/visor/fichas.json) y data-p con los parámetros en cada foto."""
+    a = html.escape(json.dumps(FICHAS[f], ensure_ascii=False, separators=(",", ":")), quote=True)
+    s = re.sub(r'<section class="(wrap masonry)"[^>]*>', lambda m: f'<section class="{m.group(1)}" data-ficha="{a}">', s, count=1)
+    def fig(m):
+        p = parametros(m.group(0))
+        return re.sub(r"<figure(?: data-p=\"[^\"]*\")?", f'<figure data-p="{p}"' if p else "<figure", m.group(0), count=1)
+    return re.sub(r"<figure.*?</figure>", fig, s, flags=re.S)
 
 
 def huella(path):
@@ -53,6 +84,11 @@ def pagina(f):
         s = re.sub(rf'<script src="/assets/{re.escape(js)}(\?v=\w+)?" defer></script>', "", s)
         if si:
             s = re.sub(r'(<script src="/assets/efectos\.js(?:\?v=\w+)?" defer></script>)', lambda m: m.group(1) + tag, s, count=1)
+    # 2a. visor de fotos: su CSS solo en las galerías, y las fichas de cada álbum
+    if necesita["galeria.js"] and 'data-src="/assets/visor.css"' not in s:
+        s = s.replace("</head>", '<style data-src="/assets/visor.css"></style></head>', 1)
+    if f in FICHAS:
+        s = fichas(s, f)
     # 2b. CSS pequeño de una sola página: va dentro del HTML (<style data-src="/assets/x.css">) y no bloquea con otra petición
     s = re.sub(r'<link rel="stylesheet" href="/assets/(sobre-mi\.css)(?:\?v=\w+)?">', lambda m: f'<style data-src="/assets/{m.group(1)}"></style>', s)
     s = re.sub(r'<style data-src="/assets/([\w\-]+\.css)">.*?</style>', lambda m: f'<style data-src="/assets/{m.group(1)}">{open("assets/" + m.group(1)).read().strip()}</style>', s, flags=re.S)

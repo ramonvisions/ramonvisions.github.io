@@ -31,3 +31,9 @@ Mi equipo (apartado 3D):
   Tras cambiarlo: `bash _herramientas/equipo-3d/construir.sh` y después `build.py`. Estilos en `assets/equipo-3d.css` (`build.py` los mete en la página).
 - Modelos en `models/`: el completo y el ligero para móvil (`movil.mjs`). Si cambias un modelo, ponle otro número de versión en el nombre
   y en `data-glb` / `data-glb-movil`.
+
+Visor de fotos (galerías):
+- `assets/galeria.js` y `assets/visor.css` (`build.py` mete el CSS solo en las galerías).
+- Lugar, equipo y programa de cada álbum: `_herramientas/visor/fichas.json`. Quita un dato y su línea no sale; un álbum que no esté ahí se ve sin fichas.
+- Parámetros de cada foto: `build.py` los lee de los metadatos del archivo (necesita Pillow) o del `<figcaption>`, y los deja en `data-p`. Sin datos, la ficha no aparece.
+- Mapas: `assets/mapas.json`, creado con `_herramientas/visor/mapas.mjs` (calles de OpenStreetMap en `calles.json`, concejos del IGN). Hay que mantener el crédito «© OpenStreetMap, IGN».

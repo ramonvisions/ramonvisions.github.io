@@ -1,0 +1,7 @@
+{
+  "fotografia-deportiva/cd-tuilla-vs-tineo/index.html": { "lugar": ["Estadio El Candín", "Tuilla, Langreo (Asturias)"], "mapa": "candin", "camara": "Sony Alpha A6700", "objetivo": "Sony E 18-135 mm f/3.5-5.6 OSS", "edicion": ["Lightroom", "Photoshop"] },
+  "fotografia-deportiva/hurbax/index.html": { "lugar": ["Recinto de El Náutico", "Playa de San Lorenzo, Gijón (Asturias)"], "mapa": "nautico", "fecha": "26/09/2026", "camara": "Sony Alpha A6700", "objetivo": "Sony E 18-135 mm f/3.5-5.6 OSS", "edicion": ["Lightroom", "Photoshop"] },
+  "fotografia-de-eventos/conciertos/index.html": { "lugar": ["Lennon's Bar", "Lugones, Siero (Asturias)"], "mapa": "lennon", "fecha": "11/12/2026", "camara": "Sony Alpha A6700", "objetivo": "Sony E 18-135 mm f/3.5-5.6 OSS", "edicion": ["Lightroom", "Photoshop"] },
+  "fotografia-de-eventos/rodajes/index.html": { "lugar": ["CIFP CISLAN", "La Felguera, Langreo (Asturias)"], "mapa": "cislan", "edicion": ["Lightroom", "Photoshop"] },
+  "fotos-en-estudio/index.html": { "lugar": ["CIFP CISLAN", "La Felguera, Langreo (Asturias)"], "mapa": "cislan", "edicion": ["Lightroom", "Photoshop"] }
+}
