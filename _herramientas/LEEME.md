@@ -20,3 +20,6 @@ Rendimiento:
 - Shaders, mosaico y grano se inician después de la carga (`RV.tras` en efectos.js).
 - Los `!important` que quedan en `site.css` son necesarios: vencen estilos que pone el JS o aplican el modo de movimiento reducido
   (comprobado quitándolos uno a uno en todas las páginas).
+
+Portada: el retrato es un recorte con transparencia (`img/w/*-corte-*.webp`, hecho a mano aparte: `imagenes.py` no lo genera).
+El texto partido está en `index.html` (`.tajo`); `--n` es el orden de salida de cada letra y `--fd`/`--fm` el tamaño en ordenador/móvil.

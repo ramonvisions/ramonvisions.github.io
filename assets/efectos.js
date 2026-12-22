@@ -165,7 +165,7 @@
     if (intro && !reduce && root.classList.contains("js")) {
       const top = intro.getBoundingClientRect().top, range = Math.max(1, intro.offsetHeight - vh);
       const sc = clamp(-top / range), dx = Math.max(0, -top), k = 1 - Math.pow(1 - clamp(sc / .42), 3);
-      const to = innerWidth < 810 ? .62 : .34, f = 1 - (1 - to) * k;
+      const to = innerWidth < 810 ? .62 : .5, f = 1 - (1 - to) * k;
       intro.style.setProperty("--sc", f.toFixed(4));
       intro.style.setProperty("--rad", (18 * k / f).toFixed(1) + "px");
       intro.style.setProperty("--ui", clamp(1 - k * 3.2).toFixed(3));
