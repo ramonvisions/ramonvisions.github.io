@@ -595,14 +595,14 @@ html.js .intro .hero{clip-path:inset(0 calc(max(0px,(100vw - 92*var(--vh))/2)*va
 .tajo span{top:calc(var(--W)*.417)}
 .tajo span:first-child{right:calc(50% + var(--W)*.31)}.tajo span:last-child{left:calc(50% + var(--W)*.273)}
 .tajo b{transform:translateX(calc(var(--q)*var(--d)*var(--W)*.606)) skewX(calc(var(--q)*var(--d)*-24deg))}
-html.js .intro__sig{width:min(26vw,38vh)}}
+html.js .intro__sig{width:min(46vw,66vh)}}
 /* ventana vertical (móvil, media pantalla): texto arriba, tapado por el pelo */
 @media not all and (min-aspect-ratio:23/20){
 .hero .yo{height:86%;width:auto;aspect-ratio:1250/1600;left:50%;bottom:0;top:auto;transform:translate3d(-54%,calc(-3% + var(--bw,0)*3%),0) scale(1.06)}
 .tajo{font-size:var(--fm);display:flex;justify-content:center;padding-top:11.4svh;gap:.24em}
 .tajo span{position:static}
 .tajo b{transform:translate(calc(var(--q)*var(--d)*26vw),calc(var(--q)*36svh))}
-html.js .intro__sig{width:min(52vw,40vh)}}
+html.js .intro__sig{width:min(84vw,62vh)}}
 @media (min-width:600px){@media not all and (min-aspect-ratio:23/20){
 .hero .yo{height:calc(100% - 150px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .tajo{font-size:min(var(--fm),17svh);padding-top:180px}}}
@@ -614,3 +614,9 @@ html.js .intro__sig{width:min(52vw,40vh)}}
 .estelas__in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.5))}
 .estelas__t{position:relative;z-index:1;padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:20px;color:#fff}
 .estelas__logo{width:min(360px,62vw);height:auto}
+/* portada: inclinación 3D con el ratón, como las tarjetas de los álbumes; la firma flota por delante (variables en portada.js) */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+html.js .intro .hero{transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) scale(calc(var(--sc,1)*(1 + var(--hv,0)*.02)))}
+html.js .intro__sig{transform:translate(-50%,-50%) perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) translateZ(calc(var(--hv,0)*70px)) rotate(-3deg)}
+.intro .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--hv,0);background:radial-gradient(circle 60vh at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.2),transparent)}
+}

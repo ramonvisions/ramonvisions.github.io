@@ -121,3 +121,29 @@ window.RV && window.RV.tras(() => {
   size();
 })();
 });
+
+/* ---- ventana y firma de la portada: se inclinan hacia el ratón, igual que las tarjetas de los álbumes ---- */
+(() => {
+  const intro = document.querySelector(".intro"), pin = intro && intro.querySelector(".intro__pin"), sig = intro && intro.querySelector(".intro__sig"), hero = intro && intro.querySelector(".hero");
+  if (!pin || !sig || !hero || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const v = { rx: 0, ry: 0, hv: 0 }, t = { rx: 0, ry: 0, hv: 0 }; let raf = 0, mx = 0, my = 0, dentro = false;
+  const paso = () => {
+    let queda = false;
+    for (const k in v) { v[k] += (t[k] - v[k]) * .14; if (Math.abs(t[k] - v[k]) < .002) v[k] = t[k]; else queda = true; intro.style.setProperty("--" + k, v[k].toFixed(4)); }
+    raf = queda ? requestAnimationFrame(paso) : 0;
+  };
+  const mira = () => {
+    const sc = parseFloat(intro.style.getPropertyValue("--sc")) || 1, bw = parseFloat(intro.style.getPropertyValue("--bw")) || 0, p = pin.getBoundingClientRect();
+    /* zona sensible: la ventana o la firma, lo que sea más grande */
+    const w = Math.max(sig.offsetWidth, Math.min(hero.offsetWidth, hero.offsetHeight * .92) * sc), h = Math.max(sig.offsetHeight, hero.offsetHeight * sc);
+    const x = (mx - p.left - p.width / 2) / w, y = (my - p.top - p.height / 2) / h;
+    if (dentro && bw > .9 && Math.abs(x) < .5 && Math.abs(y) < .5) {
+      t.rx = -y * 14; t.ry = x * 14; t.hv = 1;
+      intro.style.setProperty("--gx", (50 + x * w / sc / hero.offsetWidth * 100).toFixed(1) + "%"); intro.style.setProperty("--gy", (50 + y * h / sc / hero.offsetHeight * 100).toFixed(1) + "%");
+    } else t.rx = t.ry = t.hv = 0;
+    if (!raf) raf = requestAnimationFrame(paso);
+  };
+  pin.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; dentro = true; mx = e.clientX; my = e.clientY; mira(); }, { passive: true });
+  pin.addEventListener("pointerleave", () => { dentro = false; mira(); });
+  addEventListener("scroll", () => { if (dentro) mira(); }, { passive: true });
+})();
