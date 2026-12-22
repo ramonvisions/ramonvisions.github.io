@@ -60,7 +60,7 @@ def pagina(f):
     def ver(m):
         p = m.group(2)
         return f'{m.group(1)}/assets/{p}?v={huella("assets/" + p)}"' if os.path.exists("assets/" + p) else m.group(0)
-    s = re.sub(r'((?<![\w-])(?:href|src)=")/assets/([\w\-/]+\.(?:css|js))(?:\?v=\w+)?"', ver, s)
+    s = re.sub(r'((?<![\w-])(?:href|src|data-mod)=")/assets/([\w\-/]+\.(?:css|js))(?:\?v=\w+)?"', ver, s)
     # 4. srcset de las fotos al día con img/w/ (las nuevas reciben tamaños genéricos: ajustar a mano si hace falta)
     def img(m):
         t = m.group(0)

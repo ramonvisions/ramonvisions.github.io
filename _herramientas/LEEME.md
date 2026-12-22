@@ -23,3 +23,11 @@ Rendimiento:
 
 Portada: el retrato es un recorte con transparencia (`img/w/*-corte-*.webp`, hecho a mano aparte: `imagenes.py` no lo genera).
 El texto partido está en `index.html` (`.tajo`); `--n` es el orden de salida de cada letra y `--fd`/`--fm` el tamaño en ordenador/móvil.
+
+Mi equipo (apartado 3D):
+- Los textos son los de las tarjetas (`.eqc`) de `mi-equipo/index.html`: se editan ahí. Si el navegador no puede con el 3D, no carga
+  o el visitante ahorra datos, se ven las tarjetas normales.
+- Código fuente en `_herramientas/equipo-3d/` (`equipo-3d.js`: guion de cámara, luces y objetivos; `camera-experience.js`: controlador original).
+  Tras cambiarlo: `bash _herramientas/equipo-3d/construir.sh` y después `build.py`. Estilos en `assets/equipo-3d.css` (`build.py` los mete en la página).
+- Modelos en `models/`: el completo y el ligero para móvil (`movil.mjs`). Si cambias un modelo, ponle otro número de versión en el nombre
+  y en `data-glb` / `data-glb-movil`.
