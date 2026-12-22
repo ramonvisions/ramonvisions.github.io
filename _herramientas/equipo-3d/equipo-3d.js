@@ -169,7 +169,7 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
       vf.d *= g + (f - g) * clamp((vf.d - .6) / .6); vf.oy += clamp((a - .47) * .6, 0, .06) * (1 - clamp((a - .75) / .2));
     }
     /* antes de fijarse, la cámara se centra en el trozo de ventana que se ve */
-    const e = entrada; vf.oy = vf.oy * (1 - e) + e * .5; vf.d *= 1 + e * (alto ? .12 : .85);
+    const e = entrada; vf.oy = vf.oy * (1 - e) + e * .5; vf.d *= 1 + e * (alto ? .12 + .6 * clamp((W / H - .6) / .4) : .85);
   };
 
   const pintar = (dt) => {
