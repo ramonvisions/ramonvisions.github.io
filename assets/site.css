@@ -568,3 +568,4 @@ html:has(body.nav-open){overflow:hidden}
 .strip img[src$=".png"]{aspect-ratio:auto;height:auto}
 }
 .fx__s i{white-space:nowrap}
+@media(max-width:809px){.fx__u{display:none}}
