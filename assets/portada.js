@@ -1,4 +1,4 @@
-/* Portada: mosaico de fotos y grano del bloque «Sobre mí» — se carga solo en la portada; usa las utilidades de efectos.js (window.RV) */
+/* Portada: mosaico de fotos e inclinación 3D de la portada — se carga solo en la portada; usa las utilidades de efectos.js (window.RV) */
 window.RV && window.RV.tras(() => {
 (() => {
   if (!window.RV) return;
@@ -66,60 +66,6 @@ window.RV && window.RV.tras(() => {
 
 })();
 
-/* ---- grano de película animado sobre el fondo negro de "Sobre mí" (sin vídeo: se dibujan en un canvas) ---- */
-(() => {
-  const wrap = document.querySelector(".intro-wrap"), ab = wrap && wrap.querySelector(".about--c");
-  if (!wrap || !ab) return;
-  const cv = document.createElement("canvas"); cv.className = "about-fx"; cv.setAttribute("aria-hidden", "true");
-  wrap.insertBefore(cv, wrap.firstChild);
-  const cx = cv.getContext("2d"); if (!cx) { cv.remove(); return; }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, mob = matchMedia("(max-width:809.98px)");
-  const S = .6; let W = 0, H = 0, vis = false, raf = 0, last = 0, lines = [], grain = null;
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ra = (a, b) => a + (b - a) * rnd();
-  const build = () => {
-    seed = 7; const n = 0; lines = [];
-    for (let k = 0; k < n; k++) lines.push({
-      x: ra(.04, .96), y: ra(.05, .95), r: ra(26, 105) * S, ax: ra(.02, .06), ay: ra(.02, .07),
-      sx: ra(.04, .1), sy: ra(.05, .12), px: ra(0, 6.28), py: ra(0, 6.28), pp: ra(0, 6.28), sp: ra(.15, .4),
-      al: ra(.05, .11), lime: k % 5 === 2
-    });
-    const g = document.createElement("canvas"); g.width = g.height = 128; const gx = g.getContext("2d"), im = gx.createImageData(128, 128);
-    for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
-    gx.putImageData(im, 0, 0); grain = cx.createPattern(g, "repeat");
-  };
-  const draw = (t) => {
-    cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = "lighter";
-    for (const l of lines) {
-      const x = (l.x + l.ax * Math.sin(t * l.sx + l.px)) * W, y = (l.y + l.ay * Math.sin(t * l.sy + l.py)) * H;
-      const a = l.al * (.7 + .3 * Math.sin(t * l.sp + l.pp)), c = l.lime ? "210,255,2" : "255,255,255";
-      const g = cx.createRadialGradient(x, y, 0, x, y, l.r);
-      g.addColorStop(0, "rgba(" + c + "," + a * .55 + ")"); g.addColorStop(.7, "rgba(" + c + "," + a * .8 + ")");
-      g.addColorStop(.92, "rgba(" + c + "," + a + ")"); g.addColorStop(1, "rgba(" + c + ",0)");
-      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, l.r, 0, 6.283); cx.fill();
-    }
-    if (grain) {
-      const k = Math.floor(t * 12); cx.globalCompositeOperation = "source-over"; cx.globalAlpha = .05;
-      cx.setTransform(1, 0, 0, 1, (k * 53) % 128, (k * 97) % 128); cx.fillStyle = grain;
-      cx.fillRect(-128, -128, W + 256, H + 256); cx.globalAlpha = 1; cx.setTransform(1, 0, 0, 1, 0, 0);
-    }
-  };
-  const size = () => {
-    const top = ab.offsetTop, h = Math.max(0, wrap.offsetHeight - top);
-    cv.style.top = top + "px"; cv.style.height = h + "px";
-    W = cv.width = Math.round(wrap.clientWidth * S); H = cv.height = Math.round(h * S);
-    build(); draw(reduce ? 0 : performance.now() / 1000);
-  };
-  const loop = (ms) => {
-    raf = vis ? requestAnimationFrame(loop) : 0;
-    if (ms - last < 33) return; last = ms; draw(ms / 1000);
-  };
-  if (!reduce) new IntersectionObserver(([e]) => {
-    vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop);
-  }, { rootMargin: "100px" }).observe(cv);
-  addEventListener("resize", size); addEventListener("load", size);
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(size).observe(wrap);
-  size();
-})();
 });
 
 /* ---- ventana y firma de la portada: se inclinan hacia el ratón, igual que las tarjetas de los álbumes ---- */

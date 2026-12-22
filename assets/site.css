@@ -521,9 +521,7 @@ h1,.hero__title{letter-spacing:-.04em}
 .chip:not(.chip--dark):not(.chip--ig):hover,body:not(:has(.hero)) .chip--ig:hover{background:#383838}
 }
 
-/* "Sobre mí": grano de película animado sobre el fondo negro (canvas), detrás de los textos */
 .intro-wrap{isolation:isolate}
-.about-fx{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 180px,#000 calc(100% - var(--fade) - 40px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 180px,#000 calc(100% - var(--fade) - 40px),transparent 100%)}
 
 /* líneas finas arriba y abajo de "Sobre mí": tapan el corte duro de la textura de la portada */
 

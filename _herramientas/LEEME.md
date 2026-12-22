@@ -17,7 +17,7 @@ Rendimiento:
 - En cada página solo una foto lleva `fetchpriority="high"`: la más grande que se ve al abrir en móvil.
 - Las fuentes de `fonts/*-latin-*` están recortadas a los caracteres del español (U+0020-007E, U+00A0-00FF, comillas, rayas, flechas, €).
   Si un texto usa un símbolo raro, se verá con la fuente del sistema.
-- Shaders, mosaico y grano se inician después de la carga (`RV.tras` en efectos.js).
+- Shaders y mosaico se inician después de la carga (`RV.tras` en efectos.js).
 - Los `!important` que quedan en `site.css` son necesarios: vencen estilos que pone el JS o aplican el modo de movimiento reducido
   (comprobado quitándolos uno a uno en todas las páginas).
 
