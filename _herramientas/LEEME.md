@@ -41,3 +41,9 @@ Visor de fotos (galerías):
 Contacto:
 - `assets/contacto.css` y `assets/contacto.js`. Cada opción de «¿Qué necesitas?» lleva en `contacto/index.html` su foto (`data-foto`, nombre en `img/w/`)
   y su texto de ayuda (`data-ayuda`). La palabra enorme es el `<span data-p>` que indica `data-palabra`; `--k` es su ancho en letras (más alto = más pequeña).
+
+Trabajos (`/works/`):
+- `assets/trabajos.css` y `assets/trabajos.js`. Cada proyecto es un `<article class="tr__p">` de `works/index.html`: palabra enorme (`--k` = su ancho en letras),
+  hasta 3 fotos (`.a` la principal, `.b` y `.c` detrás; `--ar` = proporción) y su texto. `data-g` es el tipo: 0 fotografía, 1 diseño gráfico, 2 audiovisual.
+- Al añadir un proyecto: su `<article>`, su miniatura en `.tr__mi` (en el mismo orden) y sumar 1 a `--N`.
+- El número de fotos (`data-cuenta`) lo pone `build.py` contando las del álbum.

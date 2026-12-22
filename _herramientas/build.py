@@ -92,6 +92,12 @@ def pagina(f):
     # 2b. CSS pequeño de una sola página: va dentro del HTML (<style data-src="/assets/x.css">) y no bloquea con otra petición
     s = re.sub(r'<link rel="stylesheet" href="/assets/(sobre-mi\.css)(?:\?v=\w+)?">', lambda m: f'<style data-src="/assets/{m.group(1)}"></style>', s)
     s = re.sub(r'<style data-src="/assets/([\w\-]+\.css)">.*?</style>', lambda m: f'<style data-src="/assets/{m.group(1)}">{open("assets/" + m.group(1)).read().strip()}</style>', s, flags=re.S)
+    # 2c. Trabajos: número de fotos de cada álbum
+    def cuenta(m):
+        n = len(re.findall(r'<img\b[^>]*\ssrc="/img/', re.search(r"<main.*?</main>", open(m.group(1) + "/index.html").read(), re.S).group(0)))
+        u = m.group(2)
+        return f'<p class="tr__n" data-cuenta="{m.group(1)}" data-unidad="{u}">{n} {u if n == 1 else u + ("es" if u == "cartel" else "s")}</p>'
+    s = re.sub(r'<p class="tr__n" data-cuenta="([^"]+)" data-unidad="([^"]+)">.*?</p>', cuenta, s)
     # 3. versión en CSS/JS
     def ver(m):
         p = m.group(2)
