@@ -3,6 +3,8 @@
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  /* en móvil/táctil: shaders con menos resolución y a 30 fps para ahorrar batería */
+  const lite = !fine || matchMedia("(max-width:809.98px)").matches;
   const BASE = document.body.dataset.base || "";
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   /* trabajo que no se ve al cargar (shaders, mosaico, grano): después de la carga, cuando el navegador esté libre */
@@ -202,8 +204,6 @@
   });
 
   /* ---- textura topográfica animada en el pie (como el shader de Framer) ---- */
-  /* en móvil/táctil: menos resolución y 30 fps para ahorrar batería */
-  const lite = !fine || matchMedia("(max-width:809.98px)").matches;
   function topo(f, K) {
     if (!f) return;
     const cv = document.createElement("canvas"); cv.className = "topo"; cv.setAttribute("aria-hidden", "true"); f.insertBefore(cv, f.firstChild);
