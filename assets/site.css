@@ -93,7 +93,7 @@ figcaption{font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric
 @media(max-width:809px){
  .hdr{grid-template-columns:1fr auto}.nav{position:fixed;inset:0;background:#131313;color:#fff;padding:96px var(--pad);font-size:34px;gap:14px;transform:translateY(-100%);z-index:4}
  .nav-open .nav{transform:none}.nav-open .hdr{color:#fff}.hdr .chip--ig{display:none}
- .burger{display:grid;gap:6px;background:none;border:0;padding:8px;z-index:6;justify-self:end}.burger span{width:24px;height:2px;background:currentColor;display:block;transition:.3s}
+ .burger{display:grid;gap:6px;background:none;border:0;padding:17px 10px;margin:-9px -2px 0 0;color:inherit;z-index:6;justify-self:end}.burger span{width:24px;height:2px;background:currentColor;display:block;transition:.3s}
  .nav-open .burger span:first-child{transform:translateY(4px) rotate(45deg)}.nav-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
  .split,.about,.two{grid-template-columns:1fr}.mosaic{grid-template-columns:repeat(3,1fr)}.acc{flex-direction:column;height:auto}.acc__i{flex:none;height:96px;transition:height .5s}.acc__i.open{height:360px}
  .ftr__cols{gap:40px}.sign{flex-direction:column;align-items:flex-start}
@@ -547,10 +547,24 @@ h1,.hero__title{letter-spacing:-.04em}
 }
 
 /* accesibilidad: saltar al contenido, objetivos táctiles mínimos */
-.skip{position:fixed;left:12px;top:-60px;z-index:2147483600;background:var(--accent,#d2ff02);color:#131313;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .15s}
-.skip:focus{top:12px;outline:2px solid #131313;outline-offset:2px}
+.skip{position:fixed;left:12px;top:-60px;z-index:2147483600;background:var(--accent,#d2ff02);color:#131313;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;opacity:0;transition:top .15s}
+.skip:focus{top:12px;opacity:1;outline:2px solid #131313;outline-offset:2px}
 main:focus{outline:none}
 .legalnote a,.video__gate a{display:inline-block;padding-block:4px;min-height:24px}
 .rvf:has(img:focus-visible){outline:2px solid var(--ink);outline-offset:3px}.rvf img:focus{outline:none}
 .mos__mask:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .eqc h2{font-size:1.17em}
+
+/* ---- móvil: correcciones ---- */
+.video__gate .chk input{border-color:rgba(255,255,255,.6)}
+@media(max-width:809px){
+/* menú abierto: la página de detrás no se mueve (si no, el botón de cerrar se iba con el scroll) */
+html:has(body.nav-open){overflow:hidden}
+.nav{overflow-y:auto;overscroll-behavior:contain}
+/* 16px evita que iPhone haga zoom al tocar un campo */
+.form input:not([type=checkbox]),.form textarea{font-size:16px}
+.ftr__cols a,.ftr__bot a{padding-block:4px;margin-block:-3px}
+/* Estelas en Flor: las dos composiciones del final enteras, sin recorte */
+.strip img[src$=".png"]{aspect-ratio:auto;height:auto}
+}
+.fx__s i{white-space:nowrap}

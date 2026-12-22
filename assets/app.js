@@ -3,6 +3,8 @@
   // menú móvil
   const burger = $(".burger");
   burger?.addEventListener("click", () => { const o = document.body.classList.toggle("nav-open"); burger.setAttribute("aria-expanded", o); });
+  /* al volver atrás, el navegador puede restaurar la página con el menú abierto */
+  addEventListener("pageshow", (e) => { if (e.persisted && burger) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && burger && document.body.classList.contains("nav-open")) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); burger.focus(); } });
   // portada: diapositivas (fondo, título y botón cambian juntos)
   const slides = $$(".hero [data-slide]"), dots = $$(".hero__dots button");
