@@ -31,18 +31,18 @@
     const st = document.createElement("p"); st.className = "form__st"; st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
     const hp = document.createElement("input"); hp.type = "text"; hp.name = "_honey"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true"); hp.style.cssText = "position:absolute;left:-9999px;width:0;height:0;opacity:0";
     form.append(hp, st);
-    const mailto = (d) => `mailto:${form.dataset.mailto}?subject=${encodeURIComponent("Contacto desde la web: " + d.get("nombre"))}&body=${encodeURIComponent(d.get("mensaje") + "\n\n— " + d.get("nombre") + " (" + d.get("email") + ")")}`;
+    const mailto = (d) => `mailto:${form.dataset.mailto}?subject=${encodeURIComponent("Contacto desde la web: " + d.get("nombre"))}&body=${encodeURIComponent((d.get("servicio") ? "Servicio: " + d.get("servicio") + "\n\n" : "") + d.get("mensaje") + "\n\n— " + d.get("nombre") + " (" + d.get("email") + ")")}`;
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); if (hp.value) return;
       const d = new FormData(form); btn.disabled = true; btn.textContent = "Enviando…"; st.textContent = ""; st.className = "form__st";
       try {
         const r = await fetch("https://api.web3forms.com/submit", {
           method: "POST", signal: AbortSignal.timeout?.(15000), headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: "bae70e81-7c75-4443-bfd4-0b41322e1cb2", name: d.get("nombre"), email: d.get("email"), message: d.get("mensaje"), subject: "Contacto desde la web: " + d.get("nombre") }),
+          body: JSON.stringify({ access_key: "bae70e81-7c75-4443-bfd4-0b41322e1cb2", name: d.get("nombre"), email: d.get("email"), message: d.get("mensaje"), servicio: d.get("servicio") || "Sin indicar", subject: "Contacto desde la web: " + d.get("nombre") + (d.get("servicio") ? " (" + d.get("servicio") + ")" : "") }),
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) === "false") throw new Error(j.message || "error");
-        form.reset(); st.className = "form__st ok"; st.textContent = "¡Mensaje enviado! Te responderé lo antes posible.";
+        form.reset(); form.dispatchEvent(new CustomEvent("rv:enviado")); st.className = "form__st ok"; st.textContent = "¡Mensaje enviado! Te responderé lo antes posible.";
       } catch (err) {
         st.className = "form__st err"; st.textContent = "No se ha podido enviar el mensaje. ";
         const a = document.createElement("a"); a.href = mailto(d); a.textContent = "Escríbeme desde tu correo"; st.append(a, document.createTextNode("."));

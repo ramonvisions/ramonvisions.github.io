@@ -37,3 +37,7 @@ Visor de fotos (galerías):
 - Lugar, equipo y programa de cada álbum: `_herramientas/visor/fichas.json`. Quita un dato y su línea no sale; un álbum que no esté ahí se ve sin fichas.
 - Parámetros de cada foto: `build.py` los lee de los metadatos del archivo (necesita Pillow) o del `<figcaption>`, y los deja en `data-p`. Sin datos, la ficha no aparece.
 - Mapas: `assets/mapas.json`, creado con `_herramientas/visor/mapas.mjs` (calles de OpenStreetMap en `calles.json`, concejos del IGN). Hay que mantener el crédito «© OpenStreetMap, IGN».
+
+Contacto:
+- `assets/contacto.css` y `assets/contacto.js`. Cada opción de «¿Qué necesitas?» lleva en `contacto/index.html` su foto (`data-foto`, nombre en `img/w/`)
+  y su texto de ayuda (`data-ayuda`). La palabra enorme es el `<span data-p>` con el mismo nombre; `--k` es su ancho en letras (más alto = más pequeña).
