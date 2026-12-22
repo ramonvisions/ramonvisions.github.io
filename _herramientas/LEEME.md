@@ -47,3 +47,8 @@ Trabajos (`/works/`):
   hasta 3 fotos (`.a` la principal, `.b` y `.c` detrás; `--ar` = proporción) y su texto. `data-g` es el tipo: 0 fotografía, 1 diseño gráfico, 2 audiovisual.
 - Al añadir un proyecto: su `<article>`, su miniatura en `.tr__mi` (en el mismo orden) y sumar 1 a `--N`.
 - El número de fotos (`data-cuenta`) lo pone `build.py` contando las del álbum.
+
+Sobre mí:
+- `assets/sobre-mi.css` y `assets/sobre-mi.js`. Escena con cuatro pasos: entrada, luz, movimiento y encuadre. Cada foto es un `.yo__c` (`.c1`, `.c2`, `.c3`)
+  con la misma imagen repetida: `.b0` es la base y `.x` las copias del efecto. Para cambiar una foto hay que cambiarlas todas, y su fondo en `.yo__am`.
+- El retrato de Ramón no se usa en esta página a propósito.

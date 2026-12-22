@@ -1,84 +1,48 @@
-/* Animaciones solo de "Sobre mí": titular que sube palabra a palabra, subrayados verdes,
-   retrato que se descubre con parallax, banda de textos con el scroll y encabezados subrayados. */
+/* sobre mí: el desplazamiento cambia de luz a movimiento y a encuadre; el puntero juega con cada foto */
 (() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const root = document.documentElement;
+  const yo = document.querySelector(".yo"); if (!yo) return;
+  const $$ = (s) => [...yo.querySelectorAll(s)], ws = $$(".yo__w"), ts = $$(".yo__t"), cs = $$(".yo__c"), bs = $$(".yo__na button"), am = $$(".yo__am i"), na = yo.querySelector(".yo__na");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-
-  /* titular: cada palabra sube desde una máscara */
-  const h1 = $(".pagehead h1");
-  if (h1 && !reduce) {
-    const txt = h1.textContent.trim(); h1.setAttribute("aria-label", txt);
-    h1.removeAttribute("data-rv"); h1.style.removeProperty("--d");
-    h1.textContent = ""; h1.classList.add("sm-h1");
-    txt.split(/\s+/).forEach((w, i, a) => {
-      const m = document.createElement("span"); m.className = "wm"; m.setAttribute("aria-hidden", "true");
-      const s = document.createElement("span"); s.className = "wi"; s.style.setProperty("--i", i); s.textContent = w;
-      m.append(s); h1.append(m); if (i < a.length - 1) h1.append(" ");
-    });
-  }
-
-  /* subrayado verde en frases del texto principal */
-  const lead = $(".pagehead .lead");
-  if (lead) ["salirme de lo previsible", "una mirada propia"].forEach((ph) => {
-    const tw = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT); let n;
-    while ((n = tw.nextNode())) {
-      const i = n.textContent.indexOf(ph); if (i < 0) continue;
-      const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + ph.length);
-      const sp = document.createElement("span"); sp.className = "mk"; rg.surroundContents(sp); break;
-    }
-  });
-
-  /* retrato: marco con recorte + parallax */
-  const por = $(".pagehead .portrait");
-  let pw = null;
-  if (por && !reduce) {
-    por.removeAttribute("data-rv"); por.style.removeProperty("--d");
-    pw = document.createElement("div"); pw.className = "pw";
-    por.replaceWith(pw); pw.append(por);
-  }
-
-  /* banda de textos entre la portada y la formación */
-  const first = $("main .sec");
-  let band = null, rows = [];
-  if (first) {
-    band = document.createElement("div"); band.className = "smq"; band.setAttribute("aria-hidden", "true");
-    band.innerHTML = `<div class="mq mq--a" data-mq="-1"><div class="mq__t">${'<span><i>Fotografía</i> y vídeo</span><span>·</span><span>Iluminación <i>y luz</i></span><span>·</span>'.repeat(3)}</div></div><div class="mq mq--b" data-mq="1"><div class="mq__t">${'<span>Diseño gráfico</span><span>·</span><span>Montaje y color</span><span>·</span><span>Langreo</span><span>·</span>'.repeat(3)}</div></div>`;
-    first.parentNode.insertBefore(band, first);
-    rows = $$(".mq", band);
-  }
-
-  /* encabezados con subrayado que se dibuja */
-  const hls = [];
-  $$(".two > h2.slash").forEach((h) => {
-    const sp = document.createElement("span"); sp.className = "sm-hl";
-    while (h.firstChild) sp.append(h.firstChild);
-    h.append(sp); hls.push(sp);
-    if (reduce) sp.style.setProperty("--u", 1);
-  });
-
-  /* arranque: tras la cortina de página, si la hay */
-  const go = () => root.classList.add("sm-go");
-  if (reduce) go();
-  else setTimeout(() => requestAnimationFrame(go), document.getElementById("rv-cortina") ? 1100 : 180);
-
-  if (reduce) return;
-
-  /* scroll */
-  const measure = () => rows.forEach((m) => { m._w = $(".mq__t", m).scrollWidth / 3; });
-  measure(); addEventListener("resize", measure);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); req(); });
-  let tick = false;
-  const frame = () => {
-    tick = false; const vh = innerHeight;
-    if (pw) pw.style.setProperty("--py", (clamp(scrollY / (vh * 1.2)) * 70).toFixed(1) + "px");
-    if (band) {
-      const r = band.getBoundingClientRect(), p = clamp((vh - r.top) / (vh + r.height));
-      rows.forEach((m) => { const w = m._w || 0; m.style.setProperty("--mx", (+m.dataset.mq < 0 ? -w * p * .75 : -w + w * p * .75).toFixed(1) + "px"); });
-    }
-    hls.forEach((u) => { const t = u.getBoundingClientRect().top; u.style.setProperty("--u", clamp((vh * .82 - t) / (vh * .2)).toFixed(3)); });
+  let cur = -1;
+  const pon = (i) => {
+    if (i === cur) return; cur = i; yo.dataset.s = i;
+    ws.forEach((w, k) => { w.classList.toggle("on", k === i); w.classList.toggle("an", k < i); });
+    ts.forEach((t, k) => t.classList.toggle("on", k === i));
+    cs.forEach((c, k) => { c.classList.toggle("fr", k === i - 1); c.classList.toggle("iz", i > 0 && k < i - 1); c.classList.toggle("de", i > 0 && k > i - 1); });
+    am.forEach((a, k) => a.classList.toggle("on", k === i - 1));
+    bs.forEach((b, k) => b.setAttribute("aria-pressed", k === i - 1));
+    na.style.setProperty("--e", i ? 1 : 0); if (i) na.style.setProperty("--s", i - 1);
+    arranca();
   };
-  const req = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); frame();
+  const paso = () => (yo.offsetHeight - yo.firstElementChild.offsetHeight) / 3, y0 = () => yo.getBoundingClientRect().top + scrollY;
+  let tick = 0;
+  const lee = () => { tick = 0; pon(Math.max(0, Math.min(3, Math.round((scrollY - y0()) / paso())))); curvas(); arranca(); };
+  const req = () => { if (!tick) tick = requestAnimationFrame(lee); };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); addEventListener("pageshow", req);
+  bs.forEach((b, k) => b.addEventListener("click", () => { scrollTo({ top: y0() + (k + 1) * paso(), behavior: "instant" }); req(); }));
+
+  /* puntero sobre la foto de delante; si nadie la toca, se mueve sola muy despacio */
+  let tx = .5, ty = .5, x = .5, y = .5, mano = 0, raf = 0;
+  const cola = $$(".c2 img").map(() => ({ x: 0, y: 0 })), copias = $$(".c2 img");
+  cs.forEach((c) => {
+    const m = (e) => { const r = c.getBoundingClientRect(); tx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); ty = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); mano = performance.now(); arranca(); };
+    c.addEventListener("pointermove", m); c.addEventListener("pointerdown", m);
+  });
+  const enVista = () => yo.getBoundingClientRect().bottom > innerHeight * .3;
+  const pinta = (t) => {
+    raf = 0; if (!cur || !enVista() || document.hidden) return;
+    if (t - mano > 1800 && !reduce) { const s = t / 1000; tx = .5 + Math.sin(s * .9) * .27; ty = .44 + Math.sin(s * 1.37 + 1) * .2; }
+    x += (tx - x) * .13; y += (ty - y) * .13;
+    const c = cs[cur - 1], lim = cur === 3 ? [.27, .73, .2, .8] : [0, 1, 0, 1], q = (v, a, b) => (Math.max(a, Math.min(b, v)) * 100).toFixed(2) + "%";
+    c.style.setProperty("--x", q(x, lim[0], lim[1])); c.style.setProperty("--y", q(y, lim[2], lim[3]));
+    if (cur === 2) copias.forEach((im, k) => { const o = cola[k], f = .16 / (1 + k * 1.1); o.x += ((.5 - tx) * 18 - o.x) * f; o.y += ((.5 - ty) * 16 - o.y) * f; im.style.transform = `translate3d(${o.x.toFixed(2)}%,${o.y.toFixed(2)}%,0)`; });
+    if (!reduce || t - mano < 1500) raf = requestAnimationFrame(pinta);
+  };
+  function arranca() { if (!raf && cur) raf = requestAnimationFrame(pinta); }
+  document.addEventListener("visibilitychange", arranca);
+
+  /* las curvas de los programas se dibujan al llegar a ellas */
+  const so = [...document.querySelectorAll(".so")];
+  function curvas() { if (!reduce) so.forEach((s) => { const r = s.getBoundingClientRect(); s.style.setProperty("--t", Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .55))).toFixed(3)); }); }
+  lee();
 })();
