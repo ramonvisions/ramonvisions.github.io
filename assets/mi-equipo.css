@@ -1,0 +1,45 @@
+/* mi equipo: portada con palabra enorme que se mete detrás de la ventana del 3D, y anillo de focales. El 3D va aparte (equipo-3d.css) */
+.me{--li:#d2ff02;--ink:#ededed;--muted:rgba(255,255,255,.68);--faint:rgba(255,255,255,.3);--la:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));--R:calc(100vw - 2*var(--la));color:var(--ink);background:#08090b}
+.me__po{position:relative;padding:104px var(--la) 0;background:radial-gradient(ellipse 70% 90% at 50% 100%,#3a3f4a 0,#22262e 42%,#101216 78%,#08090b 100%)}
+.me__po::after{content:"";position:absolute;left:0;right:0;top:100%;height:90vh;background:linear-gradient(#3a3f4a,#08090b);-webkit-mask:radial-gradient(ellipse 70% 100% at 50% 0,#000,transparent);mask:radial-gradient(ellipse 70% 100% at 50% 0,#000,transparent);pointer-events:none}
+.me .me__v{padding:0;display:block;text-align:left}.me .me__v .chip.chip{margin:0;background:rgba(255,255,255,.1);color:var(--ink)}.me .me__v .chip.chip:hover{background:rgba(255,255,255,.2)}
+.me__le{position:absolute;right:var(--la);top:104px;margin:0;width:15em;font-size:clamp(17px,1.35vw,22px);line-height:1.28;letter-spacing:-.018em;font-weight:400;text-align:right;color:var(--muted);text-wrap:balance}
+.me h1{display:flex;justify-content:center;margin:clamp(22px,3svh,44px) 0 0;font:600 min(calc(var(--R)/4.75),40svh)/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em;color:#e4e4e4;white-space:pre}
+.me h1 span{display:flex;overflow:hidden;padding:0 .06em .2em .02em}.me h1 b{font-weight:inherit;animation:meSube 1s cubic-bezier(.16,1,.3,1) calc(.5s + var(--n)*.04s) backwards}
+@keyframes meSube{from{transform:translateY(115%)}}
+.me .e3{position:relative;z-index:1}.e3-on .me .e3{margin-top:max(-4.6vw,-8.5svh)}
+body:has(.me) .hdr{color:#ededed}body:has(.me) .logo__n{display:none}body:has(.me) .logo__b{display:block!important}
+body:has(.me) .hdr .chip.chip--ig{background:rgba(255,255,255,.12);color:#ededed}body:has(.me) .hdr .chip.chip--ig:hover{background:rgba(255,255,255,.22)}body:has(.me) .ftr{margin-top:0}
+/* ---- anillo de focales ---- */
+.fo{position:relative;height:max(100svh,680px);overflow:hidden;--ph:min(50svh,34vw);--an:clamp(112px,15svh,150px);margin-top:clamp(20px,5vw,80px)}
+.fo__am{position:absolute;inset:-12%;background:center/cover;filter:blur(70px) saturate(1.5) brightness(.42);opacity:0;transition:opacity .9s;-webkit-mask:linear-gradient(transparent 12%,#000 40%);mask:linear-gradient(transparent 12%,#000 40%)}.fo__am.on{opacity:.85}
+.fo__n{position:absolute;left:0;right:0;top:calc(100% - var(--an) - var(--ph) - 3.4vw - 26px);margin:0;transform:translateY(-50%);display:flex;justify-content:center;font:600 min(30vw,46svh)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.07em;color:#e4e4e4;font-variant-numeric:tabular-nums;pointer-events:none}
+.fo__n i{position:absolute;left:calc(50% + var(--nw,1em)/2);top:.16em;font-style:normal;font-size:.16em;letter-spacing:-.03em;color:var(--li);margin-left:.3em}
+.fo__f{position:absolute;left:50%;bottom:calc(var(--an) + 26px);height:var(--ph);aspect-ratio:3/4;transform:translateX(-50%);border-radius:14px;overflow:hidden;background:#1c1d20;box-shadow:0 30px 80px -20px rgba(0,0,0,.75)}
+.fo__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(var(--z,1));transition:opacity .28s}.fo__f img.on{opacity:1;z-index:1}
+.fo__t{position:absolute;left:var(--la);bottom:calc(var(--an) + 26px);width:min(23vw,370px);z-index:2}
+.fo h2{font-size:clamp(30px,3.5vw,60px);line-height:1;letter-spacing:-.05em;text-wrap:balance}.fo__t p{margin:14px 0 0;font-size:clamp(16px,1.25vw,20px);line-height:1.38;font-weight:400;letter-spacing:-.012em;color:var(--muted);text-wrap:pretty}
+.me .btn{margin-top:20px;min-height:48px;padding:0 22px;border-radius:10px;background:var(--li);color:#131313;font-size:16px}.me .btn:hover{background:#e2ff52}
+.fo__d{position:absolute;right:var(--la);bottom:calc(var(--an) + 26px);width:clamp(250px,21vw,330px);margin:0;border-radius:18px;background:rgba(19,19,19,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);z-index:2;overflow:hidden}
+.fo__d svg{display:block;width:100%;height:auto}.fo__d path{fill:var(--li)}.fo__d circle{fill:#ededed}
+.fo__d>div{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;min-height:48px;padding:8px 18px;border-top:1px solid rgba(255,255,255,.13)}.fo__d dt{font-size:13px;color:var(--muted)}.fo__d dd{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.012em;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:6px}
+.fo__d dd span{padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);font-size:14px;line-height:1.1;transition:background .3s,color .3s}.fo__d dd .on{background:var(--li);color:#131313}
+/* el anillo: números grabados y goma estriada, como en el objetivo */
+.fo__an{position:absolute;left:0;right:0;bottom:0;height:var(--an);background:linear-gradient(#000,#1d1e21 18%,#2a2c30 48%,#131417 82%,#000);box-shadow:0 -1px 0 rgba(255,255,255,.14);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;z-index:3}.fo__an:active{cursor:grabbing}
+.fo__an::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0,transparent 32% 68%,#000);opacity:.85;pointer-events:none}
+.fo__an::before{content:"";position:absolute;left:50%;top:0;width:3px;height:30%;margin-left:-1.5px;border-radius:0 0 3px 3px;background:var(--li);z-index:2}
+.fo__ti{position:absolute;left:50%;top:0;bottom:0;width:var(--wr);transform:translateX(calc(var(--t,0)*-1*var(--wr)))}.fo__ti::after{content:"";position:absolute;left:-60vw;right:-60vw;bottom:0;height:38%;background:repeating-linear-gradient(90deg,#050506 0 5px,#33353a 5px 8px,#17181b 8px 14px);opacity:.8}
+.fo__an{--wr:clamp(900px,115vw,2300px)}
+.fo__ti span{position:absolute;top:30%;transform:translateX(-50%);font:600 clamp(20px,1.9vw,30px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;color:#fff}.fo__ti i{position:absolute;top:0;width:1.5px;height:12%;background:rgba(255,255,255,.5)}.fo__ti .g{height:20%;background:#fff}
+.fo input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}.fo input:focus-visible+.fo__an{outline:2px solid #fff;outline-offset:-3px}
+@media(min-width:1100px) and (max-height:820px){.fo{--ph:min(44svh,34vw)}.fo__n{font-size:min(30vw,38svh)}.fo__d svg{display:none}.fo__d>div:first-of-type{border-top:0}}
+@media(max-width:1099.98px){
+.me__po{padding-top:94px}.me__le{position:static;text-align:left;margin-top:22px}.me h1{margin-top:20px;font-size:calc(var(--R)/4.4)}
+.e3-on .me .e3{margin-top:-5vw}
+.fo{height:auto;padding:70px var(--la) calc(var(--an) + 24px);display:flex;flex-direction:column;--ph:min(42svh,96vw);--an:112px}
+.fo__t{position:static;width:auto;max-width:560px}.fo h2{font-size:clamp(40px,11vw,64px)}
+.fo__n{position:relative;top:auto;transform:none;margin-top:22px;font-size:min(40vw,300px);line-height:.86}
+.fo__f{position:relative;left:auto;bottom:auto;transform:none;margin:-9vw auto 0}
+.fo__d{position:static;width:100%;max-width:560px;margin:18px auto 0}.fo__d svg{display:none}.fo__d>div:first-of-type{border-top:0}
+}
+@media(prefers-reduced-motion:reduce){.me h1 b{animation:none}.fo *{transition:none!important}}

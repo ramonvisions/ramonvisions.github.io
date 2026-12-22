@@ -52,3 +52,8 @@ Sobre mí:
 - `assets/sobre-mi.css` y `assets/sobre-mi.js`. Escena con cuatro pasos: entrada, luz, movimiento y encuadre. Cada foto es un `.yo__c` (`.c1`, `.c2`, `.c3`)
   con la misma imagen repetida: `.b0` es la base y `.x` las copias del efecto. Para cambiar una foto hay que cambiarlas todas, y su fondo en `.yo__am`.
 - El retrato de Ramón no se usa en esta página a propósito.
+
+Mi equipo (resto de la página, sin el 3D):
+- `assets/mi-equipo.css` y `assets/mi-equipo.js`: portada y anillo de focales. Las fotos del anillo están en `data-fotos` de la sección `.fo`:
+  [focal real de la foto, nombre en `img/w/`, texto alternativo], de menor a mayor focal. Por encima de la última se recorta esa foto y la ficha lo dice:
+  cuando haya fotos hechas con el 70-200, añadirlas ahí (y cambiar el 135 de «Recorte de una a 135 mm» en el JS).
