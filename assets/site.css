@@ -584,10 +584,11 @@ html:has(body.nav-open){overflow:hidden}
 .intro__mq{opacity:1;clip-path:inset(0 calc(50% - var(--mq,0)*50%))}
 /* firma centrada sobre la ventana */
 html.js .intro__sig{top:50%}
+/* al terminar de bajar, la cara queda centrada en la ventana (el centro de la cabeza está al 39 % de la foto) */
 /* ventana apaisada: el retrato (ancho --W) llena siempre el alto; el texto se coloca respecto a la cara */
 @media(min-aspect-ratio:23/20){
-.hero{--W:max(66vw,92vh);--W:max(66vw,92svh)}
-.hero .yo{width:var(--W);left:50%;top:0;transform:translate3d(-50%,calc(-13% + var(--bw,0)*10%),0);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.hero{--vh:1vh;--vh:1svh;--W:max(min(66vw,calc(110*var(--vh))),calc(92*var(--vh)))}
+.hero .yo{width:var(--W);left:50%;top:0;transform:translate3d(calc(-50% + var(--bw,0)*1.5%),calc(var(--W)*-.166*(1 - var(--bw,0)) + (50*var(--vh) - var(--W)*.5)*var(--bw,0)),0) scale(calc(1 - var(--bw,0)*.12));transform-origin:50% 39%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .tajo{font-size:min(var(--fd),calc((48vw - var(--W)*.273)/3.6))}
 .tajo span{top:calc(var(--W)*.417)}
 .tajo span:first-child{right:calc(50% + var(--W)*.31)}.tajo span:last-child{left:calc(50% + var(--W)*.273)}
