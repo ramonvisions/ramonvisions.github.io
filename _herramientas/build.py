@@ -3,9 +3,11 @@
 Qué hace en cada página (salvo /redes/, que es independiente):
   1. Pone la cabecera de _partials/cabecera.html y el pie de _partials/pie.html,
      marcando en el menú la sección actual (ACTUAL, abajo).
-  2. Carga assets/portada.js y assets/galeria.js solo en las páginas que los usan.
+  2. Carga assets/portada.js y assets/galeria.js solo en las páginas que los usan, y mete
+     dentro del HTML el CSS propio de Sobre mí (assets/sobre-mi.css).
   3. Añade ?v=<huella> a los CSS y JS de /assets/ para que, tras publicar, nadie vea versiones viejas.
-  4. A cada <img> de img/ sin srcset le añade sus versiones WebP de img/w/ (ejecuta antes imagenes.py).
+  4. Mantiene el srcset WebP de cada <img> de img/ al día con img/w/ (ejecuta antes imagenes.py) y pone
+     loading="lazy" a todas las fotos salvo la principal de cada página (fetchpriority="high").
 
 Uso:  python3 _herramientas/imagenes.py   (solo si hay fotos nuevas)
       python3 _herramientas/build.py
@@ -51,17 +53,28 @@ def pagina(f):
         s = re.sub(rf'<script src="/assets/{re.escape(js)}(\?v=\w+)?" defer></script>', "", s)
         if si:
             s = re.sub(r'(<script src="/assets/efectos\.js(?:\?v=\w+)?" defer></script>)', lambda m: m.group(1) + tag, s, count=1)
+    # 2b. CSS pequeño de una sola página: va dentro del HTML (<style data-src="/assets/x.css">) y no bloquea con otra petición
+    s = re.sub(r'<link rel="stylesheet" href="/assets/(sobre-mi\.css)(?:\?v=\w+)?">', lambda m: f'<style data-src="/assets/{m.group(1)}"></style>', s)
+    s = re.sub(r'<style data-src="/assets/([\w\-]+\.css)">.*?</style>', lambda m: f'<style data-src="/assets/{m.group(1)}">{open("assets/" + m.group(1)).read().strip()}</style>', s, flags=re.S)
     # 3. versión en CSS/JS
     def ver(m):
         p = m.group(2)
         return f'{m.group(1)}/assets/{p}?v={huella("assets/" + p)}"' if os.path.exists("assets/" + p) else m.group(0)
-    s = re.sub(r'((?:href|src)=")/assets/([\w\-/]+\.(?:css|js))(?:\?v=\w+)?"', ver, s)
-    # 4. srcset para fotos nuevas (tamaños genéricos: ajustar a mano si hace falta)
+    s = re.sub(r'((?<![\w-])(?:href|src)=")/assets/([\w\-/]+\.(?:css|js))(?:\?v=\w+)?"', ver, s)
+    # 4. srcset de las fotos al día con img/w/ (las nuevas reciben tamaños genéricos: ajustar a mano si hace falta)
     def img(m):
         t = m.group(0)
-        k = re.search(r'\ssrc="/?img/([^"?]+)"', t)
-        if k and k.group(1) in man and "srcset=" not in t:
-            t = t[:-1].rstrip("/").rstrip() + f' srcset="{srcset(k.group(1))}" sizes="(max-width: 809px) 100vw, 50vw">'
+        k = re.search(r'\s(?:data-)?src="/?img/([^"?]+)"', t)
+        if k and k.group(1) in man:
+            if "data-srcset=" in t:
+                t = re.sub(r'data-srcset="[^"]*"', f'data-srcset="{srcset(k.group(1))}"', t)
+            elif "srcset=" in t:
+                t = re.sub(r'srcset="[^"]*"', f'srcset="{srcset(k.group(1))}"', t)
+            else:
+                t = t[:-1].rstrip("/").rstrip() + f' srcset="{srcset(k.group(1))}" sizes="(max-width: 809px) 100vw, 50vw">'
+            # solo la foto principal (fetchpriority="high") se pide de inmediato; el resto, en diferido
+            if 'fetchpriority="high"' not in t and "loading=" not in t:
+                t = t.replace("<img ", '<img loading="lazy" ', 1)
         return t
     s = re.sub(r"<img\b[^>]*>", img, s)
     if s != o:

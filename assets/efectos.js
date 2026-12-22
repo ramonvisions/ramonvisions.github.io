@@ -5,6 +5,8 @@
   const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
   const BASE = document.body.dataset.base || "";
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  /* trabajo que no se ve al cargar (shaders, mosaico, grano): después de la carga, cuando el navegador esté libre */
+  const tras = (fn) => { const go = () => ("requestIdleCallback" in window ? requestIdleCallback(() => fn(), { timeout: 1200 }) : setTimeout(fn, 150)); if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); };
   const same = (u) => { try { return new URL(u, location.href).origin === location.origin; } catch { return false; } };
 
   /* modo oscuro: avisa al navegador (barra del móvil, controles) */
@@ -82,9 +84,11 @@
   tag(".two > h2, .two > .muted", "", .1);
   const vis = (el) => { if (!reduce) requestAnimationFrame(() => el.classList.add("rv-on")); else el.classList.add("rv-on"); };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("rv-on"); } }), { threshold: .12, rootMargin: "0px 0px -4% 0px" });
+  /* lo que ya se ve al cargar aparece sin esperar a la animación (evita el parpadeo y acelera el LCP) */
+  if (!reduce && scrollY < 40) $$("[data-rv]").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { el.removeAttribute("data-rv"); el.style.removeProperty("--d"); } });
   $$("[data-rv]").forEach((el) => { if (reduce) el.classList.add("rv-on"); else io.observe(el); });
   /* utilidades compartidas con portada.js y galeria.js (se cargan solo en sus páginas) */
-  window.RV = { $, $$, root, reduce, fine, io, clamp };
+  window.RV = { $, $$, root, reduce, fine, io, clamp, tras };
 
   /* exposición: en táctil, tocar alterna la foto */
   $$(".expo figure").forEach((f) => f.addEventListener("click", () => { if (!fine) f.classList.toggle("alt"); }));
@@ -243,8 +247,7 @@ void main(){
     size(); draw(performance.now()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); addEventListener("resize", () => { size(); if (!raf) frame(performance.now()); });
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "100px" }).observe(f);
   }
-  topo($(".ftr"), 1.9);
-  if (matchMedia("(min-width:901px)").matches) topo($(".intro__pin"), 2.2);
+  tras(() => { topo($(".ftr"), 1.9); if (matchMedia("(min-width:901px)").matches) topo($(".intro__pin"), 2.2); });
 })();
 
 /* iconos de pestaña (claro/oscuro) y apple-touch-icon */

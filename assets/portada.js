@@ -1,4 +1,5 @@
 /* Portada: mosaico de fotos y grano del bloque «Sobre mí» — se carga solo en la portada; usa las utilidades de efectos.js (window.RV) */
+window.RV && window.RV.tras(() => {
 (() => {
   if (!window.RV) return;
   const { $, $$, root, reduce, fine, io, clamp } = window.RV;
@@ -122,4 +123,4 @@
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(size).observe(wrap);
   size();
 })();
-
+});

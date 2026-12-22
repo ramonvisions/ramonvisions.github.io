@@ -1,11 +1,11 @@
-"""Crea versiones WebP (640, 1280, 1920 px o el tamaño original si es menor) de cada foto de img/ en img/w/ y el manifiesto img/w/manifest.json. Solo genera las que faltan."""
+"""Crea versiones WebP (400, 640, 800, 1280, 1920 px o el tamaño original si es menor) de cada foto de img/ en img/w/ y el manifiesto img/w/manifest.json. Solo genera las que faltan."""
 import os,sys,glob
 from PIL import Image, ImageOps, ImageCms
 import io
 SRGB=ImageCms.createProfile('sRGB')
 from concurrent.futures import ProcessPoolExecutor
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W=[640,1280,1920]
+W=[400,640,800,1280,1920]
 def job(f):
   rel=os.path.relpath(f,ROOT+'/img'); base=os.path.splitext(rel)[0]
   im=Image.open(f); im=ImageOps.exif_transpose(im)

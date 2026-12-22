@@ -6,9 +6,12 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape" && burger && document.body.classList.contains("nav-open")) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); burger.focus(); } });
   // portada: diapositivas (fondo, título y botón cambian juntos)
   const slides = $$(".hero [data-slide]"), dots = $$(".hero__dots button");
+  /* las fotos de las diapositivas ocultas se cargan después de la página, para no competir con la primera */
+  const tarde = () => $$(".hero img[data-srcset]").forEach((im) => { im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute("data-srcset"); im.removeAttribute("data-src"); });
+  if (document.readyState === "complete") tarde(); else addEventListener("load", tarde, { once: true });
   if (slides.length > 1) {
     let i = 0, timer;
-    const show = (n) => { if (document.querySelector(".intro.is-frozen")) return; i = n; slides.forEach((s, k) => s.classList.toggle("on", k === n)); dots.forEach((d, k) => d.classList.toggle("on", k === n)); };
+    const show = (n) => { tarde(); if (document.querySelector(".intro.is-frozen")) return; i = n; slides.forEach((s, k) => s.classList.toggle("on", k === n)); dots.forEach((d, k) => d.classList.toggle("on", k === n)); };
     const start = () => { clearInterval(timer); timer = setInterval(() => show((i + 1) % slides.length), 5000); };
     dots.forEach((d) => d.addEventListener("click", () => { show(+d.dataset.go); start(); }));
     start();

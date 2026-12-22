@@ -188,7 +188,7 @@ background:linear-gradient(#fff,#fff) 0 0/22px 2px,linear-gradient(#fff,#fff) 0 
 .items.tl .it.on::before{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 5px rgba(19,19,19,.12)}
 /* firma */
 .signature svg{display:block;width:clamp(130px,14vw,190px);height:auto;overflow:visible}
-.signature{transform:none!important;font-size:0!important}
+.signature{transform:none;font-size:0!important}
 /* pie: título gigante */
 .ftr__big{transform:translateY(calc((1 - var(--pie,1))*34px)) scale(calc(.84 + .16*var(--pie,1)));opacity:calc(.25 + .75*var(--pie,1))}
 /* cortina entre páginas */
@@ -199,7 +199,7 @@ background:linear-gradient(#fff,#fff) 0 0/22px 2px,linear-gradient(#fff,#fff) 0 
 #rv-cortina.cov{transform:none;pointer-events:auto}#rv-cortina.cov img{clip-path:inset(0);transform:none}
 #rv-cortina.out{transform:translateY(-101%);transition:transform .75s cubic-bezier(.76,0,.24,1)}
 html.rv-cov::after{content:"";position:fixed;inset:0;background:#131313 url(logo-blanco.png) center/clamp(170px,30vw,300px) auto no-repeat;z-index:2147482999}
-@media(prefers-reduced-motion:reduce){.hdr{animation:none}html.rv-cov::after{display:none}.hero{transform:none!important;border-radius:0!important;opacity:1!important}.ftr__big{transform:none;opacity:1}.items.tl .it{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hdr{animation:none}html.rv-cov::after{display:none}.hero{transform:none!important;border-radius:0!important;opacity:1}.ftr__big{transform:none;opacity:1}.items.tl .it{opacity:1;transform:none}}
 
 /* exposición: una columna, foto y su pareja en la galería (hover) */
 .expo{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,4vw,56px);margin-top:48px}
@@ -455,13 +455,13 @@ html.js .intro .hero{filter:grayscale(var(--bw,0))}
 .pagehead:not(.split) .lead{margin-inline:auto}
 .pagehead:not(.split) .btns{justify-content:center}
 .pagehead:not(.split) .video{width:100%;text-align:left}
-/* pie centrado (2): botón arriba, firma grande y línea legal centradas */
+/* pie centrado: botón arriba, firma grande y línea legal centradas */
 .ftr__top>div:first-child{flex-direction:column-reverse;gap:22px}
 .ftr h2{margin-bottom:0}
 .ftr__big{text-align:center;padding-inline:.06em;transform-origin:50% 100%}
 .ftr__bot{justify-content:center;text-align:center}
 /* la línea legal del pie queda al borde de la pantalla y su animación de entrada no llegaba a activarse: siempre visible */
-html.js.rv-ready .ftr__bot[data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+html.js.rv-ready .ftr__bot[data-rv]{opacity:1;transform:none;transition:none!important}
 
 /* cabeceras de álbum: aire entre título y subtítulo, sin que se pisen */
 .pagehead h1{line-height:1.06;margin-bottom:clamp(14px,2vw,24px);text-wrap:balance}
@@ -505,8 +505,7 @@ h1,.hero__title{letter-spacing:-.04em}
 .rs-menu.open a:nth-child(1){transition-delay:0s,.04s,.04s}.rs-menu.open a:nth-child(2){transition-delay:0s,.09s,.09s}
 .rs-menu a:hover,.rs-menu a:focus-visible{background:var(--accent);color:#131313;outline:none}
 .rs-menu a svg{flex:none}
-@media(max-width:809px){.rs-menu{display:none!important}}
-@media(prefers-reduced-motion:reduce){.rs-menu,.rs-menu a{transition:none!important}}
+@media(max-width:809px){.rs-menu{display:none}}
 
 /* transición del fondo negro al fondo con puntos: degradado a transparente (los puntos aparecen poco a poco) y menos distancia hasta la tira de fotos */
 .intro-wrap{--fade:clamp(100px,16vh,190px);background:linear-gradient(#131313,#131313) 0 0/100% calc(100% - var(--fade)) no-repeat}

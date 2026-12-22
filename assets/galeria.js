@@ -18,7 +18,7 @@
     g.classList.add("rvg");
     $$(":scope > img, :scope > figure", g).forEach((n) => {
       let f = n;
-      if (n.tagName === "IMG") { f = document.createElement("figure"); f.className = "rvf"; n.replaceWith(f); f.appendChild(n); delete n.dataset.rv; f.dataset.rv = "photo"; f.style.setProperty("--d", n.style.getPropertyValue("--d")); io.observe(f); }
+      if (n.tagName === "IMG") { f = document.createElement("figure"); f.className = "rvf"; const rv = n.dataset.rv; n.replaceWith(f); f.appendChild(n); if (rv) { delete n.dataset.rv; f.dataset.rv = "photo"; f.style.setProperty("--d", n.style.getPropertyValue("--d")); io.observe(f); } }
       else { f.classList.add("rvf"); }
       const ov = document.createElement("span"); ov.className = "ov"; f.appendChild(ov);
       const im = $("img", f); if (!im) return;
