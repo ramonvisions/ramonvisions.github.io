@@ -587,14 +587,14 @@ html.js .intro__sig{top:50%}
 /* al terminar de bajar, la cara queda centrada en la ventana (el centro de la cabeza está al 39 % de la foto) */
 /* ventana apaisada: el retrato (ancho --W) llena siempre el alto; el texto se coloca respecto a la cara */
 @media(min-aspect-ratio:23/20){
-.hero{--vh:1vh;--vh:1svh;--W:max(min(66vw,calc(110*var(--vh))),calc(92*var(--vh)))}
+.hero{--vh:1vh;--vh:1svh;--W:calc(88*var(--vh))}
 /* la ventana pierde los lados al encogerse y acaba casi cuadrada (ancho final = 92 % de su alto) */
 html.js .intro .hero{clip-path:inset(0 calc(max(0px,(100vw - 92*var(--vh))/2)*var(--bw,0)) round var(--rad,0px))}
-.hero .yo{width:var(--W);left:50%;top:0;transform:translate3d(calc(-50% + var(--bw,0)*1.5%),calc(var(--W)*-.166*(1 - var(--bw,0)) + (50*var(--vh) - var(--W)*.5)*var(--bw,0)),0) scale(calc(1 - var(--bw,0)*.12));transform-origin:50% 39%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.hero .yo{width:var(--W);left:50%;top:0;transform:translate3d(calc(-50% + var(--bw,0)*1.5%),calc(3*var(--vh) + (47*var(--vh) - var(--W)*.5)*var(--bw,0)),0) scale(calc(1 + var(--bw,0)*.08));transform-origin:50% 39%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .tajo{font-size:min(var(--fd),calc((48vw - var(--W)*.273)/3.6))}
-.tajo span{top:calc(var(--W)*.417)}
+.tajo span{top:calc(var(--W)*.575 + 3*var(--vh))}
 .tajo span:first-child{right:calc(50% + var(--W)*.31)}.tajo span:last-child{left:calc(50% + var(--W)*.273)}
-.tajo b{transform:translateX(calc(var(--q)*var(--d)*var(--W)*.606)) skewX(calc(var(--q)*var(--d)*-24deg))}
+.tajo b{transform:translateX(calc(var(--q)*var(--d)*var(--W)*.75)) skewX(calc(var(--q)*var(--d)*-24deg))}
 html.js .intro__sig{width:min(26vw,38vh)}}
 /* ventana vertical (móvil, media pantalla): texto arriba, tapado por el pelo */
 @media not all and (min-aspect-ratio:23/20){
