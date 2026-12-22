@@ -40,4 +40,4 @@ Visor de fotos (galerías):
 
 Contacto:
 - `assets/contacto.css` y `assets/contacto.js`. Cada opción de «¿Qué necesitas?» lleva en `contacto/index.html` su foto (`data-foto`, nombre en `img/w/`)
-  y su texto de ayuda (`data-ayuda`). La palabra enorme es el `<span data-p>` con el mismo nombre; `--k` es su ancho en letras (más alto = más pequeña).
+  y su texto de ayuda (`data-ayuda`). La palabra enorme es el `<span data-p>` que indica `data-palabra`; `--k` es su ancho en letras (más alto = más pequeña).

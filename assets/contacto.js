@@ -21,10 +21,10 @@
   };
   const elige = () => {
     const i = radios.findIndex((r) => r.checked), r = radios[i];
-    op.style.setProperty("--ce", r ? 1 : 0);
-    if (r) { op.style.setProperty("--cx", i % 3); op.style.setProperty("--cy", Math.floor(i / 3)); }
+    op.style.setProperty("--ce", r ? 1 : 0); op.classList.toggle("fin", i === radios.length - 1);
+    if (r) { op.style.setProperty("--cx", i % 2); op.style.setProperty("--cy", Math.floor(i / 2)); }
     msg.placeholder = r?.dataset.ayuda || base;
-    pon(r?.dataset.foto ? r.value : "Hola", r);
+    pon(r?.dataset.palabra || "Hola", r);
   };
   op.addEventListener("change", elige);
   op.addEventListener("pointerover", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r) capa(r); });
