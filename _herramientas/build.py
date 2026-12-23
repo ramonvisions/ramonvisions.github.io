@@ -58,6 +58,37 @@ def fichas(s, f):
     return re.sub(r"<figure.*?</figure>", fig, s, flags=re.S)
 
 
+def mosaico(s):
+    """Álbumes: reparte las fotos en bloques (una grande + cuatro, cuatro pequeñas o dos grandes) para que el mosaico cierre siempre bien."""
+    n = len(re.findall(r"<figure", s))
+    solo = n % 2 and n < 5
+    a = 0 if solo else max(k for k in range(n // 5 + 1) if (n - 5 * k) % 2 == 0)
+    r = (n - 1 if solo else n) - 5 * a
+    otros = ["b"] * (r // 4) + ["c"] * (r % 4 // 2)
+    if r == 8:
+        otros = ["b", "c", "c"]
+    orden, hueco = [], (a + 1) / (len(otros) + 1) if otros else 0
+    for k in range(a):
+        orden.append("a")
+        while otros and len([x for x in orden if x == "a"]) >= hueco * (len(orden) - orden.count("a") + 1):
+            orden.append(otros.pop(0))
+    orden += otros + (["s"] if solo else [])
+    cl, lado = [], 0
+    for b in orden:
+        if b == "a":
+            cl += ["g2" if lado else "g1"] + [""] * 4
+            lado ^= 1
+        else:
+            cl += {"b": [""] * 4, "c": ["g1", "g2"], "s": ["g3"]}[b]
+    it = iter(cl)
+    def fig(m):
+        c, x = next(it), re.sub(r' class="g\d"', "", m.group(0))
+        z = "(max-width: 809px) 94vw, 47vw" if c else "(max-width: 809px) 47vw, 24vw"
+        x = re.sub(r'(<img\b[^>]*?\ssizes=")[^"]*"', lambda k: f'{k.group(1)}{z}"', x)
+        return x.replace("<figure", f'<figure class="{c}"', 1) if c else x
+    return re.sub(r"<figure.*?</figure>", fig, s, flags=re.S)
+
+
 def huella(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
 
@@ -77,7 +108,7 @@ def pagina(f):
     s = re.sub(r'<header class="hdr">.*?</header>', lambda m: h, s, count=1, flags=re.S)
     s = re.sub(r'<footer class="ftr">.*?</footer>', lambda m: pie, s, count=1, flags=re.S)
     # 2. scripts por página
-    necesita = {"portada.js": bool(re.search(r'class="mosaic|intro-wrap', s)),
+    necesita = {"portada.js": bool(re.search(r'class="intro-wrap', s)),
                 "galeria.js": bool(re.search(r'class="[^"]*\b(masonry|strip)\b', s))}
     for js, si in necesita.items():
         tag = f'<script src="/assets/{js}" defer></script>'
@@ -89,15 +120,19 @@ def pagina(f):
         s = s.replace("</head>", '<style data-src="/assets/visor.css"></style></head>', 1)
     if f in FICHAS:
         s = fichas(s, f)
+    if re.search(r'<main[^>]*class="[^"]*\bal\b', s) and 'class="wrap masonry"' in s:
+        s = mosaico(s)
     # 2b. CSS pequeño de una sola página: va dentro del HTML (<style data-src="/assets/x.css">) y no bloquea con otra petición
     s = re.sub(r'<link rel="stylesheet" href="/assets/(sobre-mi\.css)(?:\?v=\w+)?">', lambda m: f'<style data-src="/assets/{m.group(1)}"></style>', s)
     s = re.sub(r'<style data-src="/assets/([\w\-]+\.css)">.*?</style>', lambda m: f'<style data-src="/assets/{m.group(1)}">{open("assets/" + m.group(1)).read().strip()}</style>', s, flags=re.S)
     # 2c. Trabajos: número de fotos de cada álbum
     def cuenta(m):
-        n = len(re.findall(r'<img\b[^>]*\ssrc="/img/', re.search(r"<main.*?</main>", open(m.group(1) + "/index.html").read(), re.S).group(0)))
+        n = len(re.findall(r'<img\b[^>]*\ssrc="/img/', re.search(r'<section class="wrap masonry".*?</section>', open(m.group(1) + "/index.html").read(), re.S).group(0)))
         u = m.group(2)
-        return f'<p class="tr__n" data-cuenta="{m.group(1)}" data-unidad="{u}">{n} {u if n == 1 else u + ("es" if u == "cartel" else "s")}</p>'
-    s = re.sub(r'<p class="tr__n" data-cuenta="([^"]+)" data-unidad="([^"]+)">.*?</p>', cuenta, s)
+        t = m.group(3)
+        return f'<{t} data-cuenta="{m.group(1)}" data-unidad="{u}">{n} {u if n == 1 else u + ("es" if u == "cartel" else "s")}</{t.split()[0]}>'
+    s = re.sub(r'<(?=(?:p class="tr__n"|small) data-cuenta="([^"]+)" data-unidad="([^"]+)")(p class="tr__n"|small)[^>]*>.*?</(?:p|small)>', cuenta, s)
+    s = re.sub(r'<i data-n>\d*</i>', lambda m: f'<i data-n>{len(re.findall("<figure", s))}</i>', s)
     # 3. versión en CSS/JS
     def ver(m):
         p = m.group(2)
@@ -128,4 +163,6 @@ def pagina(f):
 if __name__ == "__main__":
     fs = [f for f in sorted(glob.glob("**/*.html", recursive=True)) if not f.startswith("_") and f not in EXCLUIR]
     cambios = [f for f in fs if pagina(f)]
+    for _ in range(2):  # los contadores de Trabajos y la portada dependen de los álbumes: se repasa hasta que nada cambia
+        cambios += [f for f in fs if pagina(f) and f not in cambios]
     print(f"{len(fs)} páginas, {len(cambios)} actualizadas")

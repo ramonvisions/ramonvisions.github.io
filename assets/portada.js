@@ -1,72 +1,35 @@
-/* Portada: mosaico de fotos e inclinación 3D de la portada — se carga solo en la portada; usa las utilidades de efectos.js (window.RV) */
-window.RV && window.RV.tras(() => {
+/* Portada: frase con fotos por detrás y por delante, estela de «Estelas en Flor» e inclinación de la foto principal — se carga solo en la portada */
+/* ---- «Cada foto cuenta algo.»: la frase cruza la pantalla al bajar; las fotos van a otra velocidad según lo cerca que estén ---- */
 (() => {
-  if (!window.RV) return;
-  const { $, $$, root, reduce, fine, io, clamp } = window.RV;
-  /* mosaico (como "Scroll Images" de Framer): 9 columnas de 2 fotos que suben, se desplazan en horizontal,
-     se atenúan y llevan encima un texto que se escribe con el scroll */
-  const mos = $(".mosaic");
-  if (mos) {
-    const imgs = $$("img", mos), h2 = $(".mosaic__t", mos);
-    const mask = document.createElement("div"); mask.className = "mos__mask";
-    const strip = document.createElement("div"); strip.className = "mos__strip";
-    for (let c = 0; c < imgs.length; c += 2) {
-      const col = document.createElement("div"); col.className = "mos__col";
-      imgs.slice(c, c + 2).forEach((im) => col.append(im)); strip.append(col);
-    }
-    mask.append(strip); mos.insertBefore(mask, mos.firstChild);
-    mask.setAttribute("role", "region"); mask.setAttribute("aria-label", "Fotos destacadas (desliza en horizontal)");
-    const fo = () => { if (mask.scrollWidth > mask.clientWidth + 1) mask.tabIndex = 0; else mask.removeAttribute("tabindex"); };
-    fo(); addEventListener("resize", fo, { passive: true }); addEventListener("load", fo);
-    const ys = [2000, 1400, 700, 1400, 2000, 700, 1400, 2000, 700];
-    imgs.forEach((im, i) => { const c = Math.floor(i / 2); im.style.setProperty("--y", Math.round(ys[c % ys.length] * Math.min(1, innerHeight / 900 + .2)) + "px"); im.style.setProperty("--d", (c * .04) + "s"); });
-    if (!reduce) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); mos.classList.add("rv-on"); }, { threshold: .1 }).observe(mos);
-    else mos.classList.add("rv-on");
-
-    /* texto que se escribe */
-    let full = "", tA, tB, tC, count = -1, size = 0;
-    if (h2) {
-      full = h2.dataset.type || h2.textContent.trim(); h2.removeAttribute("data-type");
-      h2.setAttribute("aria-label", full); h2.textContent = "";
-      const wrap = document.createElement("span"); wrap.setAttribute("aria-hidden", "true"); wrap.className = "tw";
-      tA = document.createTextNode(""); tB = document.createElement("span"); tB.className = "tw__b"; tC = document.createElement("span"); tC.className = "tw__r";
-      wrap.append(tA, tB, tC); h2.append(wrap);
-    }
-    const setText = (n) => {
-      if (n === count || !h2) return; count = n;
-      const s = full.slice(0, n), cur = document.createElement("i"); cur.className = "tw__c";
-      tA.nodeValue = s.slice(0, -1); tB.textContent = s.slice(-1); tB.append(cur); tC.textContent = full.slice(n);
-    };
-    const mob = matchMedia("(max-width:809.98px)");
-    let ia = 0, ib = 0, x = 0, ticking = false;
-    const medir = () => {
-      const r = strip.getBoundingClientRect(), vw = document.documentElement.clientWidth || innerWidth;
-      const l = r.left - x, rr = r.right - x;
-      ia = -l; ib = vw - rr; if (ib > ia) ia = ib = 0;
-      if (h2) { size = Math.max(28, Math.min(104, h2.clientWidth * .08)); h2.style.fontSize = size + "px"; }
-      frame();
-    };
-    const clamp = (v) => Math.max(0, Math.min(1, v));
-    const frame = () => {
-      ticking = false; const vh = innerHeight;
-      if (mob.matches) { setText(full.length); strip.style.transform = ""; mask.style.opacity = ""; return; }
-      if (reduce) { setText(full.length); return; }
-      const r = strip.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh + r.height)), m = clamp(p);
-      x = ia + (ib - ia) * m; strip.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      const mr = mask.getBoundingClientRect(), pc = clamp((vh * .95 - (mr.top + mr.height / 2)) / (vh * .55));
-      mask.style.opacity = (1 - .72 * pc).toFixed(3);
-      if (h2) { const t = h2.getBoundingClientRect(); setText(Math.round(clamp((vh * .9 - t.top) / (vh * .55)) * full.length)); }
-    };
-    const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-    addEventListener("scroll", tick, { passive: true }); addEventListener("resize", medir);
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(medir).observe(mask);
-    setText(reduce ? full.length : 0); medir(); addEventListener("load", medir);
-  }
-
+  const co = document.querySelector(".co"); if (!co || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const h2 = co.querySelector("h2"), ims = [...co.querySelectorAll(".co__fs img")], st = co.firstElementChild;
+  /* [momento en que pasa por el centro (0-1), velocidad, arriba (svh), alto (svh)]; las de velocidad > 1 van por delante de la frase */
+  const P = [[-.04, .72, 9, 27], [.03, 1.32, 58, 38], [.11, .8, 66, 25], [.17, 1.45, -3, 42], [.25, .7, 12, 24], [.31, 1.28, 60, 36], [.4, .82, 5, 30], [.46, 1.5, 56, 47], [.53, .74, 13, 23], [.6, 1.34, -4, 40], [.67, .78, 67, 26], [.75, 1.42, 57, 42], [.82, .72, 8, 28], [.9, 1.3, 0, 37], [.99, .8, 64, 28], [1.05, 1.4, 55, 41]];
+  co.classList.add("vivo");
+  ims.forEach((im, i) => { const p = P[i % P.length]; im.style.setProperty("--y", p[2]); im.style.setProperty("--h", p[3]); im.style.setProperty("--ar", (im.getAttribute("width") / im.getAttribute("height")).toFixed(3)); im.classList.toggle("d", p[1] > 1); });
+  let W = 0, vw = 0, an = [], raf = 0;
+  const mide = () => { vw = document.documentElement.clientWidth; W = h2.offsetWidth; an = ims.map((im) => im.offsetWidth); lee(); };
+  const lee = () => {
+    raf = 0; const r = co.getBoundingClientRect(), H = st.offsetHeight; if (r.bottom < -50 || r.top > H + 50) return;
+    const t = -r.top / Math.max(1, r.height - H), va = W - vw * .42;
+    h2.style.transform = `translate3d(${(vw * .24 - va * t).toFixed(1)}px,0,0)`;
+    ims.forEach((im, i) => { const p = P[i % P.length], x = vw / 2 + va * p[1] * (p[0] - t) - an[i] / 2; im.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; im.style.visibility = x < vw + 80 && x > -an[i] - 80 ? "" : "hidden"; });
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(lee); };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", mide); mide(); document.fonts?.ready.then(mide); addEventListener("load", mide);
 })();
 
-});
+/* ---- Estelas en Flor: copias de la foto que siguen al ratón con retraso, como un barrido de cámara ---- */
+(() => {
+  const ef = document.querySelector(".ef"); if (!ef || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const f = ef.querySelector(".ef__f"); let cs = null, tx = 0, ty = 0, raf = 0;
+  const paso = () => { let q = false; cs.forEach((c, k) => { const e = .14 / (1 + k * 1.1); c.x += (tx - c.x) * e; c.y += (ty - c.y) * e; if (Math.abs(tx - c.x) + Math.abs(ty - c.y) > .02) q = true; c.i.style.transform = `translate3d(${c.x.toFixed(2)}%,${c.y.toFixed(2)}%,0)`; }); raf = q ? requestAnimationFrame(paso) : 0; };
+  const mueve = (e) => {
+    if (!cs) { cs = [{ i: f, x: 0, y: 0 }]; for (let k = 0; k < 3; k++) { const c = f.cloneNode(); c.alt = ""; c.setAttribute("aria-hidden", "true"); (cs[k].i).after(c); cs.push({ i: c, x: 0, y: 0 }); } }
+    const r = ef.getBoundingClientRect(); tx = (.5 - (e.clientX - r.left) / r.width) * 13; ty = (.5 - (e.clientY - r.top) / r.height) * 13; if (!raf) raf = requestAnimationFrame(paso);
+  };
+  ef.addEventListener("pointermove", mueve); ef.addEventListener("pointerleave", () => { tx = ty = 0; if (cs && !raf) raf = requestAnimationFrame(paso); });
+})();
 
 /* ---- ventana y firma de la portada: se inclinan hacia el ratón, igual que las tarjetas de los álbumes ---- */
 (() => {

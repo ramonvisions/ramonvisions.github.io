@@ -26,7 +26,7 @@
   const sec = grids.find((g) => g.dataset.ficha), F = sec ? JSON.parse(sec.dataset.ficha) : null;
   const mov = matchMedia("(max-width:1099.98px)"), CURVA = "cubic-bezier(.16,1,.3,1)";
   const P = fotos.map((f) => { const [t, n, iso, mm, h] = (f.dataset.p || "").split("|"); return t ? { t, s: t.includes("/") ? 1 / t.split("/")[1] : +t, f: +n, iso: +iso, mm: +mm, h } : null; });
-  const titulo = ($(".pagehead h1")?.textContent || "").trim();
+  const h1 = $("h1"), titulo = (h1?.getAttribute("aria-label") || h1?.textContent || "").trim();
   const flecha = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const v = document.createElement("div"); v.id = "rv-visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Visor de fotos");
   const hayP = P.some(Boolean);

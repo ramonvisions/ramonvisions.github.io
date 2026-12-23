@@ -57,3 +57,13 @@ Mi equipo (resto de la página, sin el 3D):
 - `assets/mi-equipo.css` y `assets/mi-equipo.js`: portada y anillo de focales. Las fotos del anillo están en `data-fotos` de la sección `.fo`:
   [focal real de la foto, nombre en `img/w/`, texto alternativo], de menor a mayor focal. Por encima de la última se recorta esa foto y la ficha lo dice:
   cuando haya fotos hechas con el 70-200, añadirlas ahí (y cambiar el 135 de «Recorte de una a 135 mm» en el JS).
+
+Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
+- `assets/escena.css` y `assets/escena.js`: palabra enorme, fondo que toma el color de la foto, abanicos, mosaico y bloque verde de cierre.
+  `assets/paginas.css`: detalles de Herida Férrea, legales, 404 y Estelas. `assets/portada.css`: la portada (la animación de la foto y la firma sigue en `site.css` y `efectos.js`).
+- La palabra enorme lleva `--k` = su ancho en letras (más alto = más pequeña).
+- Álbum: basta con añadir su `<figure>` dentro de `.masonry`. `build.py` reparte el mosaico (`g1`, `g2`, `g3` = foto grande), pone el número junto a la palabra
+  y actualiza los contadores de Trabajos, las categorías y la portada. `--ar` en `<main>` es la proporción de las fotos.
+- Categoría: cada álbum es un `<a class="ca__m">` con 1 a 3 fotos (`.a` delante, `.b` y `.c` detrás) y su palabra es el `<p class="ca__w" data-w="N">` con el mismo orden.
+- Los botones «Escríbeme» abren Contacto con la opción ya marcada: `/contacto#foto-deportiva` (el nombre de la opción en minúsculas, sin tildes y con guiones).
+- `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca.

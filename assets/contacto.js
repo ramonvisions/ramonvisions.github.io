@@ -30,5 +30,8 @@
   op.addEventListener("pointerover", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r) capa(r); });
   /* al enviarse (app.js), la escena da las gracias */
   form.addEventListener("rv:enviado", () => { elige(); pon("Gracias"); });
+  /* los álbumes enlazan con la opción ya elegida: /contacto#foto-deportiva */
+  const nombre = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-"), pide = nombre(decodeURIComponent(location.hash.slice(1)));
+  if (pide) radios.forEach((r) => { if (nombre(r.value) === pide) r.checked = true; });
   addEventListener("pageshow", elige);
 })();
