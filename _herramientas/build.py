@@ -8,11 +8,15 @@ Qué hace en cada página (salvo /redes/, que es independiente):
   3. Añade ?v=<huella> a los CSS y JS de /assets/ para que, tras publicar, nadie vea versiones viejas.
   4. Mantiene el srcset WebP de cada <img> de img/ al día con img/w/ (ejecuta antes imagenes.py) y pone
      loading="lazy" a todas las fotos salvo la principal de cada página (fetchpriority="high").
+  5. Pone en cada página su imagen para compartir (assets/og/, se crean con og.py).
+  6. Google Analytics: si _partials/analitica.json tiene un ID ("ga4": "G-XXXXXXXXXX"), añade el aviso de cookies
+     (assets/consentimiento.js) y los textos legales que le corresponden. Con el ID vacío no pone nada.
+  7. Escribe sitemap.xml con las fotos de cada página y la fecha de su último cambio (_herramientas/sitemap.json).
 
 Uso:  python3 _herramientas/imagenes.py   (solo si hay fotos nuevas)
       python3 _herramientas/build.py
 """
-import glob, hashlib, html, json, os, re
+import datetime, glob, hashlib, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -28,6 +32,21 @@ man = json.load(open("img/w/manifest.json")) if os.path.exists("img/w/manifest.j
 
 
 FICHAS = json.load(open("_herramientas/visor/fichas.json"))
+WEB = "https://ramonvisions.github.io/"
+
+# Google Analytics 4: textos legales sin él y con él. En el HTML van entre <!--ga:clave--> y <!--/ga-->
+GA = json.load(open("_partials/analitica.json"))["ga4"].strip()
+if GA and not re.fullmatch(r"G-[A-Z0-9]{6,12}", GA):
+    raise SystemExit("El ID de _partials/analitica.json tiene que ser como G-XXXXXXXXXX")
+TEXTOS = {
+    "cookies-propias": ("Esta web no usa cookies de análisis ni de publicidad.",
+                        "Las cookies de análisis solo se usan si las aceptas, y no hay cookies de publicidad. Tu respuesta al aviso se guarda en tu navegador (almacenamiento local «rv-consentimiento-analitica», propio, 12 meses) para no volver a preguntarte."),
+    "cookies-menu": ("", '<a href="#que-usa-solo-si-aceptas-google-analytics">Qué usa solo si aceptas: Google Analytics</a>'),
+    "cookies-lista": ("", f"""<h2 id="que-usa-solo-si-aceptas-google-analytics">Qué usa solo si aceptas: Google Analytics</h2><p>Google Analytics me dice cuánta gente entra en la web, desde qué país, con qué dispositivo y qué páginas ve. No se carga nada de Google hasta que pulsas «Aceptar» en el aviso.</p><p>_ga · distinguir a un visitante de otro · 13 meses · de Google, guardada en esta web.</p><p>_ga_{GA[2:]} · mantener el estado de la visita · 13 meses · de Google, guardada en esta web.</p>"""),
+    "cookies-boton": ("", ' <button class="btn" type="button" data-cookies>Cambiar mi respuesta sobre Google Analytics</button>'),
+    "privacidad": ("No uso herramientas de análisis ni cookies de seguimiento.",
+                   'Si lo aceptas en el aviso de cookies, uso Google Analytics para saber cuánta gente visita la web y qué páginas ve. Base legal: tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras en la <a href="/cookies">Política de cookies</a>. Google Ireland Limited trata esos datos por encargo mío y los guarda 14 meses como máximo.'),
+}
 
 
 def parametros(fig):
@@ -93,6 +112,48 @@ def huella(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
 
 
+def compartir(s, f):
+    """Imagen que sale al compartir la página en WhatsApp, Instagram, X… (assets/og/, og.py)."""
+    k = "inicio" if f == "index.html" else os.path.dirname(f).replace("/", "-")
+    if not os.path.exists(f"assets/og/{k}.jpg"):
+        if "assets/og" not in s:  # Estelas en Flor ya lleva la suya
+            return s
+        k = "inicio"
+    u = f"{WEB}assets/og/{k}.jpg"
+    t = re.search(r'<meta property="og:title" content="([^"]*)"', s)
+    s = re.sub(r'<meta property="og:image:(?:width|height|alt)"[^>]*>', "", s)
+    s = re.sub(r'<meta property="og:image" content="[^"]*">', lambda m: f'<meta property="og:image" content="{u}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{t.group(1) if t else "ramonvisions"}">', s, count=1)
+    return re.sub(r'<meta name="twitter:image" content="[^"]*">', lambda m: f'<meta name="twitter:image" content="{u}">', s, count=1)
+
+
+def analitica(s):
+    s = re.sub(r"<!--ga:([\w-]+)-->.*?<!--/ga-->", lambda m: f"<!--ga:{m.group(1)}-->{TEXTOS[m.group(1)][bool(GA)]}<!--/ga-->", s, flags=re.S)
+    s = re.sub(r'<script src="/assets/consentimiento\.js[^>]*></script>', "", s)
+    if GA:
+        s = re.sub(r'(<script src="/assets/app\.js(?:\?v=\w+)?" defer></script>)', lambda m: f'{m.group(1)}<script src="/assets/consentimiento.js" data-ga="{GA}" defer></script>', s, count=1)
+    return s
+
+
+def sitemap(fs):
+    """Solo páginas indexables. La fecha cambia cuando cambia el contenido (título, descripción o <main>), no con cada publicación."""
+    reg = "_herramientas/sitemap.json"
+    v = json.load(open(reg)) if os.path.exists(reg) else {}
+    hoy, n, out = datetime.date.today().isoformat(), {}, []
+    for f in fs:
+        s = open(f).read()
+        if f == "404.html" or re.search(r'name="robots" content="[^"]*noindex', s):
+            continue
+        c = "".join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<main.*?</main>', s, re.S))
+        h = hashlib.sha1(re.sub(r"\?v=\w+", "", c).encode()).hexdigest()[:12]
+        k = "" if f == "index.html" else os.path.dirname(f) + "/"
+        n[k] = v[k] if v.get(k, [""])[0] == h else [h, hoy]
+        im = list(dict.fromkeys(re.findall(r'<figure.*?\ssrc="/(img/[^"?]+\.(?:jpg|jpeg|png))"', s, re.S)))
+        out.append(f"  <url><loc>{WEB}{k}</loc><lastmod>{n[k][1]}</lastmod>" + "".join(f"<image:image><image:loc>{WEB}{i}</image:loc></image:image>" for i in im) + "</url>")
+    open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(out) + "\n</urlset>\n")
+    json.dump(n, open(reg, "w"), indent=0)
+    return len(out)
+
+
 def srcset(k):
     w, h, ws = man[k]
     b = os.path.splitext(k)[0]
@@ -135,6 +196,7 @@ def pagina(f):
         return f'<{t} data-cuenta="{m.group(1)}" data-unidad="{u}">{n} {u if n == 1 else u + ("es" if u == "cartel" else "s")}</{t.split()[0]}>'
     s = re.sub(r'<(?=(?:p class="tr__n"|small) data-cuenta="([^"]+)" data-unidad="([^"]+)")(p class="tr__n"|small)[^>]*>.*?</(?:p|small)>', cuenta, s)
     s = re.sub(r'<i data-n>\d*</i>', lambda m: f'<i data-n>{len(re.findall("<figure", s))}</i>', s)
+    s = analitica(compartir(s, f))
     # 3. versión en CSS/JS
     def ver(m):
         p = m.group(2)
@@ -171,4 +233,4 @@ if __name__ == "__main__":
     cambios = [f for f in fs if pagina(f)]
     for _ in range(2):  # los contadores de Trabajos y la portada dependen de los álbumes: se repasa hasta que nada cambia
         cambios += [f for f in fs if pagina(f) and f not in cambios]
-    print(f"{len(fs)} páginas, {len(cambios)} actualizadas")
+    print(f"{len(fs)} páginas, {len(cambios)} actualizadas, {sitemap(fs)} en el sitemap, Analytics {GA or 'sin ID'}")

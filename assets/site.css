@@ -461,3 +461,17 @@ html.js .intro__sig{transform:translate(-50%,-50%) perspective(1300px) rotateX(c
 .hd-fx .hdr::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:0;height:150px;pointer-events:none;background:linear-gradient(rgba(8,9,11,.96),rgba(8,9,11,.92) 48%,rgba(8,9,11,.5) 74%,rgba(8,9,11,0))}
 }
 @media(prefers-reduced-motion:reduce){.hd-fx.hd-mv .hdr{transition:none}}
+/* llamada a la acción: siempre a la vista, también en el móvil */
+.hdr__d{display:flex;gap:8px;justify-self:end;align-items:center}
+.hdr .hdr__cta.chip.chip{background:#d2ff02;color:#131313}.hdr .hdr__cta{transition:background .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}.hdr .hdr__cta.chip.chip:hover{background:#e2ff52;transform:scale(1.06)}
+.hdr:has([href="/contacto"][aria-current]) .hdr__cta{display:none}
+@media(max-width:809px),(max-height:500px) and (max-width:1000px){.hdr{grid-template-columns:1fr auto auto;gap:10px}.hdr .hdr__cta{position:relative;margin-top:-5px;padding:0 15px;min-height:40px;display:inline-flex;align-items:center;font-size:15px}.hdr .hdr__cta::after{content:"";position:absolute;inset:-3px 0}.nav-open .hdr__d{visibility:hidden}}
+@media(min-width:810px) and (max-width:1000px) and (min-height:500.02px){.hdr{grid-template-columns:auto 1fr auto}.nav{justify-self:center}}
+/* aviso de cookies (consentimiento.js): los dos botones, iguales */
+.ck{position:fixed;z-index:60;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));padding:18px;border-radius:16px;background:#15171b;color:#ededed;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 24px 60px -12px rgba(0,0,0,.8);animation:ckEn .6s cubic-bezier(.16,1,.3,1) backwards}@keyframes ckEn{from{transform:translateY(120%)}}
+.ck p{margin:0;font-size:16px;line-height:1.4;font-weight:400;letter-spacing:-.012em}.ck a{text-decoration:underline;text-underline-offset:3px}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ck .btn{min-height:46px;margin:0;border-radius:10px;background:#ededed;color:#131313;font-size:16px;justify-content:center}.ck .btn:hover{background:#fff}.ck :focus-visible{outline:2px solid #d2ff02;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.ck{animation:none}}
+/* formulario: errores junto a cada campo */
+.form__e{display:block;font-size:14px;line-height:1.35;font-weight:500;color:#ff9d8f}.chk+.form__e{margin-top:-6px}
+.ct .form [aria-invalid=true]:not([type=checkbox]):not([type=radio]),.form [aria-invalid=true]:not([type=checkbox]){box-shadow:inset 0 0 0 1.5px #ff9d8f}.chk [aria-invalid=true]{border-color:#ff9d8f}

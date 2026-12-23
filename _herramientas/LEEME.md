@@ -88,3 +88,10 @@ Rendimiento (importante para el móvil):
 
 - En ordenador y tableta, enlaces en una fila (`site.css`, al final). Se va al bajar y vuelve al subir (`app.js`: clases `hd-fx`, `hd-on` en `<html>`).
 - En móvil, menú a pantalla completa con el botón de dos rayas.
+
+## Lista de comprobación de la web (23-12-2026)
+- **Google Analytics 4**: escribe el ID en `_partials/analitica.json` (`{"ga4": "G-XXXXXXXXXX"}`) y lanza `build.py`. Aparecen solos el aviso de cookies (`assets/consentimiento.js`, «Rechazar» y «Aceptar» iguales, nada de Google antes de aceptar) y los textos de Privacidad y Cookies. Mide `generate_lead` (formulario enviado) y `contact` (WhatsApp, correo, Instagram). Con el ID vacío no se carga nada.
+- **Imágenes para compartir**: `python3 _herramientas/og.py [página]` crea `assets/og/*.jpg`; `build.py` las pone en cada página.
+- **Sitemap**: lo escribe `build.py`; la fecha de cada página cambia solo si cambia su contenido.
+- **Formulario** (`assets/app.js`): errores en español junto a cada campo, trampa para robots, 3 segundos mínimo, 3 mensajes cada 10 minutos y 3 enlaces como mucho.
+- **Retrato de la portada**: en AVIF (`img/w/…-corte-*.avif`), con el WebP de reserva.
