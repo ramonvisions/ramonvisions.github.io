@@ -20,7 +20,7 @@ body:has(.es) .ftr{margin-top:0}
 .es .btn,.es-po .btn{min-height:50px;padding:0 24px;border-radius:10px;background:var(--li);color:#131313;font-size:16px;white-space:nowrap}.es .btn:hover,.es-po .btn:hover{background:#e2ff52}
 .es .btn.btn--2{background:rgba(255,255,255,.12);color:var(--ink)}.es .btn.btn--2:hover{background:rgba(255,255,255,.24)}
 /* fondo que toma el color de la foto */
-.es-am{position:absolute;inset:0;overflow:hidden;pointer-events:none}.es-am i{position:absolute;inset:-14%;background:center/cover;filter:blur(70px) saturate(1.5) brightness(.42);opacity:0;transition:opacity 1s}.es-am i.on{opacity:.9}.es-am::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(rgba(8,9,11,0),#08090b)}
+.es-am{position:absolute;inset:0;overflow:hidden;pointer-events:none}.es-am i{position:absolute;inset:-14%;background:center/cover;opacity:0;transition:opacity 1s}.es-am i.on{opacity:.9}.es-am::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(rgba(8,9,11,0),#08090b)}
 /* ---- categorías: cada álbum es un abanico; al pasar por encima cambian la palabra y el fondo ---- */
 .ca{position:relative;overflow:hidden;min-height:max(100svh,640px);padding:104px 0 clamp(28px,4svh,48px);display:flex;flex-direction:column;background:radial-gradient(ellipse 58% 70% at 50% 62%,#3a3f4a 0,#22262e 40%,#101216 74%,#08090b 100%);--alto:27svh;--ph:min(47svh,33vw);--ar:.75}
 .ca .es-v{position:relative;z-index:4;margin:0 var(--la)}
@@ -60,6 +60,7 @@ html:not(.js) .ca__w:not(.on){display:none}
 .fi-r h2{font-size:clamp(40px,6.4vw,104px);line-height:.95;letter-spacing:-.055em;text-wrap:balance}.fi-r p{margin:0 0 1.1em;font-size:clamp(17px,1.35vw,21px);line-height:1.5;font-weight:400;letter-spacing:-.012em;color:var(--muted);max-width:38em;text-wrap:pretty}.fi-r p:last-child{margin-bottom:0}
 @media(min-width:810px) and (max-height:820px){.es-w{--fs:min(calc(var(--R)/var(--k)),32svh)}.al .masonry{margin-top:calc(min(calc(var(--R)/var(--k)),32svh)*-.39)}.ca{--alto:24svh;--ph:min(44svh,33vw)}.ca--4{--ph:min(40svh,calc(var(--R)/4.25))}}
 @media(max-width:809.98px){
+.ca__f img{box-shadow:0 10px 26px -10px rgba(0,0,0,.7)}
 .es-po,.al__ca{padding-top:94px}.es-le,.es-le--l{position:static;width:auto;max-width:24em;text-align:left;margin-top:20px;font-size:17px;text-wrap:pretty}
 .es-w--a .es-s{font-size:16px;left:.15em;top:auto;bottom:calc(100% - 6px)}
 .es-w>.es-s:not(.es-s--l){margin-top:.7em}

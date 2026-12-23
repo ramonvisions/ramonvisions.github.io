@@ -163,6 +163,10 @@ def pagina(f):
 
 
 if __name__ == "__main__":
+    try:
+        import sys; sys.path.insert(0, "_herramientas"); from ambientes import crea; crea(man)  # fondos desenfocados de las fotos nuevas
+    except ImportError:
+        pass
     fs = [f for f in sorted(glob.glob("**/*.html", recursive=True)) if not f.startswith("_") and f not in EXCLUIR]
     cambios = [f for f in fs if pagina(f)]
     for _ in range(2):  # los contadores de Trabajos y la portada dependen de los álbumes: se repasa hasta que nada cambia

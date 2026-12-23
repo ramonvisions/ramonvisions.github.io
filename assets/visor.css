@@ -2,7 +2,7 @@
 #rv-visor{--li:#d2ff02;--l:rgba(255,255,255,.13);--ma:clamp(16px,2.2vw,36px);position:fixed;inset:0;z-index:2147482500;color:#ededed;background:#131313;display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s;overflow:hidden;overscroll-behavior:contain;font-family:Inter,system-ui,sans-serif}
 #rv-visor.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s}
 #rv-visor h2,#rv-visor p,#rv-visor dl,#rv-visor dd{margin:0}
-.v-amb{position:absolute;inset:-12%;background:center/cover;filter:blur(70px) saturate(1.5) brightness(.42);opacity:.75;transition:background-image .8s;pointer-events:none}
+.v-amb{position:absolute;inset:-12%;background:center/cover;opacity:.75;transition:background-image .8s;pointer-events:none}
 .v-top,.v-cu,.v-tira{position:relative}
 .v-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(14px,env(safe-area-inset-top)) var(--ma) 10px}
 #rv-visor .v-alb{display:flex;align-items:baseline;gap:12px;min-width:0;font-size:15px}.v-alb b{font:600 18px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.v-alb .ct{opacity:.65;white-space:nowrap;font-variant-numeric:tabular-nums}

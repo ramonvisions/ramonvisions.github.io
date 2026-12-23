@@ -13,13 +13,21 @@
 
   /* ---- cortina de página ---- */
   let cortina;
-  const mkCortina = () => { if (cortina) return cortina; cortina = document.createElement("div"); cortina.id = "rv-cortina"; cortina.setAttribute("aria-hidden", "true"); cortina.innerHTML = `<img src="${BASE}/assets/logo-blanco.png" alt="">`; document.body.appendChild(cortina); topo(cortina, 1.9); return cortina; };
+  const mkCortina = () => { if (cortina) return cortina; cortina = document.createElement("div"); cortina.id = "rv-cortina"; cortina.setAttribute("aria-hidden", "true"); cortina.innerHTML = `<img src="${BASE}/assets/logo-blanco.png" alt="">`; document.body.appendChild(cortina); if (!lite) topo(cortina, 1.9); return cortina; };
   const salida = () => {
     let flag = false; try { flag = !!sessionStorage.getItem("rv-tr"); sessionStorage.removeItem("rv-tr"); } catch {}
     if (!flag || reduce) { root.classList.remove("rv-cov"); return; }
     const c = mkCortina(); c.classList.add("cov"); root.classList.remove("rv-cov");
-    setTimeout(() => { void c.offsetWidth; c.classList.add("out"); setTimeout(() => c.remove(), 1000); cortina = null; }, 550);
+    setTimeout(() => { void c.offsetWidth; c.classList.add("out"); setTimeout(() => c.remove(), 1000); cortina = null; }, lite ? 120 : 550);
   };
+  /* /works redirige a /works/: se pide ya con la barra. Y al poner el dedo o el ratón en un enlace, la página se va descargando */
+  const barra = (h) => { const u = new URL(h, location.href); if (u.origin === location.origin && !/\/$|\.\w+$/.test(u.pathname)) u.pathname += "/"; return u.href; }, vistas = new Set();
+  const adelanta = (e) => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target === "_blank" || !same(a.href)) return;
+    const h = barra(a.href).split("#")[0]; if (h === location.href.split("#")[0] || /\.(pdf|zip)$/i.test(h) || vistas.has(h)) return; vistas.add(h);
+    const l = document.createElement("link"); l.rel = "prefetch"; l.href = h; document.head.append(l);
+  };
+  document.addEventListener("pointerover", adelanta, { passive: true }); document.addEventListener("touchstart", adelanta, { passive: true });
   if (!reduce) {
     document.addEventListener("click", (e) => {
       const a = e.target.closest && e.target.closest("a[href]");
@@ -32,13 +40,13 @@
       e.preventDefault();
       const c = mkCortina(); void c.offsetWidth; c.classList.add("in");
       try { sessionStorage.setItem("rv-tr", "1"); } catch {}
-      setTimeout(() => { location.href = a.href; }, innerWidth < 810 ? 1100 : 1250);
+      setTimeout(() => { location.href = barra(a.href); }, lite ? 430 : 1000);
     }, true);
   }
   addEventListener("pageshow", (e) => { if (e.persisted) { cortina?.remove(); cortina = null; root.classList.remove("rv-cov"); } });
   // chip "volver"
   $$(".pagehead .chip").forEach((a) => a.addEventListener("click", (e) => {
-    if (history.length > 1 && document.referrer && same(document.referrer)) { e.preventDefault(); e.stopImmediatePropagation(); try { sessionStorage.setItem("rv-tr", "1"); } catch {} if (!reduce) { const c = mkCortina(); void c.offsetWidth; c.classList.add("in"); setTimeout(() => history.back(), 1250); } else history.back(); }
+    if (history.length > 1 && document.referrer && same(document.referrer)) { e.preventDefault(); e.stopImmediatePropagation(); try { sessionStorage.setItem("rv-tr", "1"); } catch {} if (!reduce) { const c = mkCortina(); void c.offsetWidth; c.classList.add("in"); setTimeout(() => history.back(), lite ? 430 : 1000); } else history.back(); }
   }, true));
 
   salida();
@@ -155,39 +163,46 @@
     walk(aboutT);
   }
   const prog = document.createElement("div"); prog.className = "rv-prog"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
-  let tick = false;
+  let tick = false, mx = 0, piT = 0, piH = 1, inT = 0, inH = 0, abT = 0, abH = 0, ulT = [];
+  /* posiciones medidas una vez (y al cambiar el tamaño), no en cada fotograma */
+  const mide = () => {
+    const caja = (el) => { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.offsetTop; return [t, el.offsetHeight]; };
+    mx = root.scrollHeight - innerHeight; if (ftr) [piT, piH] = caja(ftr); if (intro) [inT, inH] = caja(intro); if (aboutT) [abT, abH] = caja(aboutT); ulT = uls.map((u) => caja(u)[0]);
+  };
+  const pon = (el, k, v) => { const c = el._v || (el._v = {}); if (c[k] === v) return; c[k] = v; k[0] === "-" ? el.style.setProperty(k, v) : (el.style[k] = v); };
   const onScroll = () => {
-    tick = false; const vh = innerHeight;
-    { const mx = document.documentElement.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (mx > 0 ? clamp(scrollY / mx) : 0).toFixed(4) + ")"; }
-    if (intro && !reduce && root.classList.contains("js")) {
-      const top = intro.getBoundingClientRect().top, range = Math.max(1, intro.offsetHeight - vh);
+    tick = false; const vh = innerHeight, y = scrollY;
+    { prog.style.transform = "scaleX(" + (mx > 0 ? clamp(y / mx) : 0).toFixed(4) + ")"; }
+    if (intro && !reduce && y < inT + inH + 50 && root.classList.contains("js")) {
+      const top = inT - y, range = Math.max(1, inH - vh);
       const sc = clamp(-top / range), dx = Math.max(0, -top), k = 1 - Math.pow(1 - clamp(sc / .42), 3);
       const to = innerWidth < 810 ? .62 : .5, f = 1 - (1 - to) * k;
-      intro.style.setProperty("--sc", f.toFixed(4));
-      intro.style.setProperty("--rad", (18 * k / f).toFixed(1) + "px");
-      intro.style.setProperty("--ui", clamp(1 - k * 3.2).toFixed(3));
-      intro.style.setProperty("--mq", clamp((sc - .06) / .22).toFixed(3));
+      pon(intro, "--sc", f.toFixed(4));
+      pon(intro, "--rad", (18 * k / f).toFixed(1) + "px");
+      pon(intro, "--ui", clamp(1 - k * 3.2).toFixed(3));
+      pon(intro, "--mq", clamp((sc - .06) / .22).toFixed(3));
       intro.classList.toggle("is-small", k > .35);
       intro.classList.toggle("is-frozen", dx > 4);
-      intro.style.setProperty("--bw", k.toFixed(3));
+      pon(intro, "--bw", k.toFixed(3));
       mqs.forEach((m) => m.style.setProperty("--mx", (+m.dataset.mq < 0 ? -dx * .5 : -m._w + dx * .5).toFixed(1) + "px"));
       const q = clamp((sc - .12) / .38);
-      sigP.forEach((pa, i) => { const a = SIGW[i], b = SIGW[i + 1], v = clamp((q - a) / (b - a)); pa.style.strokeDashoffset = (1 - v).toFixed(4); pa.style.opacity = v > 0 ? 1 : 0; });
+      sigP.forEach((pa, i) => { const a = SIGW[i], b = SIGW[i + 1], v = clamp((q - a) / (b - a)); pon(pa, "strokeDashoffset", (1 - v).toFixed(4)); pon(pa, "opacity", v > 0 ? 1 : 0); });
     }
-    if (aboutW.length) {
-      const r = aboutT.getBoundingClientRect(), pr = clamp((vh * .82 - r.top) / (r.height + vh * .3)), n = aboutW.length;
-      aboutW.forEach((w, i) => { w.style.opacity = (.2 + .8 * clamp(pr / .6 * (n + 3) - i)).toFixed(2); });
+    if (aboutW.length && abT - y < vh * 1.2 && abT + abH - y > -vh * .6) {
+      const pr = clamp((vh * .82 - abT + y) / (abH + vh * .3)), n = aboutW.length;
+      aboutW.forEach((w, i) => pon(w, "opacity", (.2 + .8 * clamp(pr / .6 * (n + 3) - i)).toFixed(2)));
     }
-    if (!reduce) uls.forEach((u) => { const t = u.getBoundingClientRect().top; u.style.setProperty("--u", clamp((vh * .8 - t) / (vh * .22)).toFixed(3)); });
+    if (!reduce) uls.forEach((u, i) => pon(u, "--u", clamp((vh * .8 - ulT[i] + y) / (vh * .22)).toFixed(3)));
     tls.forEach(({ el, its }) => {
       const r = el.getBoundingClientRect(), mark = vh * .62;
       el.style.setProperty("--tl", clamp((mark - r.top) / r.height).toFixed(3));
       its.forEach((i) => i.classList.toggle("on", i.getBoundingClientRect().top < mark));
     });
-    if (big && ftr && !reduce) { const r = ftr.getBoundingClientRect(); big.style.setProperty("--pie", clamp((vh - r.top) / (r.height * .9)).toFixed(3)); }
+    if (big && ftr && !reduce && y + vh > piT) pon(big, "--pie", clamp((vh - piT + y) / (piH * .9)).toFixed(3));
   };
   const req = () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } };
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); onScroll();
+  const mideYpinta = () => { mide(); req(); };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", mideYpinta); addEventListener("load", mideYpinta); new ResizeObserver(mideYpinta).observe(document.body); mide(); onScroll();
 
   /* ---- texto en rodillo en la barra superior (como los Nav link de Framer) ---- */
   $$(".hdr .nav a, .hdr .chip--ig").forEach((a) => {

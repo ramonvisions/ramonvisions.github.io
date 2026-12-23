@@ -130,7 +130,7 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
       vieja.animate([{ transform: `translateX(${dx}px)`, opacity: 1 }, { transform: `translateX(${dx - dir * Math.min(260, W * .3)}px) scale(.94)`, opacity: 0 }], { duration: 480, easing: "cubic-bezier(.3,.6,.3,1)", fill: "forwards" }).onfinish = () => vieja.remove();
     } else vieja?.remove();
     if (desde && !reduce) { const r = a.getBoundingClientRect(); if (r.width) a.animate([{ transform: `translate(${desde.left + desde.width / 2 - r.left - r.width / 2}px,${desde.top + desde.height / 2 - r.top - r.height / 2}px) scale(${desde.width / r.width},${desde.height / r.height})` }, { transform: "none" }], { duration: 760, easing: CURVA }); }
-    amb.style.backgroundImage = `url("${INFO[cur].set[0].u}")`;
+    amb.style.backgroundImage = `url("${INFO[cur].set[0].u.replace(/\/img\/w\/(.+)-\d+\.webp/, "/img/amb/$1.webp")}")`;
     minis.forEach((b, k) => { b.classList.toggle("on", k === cur); if (k === cur) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     const mb = minis[cur]; tira.scrollTo({ left: mb.offsetLeft - tira.clientWidth / 2 + mb.offsetWidth / 2, behavior: dir && !reduce ? "smooth" : "instant" });
     const dg = $(".v-dg", v);

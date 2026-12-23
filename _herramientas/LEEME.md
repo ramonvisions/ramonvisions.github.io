@@ -49,8 +49,7 @@ Trabajos (`/works/`):
 - El número de fotos (`data-cuenta`) lo pone `build.py` contando las del álbum.
 
 Sobre mí:
-- `assets/sobre-mi.css` y `assets/sobre-mi.js`. Escena con cuatro pasos: entrada, luz, movimiento y encuadre. Cada foto es un `.yo__c` (`.c1`, `.c2`, `.c3`)
-  con la misma imagen repetida: `.b0` es la base y `.x` las copias del efecto. Para cambiar una foto hay que cambiarlas todas, y su fondo en `.yo__am`.
+- Arriba, tres tiras de contactos (`.hj__t`), cada una enlaza a su álbum. Las fotos son miniaturas de 300×400 en `img/hoja/`; la marcada lleva `class=ok` y su `<svg>`.
 - El retrato de Ramón no se usa en esta página a propósito.
 
 Mi equipo (resto de la página, sin el 3D):
@@ -72,3 +71,9 @@ Aspecto general:
 - La web es siempre oscura (`--bg:#08090b` en `site.css`), también con el dispositivo en modo claro.
 - El menú de móvil sale también con el móvil tumbado. Las reglas de «móvil tumbado» están en `trabajos.css`, `sobre-mi.css` y `contacto.css`.
 - Los objetos 3D están en `img/3d/` y se generan con `_herramientas/3d/`. La mano de Contacto y de Redes son tres capas: manga, mano y puño.
+
+Rendimiento (importante para el móvil):
+- Nada de `filter:blur` ni `backdrop-filter` sobre fondos: los fondos de color son `img/amb/<foto>.webp`, ya desenfocados (`ambientes.py`, lo lanza `build.py`).
+- En el scroll solo se cambian `transform` y `opacity`, y las posiciones se miden una vez (`mide()` en `efectos.js`), no en cada fotograma.
+- 3D de Mi equipo: `models/*-v2.glb`, aligerados con `_herramientas/3d/aligerar-glb.mjs` (un 60 % menos de triángulos, sin diferencia a la vista). El giro de la cámara es la función `gira` de `equipo-3d.js`.
+- La mano: malla de `@webxr-input-profiles/assets` (licencia MIT) con postura, piel y manga propias. Ver `_herramientas/3d/`.

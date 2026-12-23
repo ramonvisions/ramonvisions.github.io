@@ -1,7 +1,8 @@
 /* escena.js — categorías (la palabra y el fondo siguen al álbum que se mira) y álbumes (el fondo toma el color de la foto del centro) */
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const mini = (im) => ((im.getAttribute("srcset") || "").match(/\S+-400\.webp/) || [im.currentSrc || im.src])[0];
+  /* fondo ya desenfocado de esa foto (img/amb/, lo crea _herramientas/ambientes.py) */
+  const mini = (im) => ((im.getAttribute("srcset") || "").match(/\S+-400\.webp/) || [""])[0].replace("/img/w/", "/img/amb/").replace("-400.webp", ".webp");
   const fondo = (caja) => { const c = $$("i", caja); let k = 0, u = ""; return (n) => { if (n === u) return; u = n; if (!n) return c.forEach((x) => x.classList.remove("on")); const x = c[k ^= 1]; x.style.backgroundImage = `url("${n}")`; x.classList.add("on"); c[k ^ 1].classList.remove("on"); }; };
 
   /* ---- categorías y tira de la portada ---- */
@@ -44,7 +45,7 @@
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const im = e.target.matches("img") ? e.target : e.target.querySelector("img"); if (!im) return; clearTimeout(t); t = setTimeout(() => am(mini(im)), 120); }), { rootMargin: "-48% 0px -48% 0px" });
       figs.forEach((f) => io.observe(f)); const p = figs[0].matches("img") ? figs[0] : figs[0].querySelector("img"); if (p) am(mini(p));
     }
-    let raf = 0; const lee = () => { raf = 0; al.style.setProperty("--b", (1 - .86 * Math.min(1, Math.max(0, (scrollY - innerHeight * .12) / (innerHeight * .5)))).toFixed(3)); };
+    const pal = al.querySelector(":scope>.es-w"); let raf = 0, b0 = ""; const lee = () => { raf = 0; const b = (1 - .86 * Math.min(1, Math.max(0, (scrollY - innerHeight * .12) / (innerHeight * .5)))).toFixed(2); if (pal && b !== b0) { b0 = b; pal.style.setProperty("--b", b); } };
     addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(lee); }, { passive: true }); lee();
   }
 })();

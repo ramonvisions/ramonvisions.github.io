@@ -2,21 +2,25 @@
 /* ---- «Cada foto cuenta algo.»: la frase cruza la pantalla al bajar; las fotos van a otra velocidad según lo cerca que estén ---- */
 (() => {
   const co = document.querySelector(".co"); if (!co || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const h2 = co.querySelector("h2"), ims = [...co.querySelectorAll(".co__fs img")], st = co.firstElementChild;
+  const h2 = co.querySelector("h2"), st = co.firstElementChild, movil = matchMedia("(max-width:809.98px)").matches;
+  let ims = [...co.querySelectorAll(".co__fs img")];
   /* [momento en que pasa por el centro (0-1), velocidad, arriba (svh), alto (svh)]; las de velocidad > 1 van por delante de la frase */
   const P = [[-.04, .72, 9, 27], [.03, 1.32, 58, 38], [.11, .8, 66, 25], [.17, 1.45, -3, 42], [.25, .7, 12, 24], [.31, 1.28, 60, 36], [.4, .82, 5, 30], [.46, 1.5, 56, 47], [.53, .74, 13, 23], [.6, 1.34, -4, 40], [.67, .78, 67, 26], [.75, 1.42, 57, 42], [.82, .72, 8, 28], [.9, 1.3, 0, 37], [.99, .8, 64, 28], [1.05, 1.4, 55, 41]];
   co.classList.add("vivo");
   ims.forEach((im, i) => { const p = P[i % P.length]; im.style.setProperty("--y", p[2]); im.style.setProperty("--h", p[3]); im.style.setProperty("--ar", (im.getAttribute("width") / im.getAttribute("height")).toFixed(3)); im.classList.toggle("d", p[1] > 1); });
-  let W = 0, vw = 0, an = [], raf = 0;
-  const mide = () => { vw = document.documentElement.clientWidth; W = h2.offsetWidth; an = ims.map((im) => im.offsetWidth); lee(); };
+  /* en el móvil, menos fotos a la vez: cada una es una capa que hay que mover */
+  const Q = ims.map((_, i) => P[i % P.length]); if (movil) { [2, 6, 8, 12, 14].forEach((i) => ims[i]?.classList.add("so")); }
+  ims = ims.map((im, i) => ({ im, p: Q[i], v: null })).filter((o) => !o.im.classList.contains("so"));
+  let W = 0, vw = 0, H = 0, alto = 0, y0 = 0, raf = 0;
+  const mide = () => { vw = document.documentElement.clientWidth; W = h2.offsetWidth; H = st.offsetHeight; const r = co.getBoundingClientRect(); alto = r.height; y0 = r.top + scrollY; ims.forEach((o) => { o.w = o.im.offsetWidth; }); lee(); };
   const lee = () => {
-    raf = 0; const r = co.getBoundingClientRect(), H = st.offsetHeight; if (r.bottom < -50 || r.top > H + 50) return;
-    const t = -r.top / Math.max(1, r.height - H), va = W - vw * .42;
+    raf = 0; const top = y0 - scrollY; if (top + alto < -50 || top > H + 50) return;
+    const t = -top / Math.max(1, alto - H), va = W - vw * .42;
     h2.style.transform = `translate3d(${(vw * .24 - va * t).toFixed(1)}px,0,0)`;
-    ims.forEach((im, i) => { const p = P[i % P.length], x = vw / 2 + va * p[1] * (p[0] - t) - an[i] / 2; im.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; im.style.visibility = x < vw + 80 && x > -an[i] - 80 ? "" : "hidden"; });
+    ims.forEach((o) => { const x = vw / 2 + va * o.p[1] * (o.p[0] - t) - o.w / 2, v = x < vw + 80 && x > -o.w - 80; if (v) o.im.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; if (v !== o.v) { o.v = v; o.im.style.visibility = v ? "" : "hidden"; } });
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(lee); };
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", mide); mide(); document.fonts?.ready.then(mide); addEventListener("load", mide);
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", mide); mide(); document.fonts?.ready.then(mide); addEventListener("load", mide); new ResizeObserver(mide).observe(document.body);
 })();
 
 /* ---- Estelas en Flor: copias de la foto que siguen al ratón con retraso, como un barrido de cámara ---- */

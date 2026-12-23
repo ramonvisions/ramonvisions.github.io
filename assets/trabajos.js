@@ -4,7 +4,7 @@
   const $$ = (s) => [...tr.querySelectorAll(s)], ps = $$(".tr__p"), mi = $$(".tr__mi button"), bs = $$(".tr__na button"), na = tr.querySelector(".tr__na"), am = $$(".tr__am i");
   let cur = -1, t = 0, cara = 0;
   const fondo = (p) => {
-    const im = p.querySelector(".a"), u = (im.srcset.match(/\S+-400\.webp/) || [im.src])[0];
+    const im = p.querySelector(".a"), u = (im.srcset.match(/\S+-400\.webp/) || [""])[0].replace("/img/w/", "/img/amb/").replace("-400.webp", ".webp");
     const x = am[cara ^= 1]; x.style.backgroundImage = `url("${u}")`; x.classList.add("on"); am[cara ^ 1].classList.remove("on");
   };
   const pon = (i) => {
