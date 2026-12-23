@@ -77,3 +77,9 @@ Rendimiento (importante para el móvil):
 - En el scroll solo se cambian `transform` y `opacity`, y las posiciones se miden una vez (`mide()` en `efectos.js`), no en cada fotograma.
 - 3D de Mi equipo: `models/*-v2.glb`, aligerados con `_herramientas/3d/aligerar-glb.mjs` (un 60 % menos de triángulos, sin diferencia a la vista). El giro de la cámara es la función `gira` de `equipo-3d.js`.
 - La mano: malla de `@webxr-input-profiles/assets` (licencia MIT) con postura, piel y manga propias. Ver `_herramientas/3d/`.
+
+## Palabras grandes sobre las fotos
+
+- La foto solo tapa el borde de abajo de las letras (.07em). Si la palabra lleva g, j, p, q o y, añade la clase `ba`: la foto empieza donde acaban sus colas.
+- Nombres de dos palabras (Rayo Majadahonda, Herida Férrea): clase `w2`, con un `<span>` por palabra; `--k` es el ancho en una línea y `--k2` el de la palabra más larga (en `em`).
+- Ninguna palabra debe llegar a «Volver» ni al menú: los topes de tamaño están en `escena.css`, `trabajos.css` y `contacto.css`.

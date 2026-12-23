@@ -1,4 +1,4 @@
-"""Fondos de color ya desenfocados: img/amb/<foto>.webp (≈1 KB), uno por foto de img/w/.
+"""Fondos de color ya desenfocados: img/amb/<foto>.webp (≈2 KB), uno por foto de img/w/.
 Antes los desenfocaba el navegador en vivo (filter:blur) y en el móvil iba a tirones. Lo lanza build.py; solo crea los que faltan."""
 import json, os
 
@@ -12,14 +12,15 @@ def crea(man):
         if os.path.exists(out) or not os.path.exists(src):
             continue
         i = Image.open(src).convert("RGB")
-        i = i.resize((96, max(40, round(96 * i.height / i.width))), Image.LANCZOS)
-        p = 24                                                   # se alarga el borde para que no se oscurezca al desenfocar
+        i = i.resize((48, max(20, round(48 * i.height / i.width))), Image.LANCZOS)
+        p = 12                                                   # se alarga el borde para que no se oscurezca al desenfocar
         g = Image.new("RGB", (i.width + 2 * p, i.height + 2 * p))
         g.paste(i.resize(g.size), (0, 0)); g.paste(i, (p, p))
-        g = g.filter(ImageFilter.GaussianBlur(7.5)).crop((p, p, p + i.width, p + i.height))
+        g = g.filter(ImageFilter.GaussianBlur(3.75)).crop((p, p, p + i.width, p + i.height))
         g = ImageEnhance.Brightness(ImageEnhance.Color(g).enhance(1.5)).enhance(.42)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        g.save(out, quality=86, method=6); n += 1
+        g.save(out, lossless=True, quality=100, method=6)          # sin pérdida: con compresión se veían cuadros en los tonos oscuros
+        n += 1
     return n
 
 
