@@ -82,4 +82,9 @@ Rendimiento (importante para el móvil):
 
 - La foto solo tapa el borde de abajo de las letras (.07em). Si la palabra lleva g, j, p, q o y, añade la clase `ba`: la foto empieza donde acaban sus colas.
 - Nombres de dos palabras (Rayo Majadahonda, Herida Férrea): clase `w2`, con un `<span>` por palabra; `--k` es el ancho en una línea y `--k2` el de la palabra más larga (en `em`).
-- Ninguna palabra debe llegar a «Volver» ni al menú: los topes de tamaño están en `escena.css`, `trabajos.css` y `contacto.css`.
+- Ninguna palabra debe llegar a la barra superior (ni a «Volver», que solo está en categorías, álbumes y legales): los topes de tamaño están en `escena.css`, `trabajos.css` y `contacto.css`.
+
+## Barra superior
+
+- En ordenador y tableta, enlaces en una fila (`site.css`, al final). Se va al bajar y vuelve al subir (`app.js`: clases `hd-fx`, `hd-on` en `<html>`).
+- En móvil, menú a pantalla completa con el botón de dos rayas.

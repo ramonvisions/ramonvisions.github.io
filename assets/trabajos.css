@@ -1,7 +1,7 @@
 /* trabajos: escena fija que cambia de proyecto al deslizar (como Mi equipo), con fondo y miniaturas como el visor de fotos.
    Sin JS se ven los proyectos uno debajo de otro. */
 .tr{--li:#d2ff02;--ink:#ededed;--muted:rgba(255,255,255,.7);--la:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));--R:calc(100vw - 2*var(--la));color:var(--ink);background:#08090b}
-.tr__st{padding:150px var(--la) 80px}.tr .tr__v{padding:0;display:block;text-align:left}.tr .tr__v .chip.chip{margin:0;background:rgba(255,255,255,.1);color:var(--ink)}.tr .tr__v .chip.chip:hover{background:rgba(255,255,255,.2)}
+.tr__st{padding:150px var(--la) 80px}
 .tr__p{margin-top:60px}.tr__f{display:flex;gap:12px}.tr__f img{width:30%;height:auto;border-radius:14px}.tr__f .a{order:-1}
 .tr__mi,.tr__na,.tr__am{display:none}
 .tr__w{margin:0;font:600 min(calc(var(--R)/var(--k)),36svh)/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em;color:#e4e4e4;white-space:nowrap}.tr__w b{font-weight:inherit}
@@ -14,7 +14,6 @@
 .js .tr{position:relative;height:calc(100lvh + var(--N)*62lvh);--al:max(100svh,600px);--ph:min(50svh,34vw);--pb:clamp(84px,11.5svh,124px)}
 .js .tr__st{position:sticky;top:0;height:100lvh;min-height:600px;padding:0;overflow:hidden;background:radial-gradient(ellipse 58% 70% at 50% 62%,#3a3f4a 0,#22262e 40%,#101216 74%,#08090b 100%)}
 .js .tr__am,.js .tr__am i{display:block;position:absolute;inset:0}.js .tr__am i{inset:-12%;background:center/cover;opacity:0;transition:opacity .8s}.js .tr__am i.on{opacity:.9}.js .tr__am::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(rgba(8,9,11,0),#08090b)}
-.js .tr__v{position:absolute;left:var(--la);top:104px;z-index:4}
 .js .tr__p{--mw:min(calc(var(--ph)*var(--ar)),var(--R));position:absolute;inset:0;margin:0;visibility:hidden;transition:visibility 0s .6s;pointer-events:none}.js .tr__p.on{visibility:visible;transition:none;z-index:2}
 .js .tr__p:not(.on):not(.cerca){display:none}
 /* palabra: las letras entran desde abajo y salen por arriba (al revés si se vuelve atrás) */
@@ -22,7 +21,7 @@
 .js .tr__w{position:absolute;left:50%;top:calc(var(--al) - var(--pb) - var(--ph));transform:translate(-50%,calc(.284em - 100%));display:flex;overflow:hidden;padding:.02em .08em .06em .02em}
 .js .tr__w.ba.w2{transform:translate(-50%,calc(.014em - 100%))}
 @media(max-width:1099.98px) and (orientation:portrait){.js .tr__w.ba{transform:translate(-50%,calc(.014em - 100%))}}
-@media(min-width:1100px){.js .tr__w.ba:not(.w2){z-index:1}.js .tr__w{font-size:min(calc(var(--R)/var(--k)),36svh,calc((var(--al) - var(--pb) - var(--ph) - 180px)*1.54))}}
+@media(min-width:1100px){.js .tr__w.ba:not(.w2){z-index:1}.js .tr__w{font-size:min(calc(var(--R)/var(--k)),36svh,calc((var(--al) - var(--pb) - var(--ph) - 108px)*1.54))}}
 /* nombres de dos palabras: seguidas en pantalla ancha, una sobre otra en el móvil */
 .js .tr__w.w2{overflow:visible;padding:0;gap:.17em}.w2>span{display:inline-flex;overflow:hidden;padding:.02em .08em .06em .02em}
 .js .tr__w b{transform:translateY(112%);transition:transform .45s cubic-bezier(.6,0,.9,.4)}.js .an .tr__w b{transform:translateY(-112%)}
@@ -50,24 +49,24 @@
 .js .tr__f img{box-shadow:0 10px 26px -10px rgba(0,0,0,.7)}
 .js .tr{--ph:min(40svh,86vw,var(--al) - 424px);--pb:274px;height:calc(100lvh + var(--N)*56lvh)}
 .tr__w{font-size:min(calc(var(--R)/var(--k)),21svh)}
-.js .tr__v{top:94px;transition:opacity .3s,visibility 0s}.js .tr.mo .tr__v{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+
 .js .tr__t{right:var(--la);width:auto;bottom:calc(100lvh - var(--al) + 136px);display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;align-content:end}
 .tr__t>*{grid-column:1}.js .tr__t .btn{grid-column:2;grid-row:1/4;margin:0;align-self:center}.tr__n{margin-top:4px!important;font-size:15px}.tr__i{grid-column:1/-1}
 .js .tr__mi{left:var(--la);right:auto;bottom:calc(100lvh - var(--al) + 80px)}.tr__mi button{height:44px}.tr__mi .ve{width:34px;margin:0 6px 0 0}.tr__mi .ve[aria-current]{width:56px}
 .js .tr__na{bottom:calc(100lvh - var(--al) + 18px);width:min(calc(100% - 2*var(--la)),460px)}.tr__na button{min-width:0}
 }
-/* móvil: la primera deja sitio a «Volver»; los nombres dobles llevan la foto algo más baja */
+/* móvil: la primera deja sitio al logo; los nombres dobles llevan la foto algo más baja */
 @media(max-width:809.98px) and (orientation:portrait){
-.js .tr__p[data-g="-1"]{--pb:206px;--ph:min(42svh,86vw,var(--al) - 206px - 236px)}
+.js .tr__p[data-g="-1"]{--pb:206px;--ph:min(42svh,86vw,var(--al) - 206px - 192px)}
 .js .tr__p--2{--ph:min(36svh,86vw,var(--al) - 446px)}
 .js .tr__w.w2{flex-direction:column;align-items:flex-start;gap:0;font-size:min(calc(var(--R)/var(--k2)),max(calc((var(--al) - var(--pb) - var(--ph) - 66px)/1.6),56px))}.tr__w.w2>span+span{margin-top:-.18em}
 }
-@media(min-width:810px) and (max-width:1099.98px) and (orientation:landscape) and (min-height:560.02px){.js .tr__p[data-g="-1"]{--pb:206px;--ph:min(42svh,var(--al) - 206px - 284px)}}
+@media(min-width:810px) and (max-width:1099.98px) and (orientation:landscape) and (min-height:560.02px){.js .tr{--ph:min(40svh,var(--al) - 374px - 15svh)}.js .tr__p[data-g="-1"]{--pb:206px;--ph:min(42svh,var(--al) - 206px - 212px)}}
 /* móvil tumbado: todo cabe en la pantalla */
 @media(max-height:560px) and (min-width:560px) and (max-width:1099.98px){
 .js .tr{--al:max(100svh,300px);--ph:52svh;--pb:72px}.js .tr__st{min-height:0}
 .tr__w{font-size:min(calc(var(--R)/var(--k)*.7),26svh)}
-.js .tr__v{top:80px}.js .tr__t{right:auto;width:25vw;bottom:16px;display:flex;align-items:flex-start}.js .tr__t .btn{align-self:auto;margin-top:12px;min-height:44px;font-size:15px;padding:0 16px}.tr__t h2{font-size:22px}
+.js .tr__t{right:auto;width:25vw;bottom:16px;display:flex;align-items:flex-start}.js .tr__t .btn{align-self:auto;margin-top:12px;min-height:44px;font-size:15px;padding:0 16px}.tr__t h2{font-size:22px}
 .js .tr__mi{display:none}.js .tr__na{bottom:16px;width:390px}
 }
 @media(prefers-reduced-motion:reduce){.js .tr *,.js .tr__na::before{transition:none!important}}

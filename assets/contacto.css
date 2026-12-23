@@ -1,6 +1,6 @@
 /* contacto: escenario oscuro con palabra enorme detrás (como Mi equipo) y fichas de cristal (como el visor de fotos) */
 .ct{--li:#d2ff02;--l:rgba(255,255,255,.13);--ink:#ededed;--muted:rgba(255,255,255,.66);--field:rgba(255,255,255,.08);--faint:rgba(255,255,255,.5);--izq:clamp(262px,20vw,340px);--der:clamp(350px,30vw,520px);--g:clamp(18px,2.2vw,36px);--la:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));--R:calc(100vw - 2*var(--la) - var(--der) - var(--g));--al:max(100svh,700px);
---ct:calc(var(--al)*.44);--mt:var(--ct);--ph:min(58svh,calc((var(--R) - var(--izq) - var(--g)*2)*1.333));--pb:max(24px,calc((var(--al) - 190px - var(--ph))*.28));
+--ct:calc(var(--al)*.44);--mt:var(--ct);--ph:min(64svh,calc((var(--R) - var(--izq) - var(--g)*2)*1.333));--pb:max(24px,calc((var(--al) - 190px - var(--ph))*.28));
 position:relative;color:var(--ink);background:#08090b;border-radius:0 0 28px 28px;overflow:clip;display:grid;grid-template-columns:var(--izq) minmax(0,1fr) var(--der);gap:0 var(--g);padding:0 var(--la);min-height:max(100svh,700px)}
 .ct__es{grid-area:1/1/2/-1;position:sticky;top:0;height:max(100svh,700px);margin:0 calc(var(--la)*-1);pointer-events:none}
 .ct__es>*{position:absolute}
@@ -9,7 +9,7 @@ position:relative;color:var(--ink);background:#08090b;border-radius:0 0 28px 28p
 /* palabra enorme: las letras suben una a una */
 .ct__pal{left:var(--la);width:var(--R);top:0;font:600 100px/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em;color:#e4e4e4}
 /* apoyada en la foto, que solo tapa .07em de las letras («Deporte» queda entera por la p) */
-.ct__pal span{position:absolute;left:50%;top:calc(var(--al) - var(--pb) - var(--ph));transform:translate(-50%,calc(.284em - 100%));display:flex;white-space:nowrap;overflow:hidden;padding:.02em .08em .06em .02em;font-size:min(calc(var(--R)/var(--k)),33svh)}@media(min-width:1100px){.ct__pal span:not([data-p=Hola],[data-p=Cuéntame],.fin){font-size:min(calc(var(--R)/var(--k)),33svh,calc((var(--al) - var(--pb) - var(--ph) - 176px)*1.5))}}.ct__pal :is([data-p=Hola],[data-p=Cuéntame],.fin){top:calc(var(--ct) - 2.6vw);transform:translate(-50%,-50%)}
+.ct__pal span{position:absolute;left:50%;top:calc(var(--al) - var(--pb) - var(--ph));transform:translate(-50%,calc(.284em - 100%));display:flex;white-space:nowrap;overflow:hidden;padding:.02em .08em .06em .02em;font-size:min(calc(var(--R)/var(--k)),33svh)}@media(min-width:1100px){.ct__pal span:not([data-p=Hola],[data-p=Cuéntame],.fin){font-size:min(calc(var(--R)/var(--k)),33svh,calc((var(--al) - var(--pb) - var(--ph) - 104px)*1.5))}}.ct__pal :is([data-p=Hola],[data-p=Cuéntame],.fin){top:calc(var(--ct) - 2.6vw);transform:translate(-50%,-50%)}
 .ct__pal b{font-weight:inherit;transform:translateY(112%);transition:transform .45s cubic-bezier(.6,0,.9,.4)}
 .ct__pal .on b{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) calc(.16s + var(--n)*.045s)}
 .ct__pal .fin{color:var(--li)}
@@ -31,8 +31,7 @@ position:relative;color:var(--ink);background:#08090b;border-radius:0 0 28px 28p
 .ct__ph.on{transform:translateX(-50%);transition:transform 1s cubic-bezier(.16,1,.3,1) .1s}
 .ct__ph img{width:100%;height:100%;object-fit:cover}
 /* izquierda: volver y ficha de contacto directo */
-.ct__iz{grid-area:1/1;position:sticky;top:0;height:max(100svh,700px);display:flex;flex-direction:column;justify-content:space-between;padding:104px 0 clamp(24px,3.4svh,40px);z-index:1}
-.ct .ct__v{padding:0;margin:0}.ct .ct__v .chip.chip{margin:0;background:rgba(255,255,255,.1);color:var(--ink)}.ct .ct__v .chip.chip:hover{background:rgba(255,255,255,.2)}
+.ct__iz{grid-area:1/1;position:sticky;top:0;height:max(100svh,700px);display:flex;flex-direction:column;justify-content:flex-end;padding:104px 0 clamp(24px,3.4svh,40px);z-index:1}
 .ct__fi{border-radius:18px;background:rgba(20,21,24,.9);box-shadow:inset 0 0 0 1px var(--l);overflow:hidden}
 .ct__mp{position:relative;display:block;width:100%;aspect-ratio:3/2;background:#0e0f0c}
 .ct__mp path{fill:none;stroke:rgba(255,255,255,.2);stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke}.ct__mp .bd{stroke:#ededed;stroke-width:1.4}.ct__mp .cj{fill:var(--li);stroke:none}
@@ -84,7 +83,7 @@ position:relative;color:var(--ink);background:#08090b;border-radius:0 0 28px 28p
 /* móvil y tableta: escena arriba, formulario y ficha debajo */
 @media(max-width:1099.98px){
 .ct__ph{box-shadow:0 10px 26px -10px rgba(0,0,0,.7)}
-.ct{display:block;--R:calc(100vw - 2*var(--la));--izq:0px;--al:clamp(540px,78svh,680px);--ct:calc(var(--al)*.42);--ph:min(40svh,370px,var(--al) - 96px - 230px);--pb:96px;border-radius:0 0 22px 22px;padding-bottom:var(--pad)}
+.ct{display:block;--R:calc(100vw - 2*var(--la));--izq:0px;--al:clamp(540px,78svh,680px);--ct:calc(var(--al)*.42);--ph:min(40svh,370px,var(--al) - 96px - 186px);--pb:96px;border-radius:0 0 22px 22px;padding-bottom:var(--pad)}
 .ct__es{position:absolute;left:0;right:0;top:0;height:var(--al);margin:0;overflow:clip}.ct__es::after{content:"";position:absolute;inset:64% 0 0;background:linear-gradient(rgba(8,9,11,0),#08090b 88%)}
 .ct__pal span{font-size:min(calc(var(--R)/var(--k)),26svh)}.ct__pal :is([data-p=Hola],[data-p=Cuéntame],.fin){top:calc(var(--ct) - 5vw)}
 .ct__ca{left:67%;height:calc((var(--al) - var(--mt))*.95)}/* «Otra cosa»: la cámara */
@@ -99,13 +98,13 @@ position:relative;color:var(--ink);background:#08090b;border-radius:0 0 28px 28p
 .pq .faq details p{padding-right:0}
 }
 @media(min-width:810px) and (max-width:1099.98px){.ct{--al:min(76svh,820px);--ct:calc(var(--al)*.47)}.ct__ca{left:66%}}
-/* que ninguna palabra llegue a «Volver» */
-@media(max-width:1099.98px) and (orientation:portrait){.ct__pal span:not([data-p=Hola],[data-p=Cuéntame],.fin){font-size:min(calc(var(--R)/var(--k)),26svh,calc((var(--al) - var(--pb) - var(--ph) - 140px)*var(--q,1.45)))}.ct__pal [data-p=Deporte]{--q:1.05;transform:translate(-50%,calc(.014em - 100%))}}
-/* tableta tumbada: el menú de arriba ocupa hasta 165px */
-@media(min-width:810px) and (max-width:1099.98px) and (orientation:landscape) and (min-height:560.02px){.ct{--al:max(76svh,620px);--ct:calc(var(--al)*.49);--ph:min(40svh,var(--al) - 96px - 268px)}.ct__pal span:not([data-p=Hola],[data-p=Cuéntame],.fin){font-size:min(calc(var(--R)/var(--k)),calc((var(--al) - var(--pb) - var(--ph) - 178px)*1.5))}}
+/* que ninguna palabra llegue al logo */
+@media(max-width:1099.98px) and (orientation:portrait){.ct__pal span:not([data-p=Hola],[data-p=Cuéntame],.fin){font-size:min(calc(var(--R)/var(--k)),26svh,calc((var(--al) - var(--pb) - var(--ph) - 96px)*var(--q,1.45)))}.ct__pal [data-p=Deporte]{--q:1.05;transform:translate(-50%,calc(.014em - 100%))}}
+/* tableta tumbada */
+@media(min-width:810px) and (max-width:1099.98px) and (orientation:landscape) and (min-height:560.02px){.ct{--al:max(76svh,620px);--ct:calc(var(--al)*.49);--ph:min(40svh,var(--al) - 96px - 200px)}.ct__pal span:not([data-p=Hola],[data-p=Cuéntame],.fin){font-size:min(calc(var(--R)/var(--k)),calc((var(--al) - var(--pb) - var(--ph) - 104px)*1.5))}}
 /* móvil tumbado: la escena es más alta que la pantalla y se desliza */
 @media(max-height:560px) and (min-width:560px) and (max-width:1099.98px){.ct{--al:450px;--ct:190px;--mt:176px;--ph:230px}.ct__pal span{font-size:min(calc(var(--R)/var(--k)*.7),150px)}.ct__pal span:not([data-p=Hola],[data-p=Cuéntame],.fin){font-size:min(calc(var(--R)/var(--k)*.6),92px)}}
 @media(prefers-reduced-motion:reduce){.ct *,.ct *::before,.ct__op::before,.pq *,.pq *::after,.pq details::details-content{transition:none!important;animation:none!important}}
 /* la columna izquierda son dos capas en la misma celda: volver (arriba) y ficha (abajo) */
 .ct__ab{justify-content:flex-end;pointer-events:none}.ct__ab>*{pointer-events:auto}
-@media(max-width:1099.98px){.ct__ab{padding:0}.ct__iz:not(.ct__ab){position:absolute;z-index:2}}
+@media(max-width:1099.98px){.ct__ab{padding:0}}

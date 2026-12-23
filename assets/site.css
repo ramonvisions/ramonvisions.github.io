@@ -450,3 +450,14 @@ html.js .intro__sig{transform:translate(-50%,-50%) perspective(1300px) rotateX(c
 /* menú del móvil: palabras enormes, como los títulos del resto de la web */
 @media(max-width:809px),(max-height:500px) and (max-width:1000px){.nav-open .nav{gap:2px}.nav-open .nav a{font:600 clamp(40px,min(15.2vw,12.6svh),76px)/1.04 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em}}
 @media(max-height:500px) and (min-width:560px) and (max-width:1000px){.nav{padding-block:76px 20px}.nav-open .nav{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:start;gap:10px 40px}.nav-open .nav a{font-size:clamp(34px,13svh,56px)}}
+/* ---- barra superior: los enlaces en una fila (en el móvil y el móvil tumbado, menú a pantalla completa) ---- */
+@media(min-width:810px) and (min-height:500.02px),(min-width:1000.02px){
+.hdr{align-items:center;padding-top:22px}
+.nav{flex-direction:row;gap:clamp(4px,1.5vw,26px);font-size:15px;overflow:visible}.nav a{padding:12px 7px}
+.nav a[aria-current]{align-self:center}.nav a[aria-current]::after{left:5px;right:5px;bottom:9px;height:6px}
+/* al bajar se va con la página; al subir un poco vuelve, fija arriba, sobre un degradado para que se lea encima de las fotos */
+.hd-fx .hdr{position:fixed;z-index:40;animation:none;transform:translateY(-130%)}
+.hd-fx.hd-on .hdr,.hd-fx .hdr:focus-within{transform:none}.hd-fx.hd-mv .hdr{transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.hd-fx .hdr::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:0;height:150px;pointer-events:none;background:linear-gradient(rgba(8,9,11,.96),rgba(8,9,11,.92) 48%,rgba(8,9,11,.5) 74%,rgba(8,9,11,0))}
+}
+@media(prefers-reduced-motion:reduce){.hd-fx.hd-mv .hdr{transition:none}}

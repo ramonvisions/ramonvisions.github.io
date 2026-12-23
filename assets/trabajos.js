@@ -14,7 +14,7 @@
     ps.forEach((p, k) => p.classList.toggle("on", k === i));
     /* las lejanas se quitan del todo (sus fotos no se descargan hasta acercarse) */
     clearTimeout(t); t = setTimeout(() => ps.forEach((p, k) => p.classList.toggle("cerca", Math.abs(k - cur) < 2)), 700);
-    const g = +ps[i].dataset.g; tr.classList.toggle("mo", i > 0);
+    const g = +ps[i].dataset.g;
     if (i) fondo(ps[i]); else am.forEach((x) => x.classList.remove("on"));
     mi.forEach((b, k) => { b.classList.toggle("ve", +b.dataset.g === g); k === i - 1 ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
     bs.forEach((b, k) => b.setAttribute("aria-pressed", k === g));

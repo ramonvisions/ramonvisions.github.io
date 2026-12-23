@@ -6,6 +6,20 @@
   /* al volver atrás, el navegador puede restaurar la página con el menú abierto */
   addEventListener("pageshow", (e) => { if (e.persisted && burger) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && burger && document.body.classList.contains("nav-open")) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); burger.focus(); } });
+  /* barra superior en ordenador: vuelve al subir, sin tener que llegar arriba del todo */
+  const raiz = document.documentElement, ancha = matchMedia("(min-width:810px) and (min-height:500.02px),(min-width:1000.02px)");
+  let ya = scrollY, sube = 0, pend = false;
+  const barra = () => {
+    pend = false; const y = Math.max(0, scrollY), d = y - ya; ya = y;
+    if (y < 2 || !ancha.matches) { raiz.classList.remove("hd-fx", "hd-on", "hd-mv"); sube = 0; return; }
+    const fija = raiz.classList.contains("hd-fx");
+    if (!fija && y > 110) { raiz.classList.add("hd-fx"); requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add("hd-mv"))); }
+    if (!d) return;
+    sube = d < 0 ? sube - d : 0;
+    if (d > 0) raiz.classList.remove("hd-on"); else if (sube > 24 && raiz.classList.contains("hd-fx")) raiz.classList.add("hd-on");
+  };
+  addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(barra); } }, { passive: true });
+  ancha.addEventListener("change", barra); barra();
   // portada: diapositivas (fondo, título y botón cambian juntos)
   const slides = $$(".hero [data-slide]"), dots = $$(".hero__dots button");
   /* las fotos de las diapositivas ocultas se cargan después de la página, para no competir con la primera */
