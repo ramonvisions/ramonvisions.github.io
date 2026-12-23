@@ -15,7 +15,7 @@
 .ef__f{position:absolute;inset:-9%;width:118%;height:118%;max-width:none;object-fit:cover;will-change:transform}.ef__f+.ef__f{opacity:.45}
 .ef::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55))}
 .ef__t{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(20px,2.8vw,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}.ef__t img{width:min(44vw,620px);height:auto}
-.ef__p{flex:none;padding:15px 22px;border-radius:10px;background:var(--li);color:#131313;font-size:16px;line-height:1.2;letter-spacing:-.02em}
+.ef__p{flex:none;padding:11px 16px;border-radius:9px;background:rgba(8,9,11,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#ededed;font-size:16px;line-height:1.2;letter-spacing:-.02em}
 /* cada foto cuenta algo: la frase cruza la pantalla con fotos por detrás y por delante */
 .co{position:relative;margin-top:clamp(20px,4vw,70px)}
 .co__st{position:relative;overflow:hidden;padding:80px var(--la)}
@@ -38,5 +38,5 @@
 .ho__2{grid-template-columns:1fr}.ho__2 .small{order:2}.es .about--c{padding-top:50px}
 .ef{height:min(74svh,560px)}.ef__t{flex-direction:column;align-items:flex-start;gap:16px}.ef__t img{width:min(64vw,300px)}
 .vivo h2{font-size:25svh}.co.vivo{height:320vh;height:320lvh}
-.ca--t{--ph:min(50svh,96vw);padding-top:64px}.ca--t .ca__ti{padding:30px calc((100vw - var(--mw))/2) 4px;margin-top:-38px;gap:18px}.ca__fl button{display:none}.ca__ba{grid-template-columns:1fr}.ca__li{grid-row:auto}.ca__fl .btn{width:100%}.ca__fl{justify-self:stretch}
+.ca--t{--ph:min(50svh,96vw);padding-top:64px}.ca--t .ca__ti{padding:30px calc((100vw - var(--mw))/2) 4px;margin-top:-38px;gap:18px}.ca__fl button{display:none}.ca__ba{grid-template-columns:1fr}.ca__li{grid-row:auto;flex-wrap:wrap}.ca__fl .btn{width:100%}.ca__fl{justify-self:stretch}
 }

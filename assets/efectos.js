@@ -11,9 +11,6 @@
   const tras = (fn) => { const go = () => ("requestIdleCallback" in window ? requestIdleCallback(() => fn(), { timeout: 1200 }) : setTimeout(fn, 150)); if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); };
   const same = (u) => { try { return new URL(u, location.href).origin === location.origin; } catch { return false; } };
 
-  /* modo oscuro: avisa al navegador (barra del móvil, controles) */
-  [["color-scheme", "light dark"], ["theme-color", "#eeeeee", "(prefers-color-scheme: light)"], ["theme-color", "#1c1c1c", "(prefers-color-scheme: dark)"]].forEach(([n, c, m]) => { const e = document.createElement("meta"); e.name = n; e.content = c; if (m) e.media = m; document.head.appendChild(e); });
-
   /* ---- cortina de página ---- */
   let cortina;
   const mkCortina = () => { if (cortina) return cortina; cortina = document.createElement("div"); cortina.id = "rv-cortina"; cortina.setAttribute("aria-hidden", "true"); cortina.innerHTML = `<img src="${BASE}/assets/logo-blanco.png" alt="">`; document.body.appendChild(cortina); topo(cortina, 1.9); return cortina; };
@@ -247,7 +244,8 @@ void main(){
     size(); draw(performance.now()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); addEventListener("resize", () => { size(); if (!raf) frame(performance.now()); });
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "100px" }).observe(f);
   }
-  tras(() => { topo($(".ftr"), 1.9); if (matchMedia("(min-width:901px)").matches) topo($(".intro__pin"), 2.2); });
+  /* solo en ordenador: en el móvil las líneas salían gruesas y gastaban batería */
+  if (matchMedia("(min-width:901px)").matches && !lite) tras(() => { topo($(".ftr"), 1.9); topo($(".intro__pin"), 2.2); });
 })();
 
 /* iconos de pestaña (claro/oscuro) y apple-touch-icon */
@@ -263,7 +261,7 @@ void main(){
     if (!dots || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     var cv = document.createElement("canvas"); cv.className = "dots-fx"; cv.setAttribute("aria-hidden", "true");
     dots.after(cv); var cx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
-    var S = 24, O = 12, R = 150, dark = matchMedia("(prefers-color-scheme: dark)");
+    var S = 24, O = 12, R = 150;
     var m = { x: -999, y: -999, tx: -999, ty: -999, a: 0, ta: 0 }, rip = [], run = false, last = 0;
     function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener("resize", size);
@@ -278,8 +276,8 @@ void main(){
       m.x += (m.tx - m.x) * k; m.y += (m.ty - m.y) * k; m.a += (m.ta - m.a) * (1 - Math.pow(m.ta ? .002 : .02, dt));
       for (var i = rip.length - 1; i >= 0; i--) { rip[i].t += dt; if (rip[i].t > 1.1) rip.splice(i, 1); }
       cx.clearRect(0, 0, W, H);
-      var col = "210,255,2", lt = dark.matches ? .6 : .85;
-      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + ((dark.matches ? .045 : .09) * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
+      var col = "210,255,2", lt = .6;
+      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + (.045 * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
       cx.fillStyle = halo; cx.fillRect(m.x - R * 1.2, m.y - R * 1.2, R * 2.4, R * 2.4);
       var x0 = Math.max(0, Math.floor((m.x - R - O) / S)), x1 = Math.ceil((m.x + R - O) / S), y0 = Math.max(0, Math.floor((m.y - R - O) / S)), y1 = Math.ceil((m.y + R - O) / S);
       if (m.a > .01) for (var gy = y0; gy <= y1; gy++) for (var gx = x0; gx <= x1; gx++) {
@@ -292,22 +290,6 @@ void main(){
       }
       if (m.a > .01 || m.ta || rip.length) requestAnimationFrame(tick); else { run = false; cx.clearRect(0, 0, W, H); }
     }
-  } catch (e) {}
-})();
-
-/* enlace «Mi equipo» en el menú superior y en el pie */
-(function () {
-  try {
-    function add(box, sel) {
-      if (!box || box.querySelector('a[href="/mi-equipo"]')) return;
-      var s = box.querySelector('a[href="/sobre-mi"]'); if (!s) return;
-      var a = s.cloneNode(true); a.href = "/mi-equipo"; a.removeAttribute("aria-current");
-      var sp = a.querySelectorAll("span"); if (sp.length) { for (var i = 0; i < sp.length; i++) if (!sp[i].children.length) sp[i].textContent = "Mi equipo"; } else a.textContent = "Mi equipo";
-      if (sel && location.pathname.indexOf("/mi-equipo") === 0) { a.setAttribute("aria-current", "page"); s.removeAttribute("aria-current"); }
-      (box.querySelector('a[href="/works"]') || s).after(a);
-    }
-    add(document.querySelector(".nav"), true);
-    add(document.querySelector(".ftr__cols > div"), false);
   } catch (e) {}
 })();
 

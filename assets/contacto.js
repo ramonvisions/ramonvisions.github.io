@@ -2,7 +2,7 @@
 (() => {
   const ct = document.querySelector(".ct"); if (!ct) return;
   const $ = (s) => ct.querySelector(s), form = $(".form"), op = $(".ct__op"), radios = [...op.querySelectorAll("input")], msg = $("textarea");
-  const cam = $(".ct__ca"), esc = $(".ct__es"), pal = $(".ct__pal"), base = msg.placeholder, capas = {};
+  const mano = $(".mn"), esc = $(".ct__es"), pal = $(".ct__pal"), base = msg.placeholder, capas = {}; let ok;
   const url = (r, w) => `/img/w/${r.dataset.foto}-${w}.webp`;
   const capa = (r) => {
     if (!r.dataset.foto) return null;
@@ -15,10 +15,14 @@
   };
   const pon = (palabra, r) => {
     pal.querySelectorAll("span").forEach((s) => s.classList.toggle("on", s.dataset.p === palabra));
-    const c = r && capa(r);
+    const c = r && capa(r); ok?.classList.remove("on");
     Object.values(capas).forEach((x) => { x.a.classList.toggle("on", x === c); x.p.classList.toggle("on", x === c); });
-    cam.classList.toggle("no", !!c);
+    if (mano.classList.toggle("no", !!c) === false && palabra === "Hola") saluda(.35);
   };
+  /* la mano saluda al llegar, al pasar por encima y al tocarla */
+  const saluda = (d = 0) => { if (mano.classList.contains("sa")) return; mano.style.setProperty("--d", d + "s"); mano.classList.add("sa"); };
+  mano.addEventListener("animationend", (e) => { if (e.animationName === "mnMa") mano.classList.remove("sa"); });
+  mano.addEventListener("pointerenter", () => saluda()); mano.addEventListener("click", () => saluda());
   const elige = () => {
     const i = radios.findIndex((r) => r.checked), r = radios[i];
     op.style.setProperty("--ce", r ? 1 : 0); op.classList.toggle("fin", i === radios.length - 1);
@@ -29,7 +33,11 @@
   op.addEventListener("change", elige);
   op.addEventListener("pointerover", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r) capa(r); });
   /* al enviarse (app.js), la escena da las gracias */
-  form.addEventListener("rv:enviado", () => { elige(); pon("Gracias"); });
+  form.addEventListener("rv:enviado", () => {
+    elige(); pon("Gracias"); mano.classList.add("no");
+    if (!ok) { ok = new Image(); ok.className = "ct__ok"; ok.alt = ""; ok.src = "/img/3d/bien-732.webp"; esc.append(ok); void ok.offsetWidth; }
+    ok.classList.add("on");
+  });
   /* los álbumes enlazan con la opción ya elegida: /contacto#foto-deportiva */
   const nombre = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-"), pide = nombre(decodeURIComponent(location.hash.slice(1)));
   if (pide) radios.forEach((r) => { if (nombre(r.value) === pide) r.checked = true; });

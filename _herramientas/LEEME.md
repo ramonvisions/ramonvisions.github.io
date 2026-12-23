@@ -67,3 +67,8 @@ Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
 - Categoría: cada álbum es un `<a class="ca__m">` con 1 a 3 fotos (`.a` delante, `.b` y `.c` detrás) y su palabra es el `<p class="ca__w" data-w="N">` con el mismo orden.
 - Los botones «Escríbeme» abren Contacto con la opción ya marcada: `/contacto#foto-deportiva` (el nombre de la opción en minúsculas, sin tildes y con guiones).
 - `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca.
+
+Aspecto general:
+- La web es siempre oscura (`--bg:#08090b` en `site.css`), también con el dispositivo en modo claro.
+- El menú de móvil sale también con el móvil tumbado. Las reglas de «móvil tumbado» están en `trabajos.css`, `sobre-mi.css` y `contacto.css`.
+- Los objetos 3D están en `img/3d/` y se generan con `_herramientas/3d/`. La mano de Contacto y de Redes son tres capas: manga, mano y puño.

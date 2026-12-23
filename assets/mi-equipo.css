@@ -8,8 +8,8 @@
 .me h1 span{display:flex;overflow:hidden;padding:0 .06em .2em .02em}.me h1 b{font-weight:inherit;animation:meSube 1s cubic-bezier(.16,1,.3,1) calc(.5s + var(--n)*.04s) backwards}
 @keyframes meSube{from{transform:translateY(115%)}}
 .me .e3{position:relative;z-index:1}.e3-on .me .e3{margin-top:max(-4.6vw,-8.5svh)}
-body:has(.me) .hdr{color:#ededed}body:has(.me) .logo__n{display:none}body:has(.me) .logo__b{display:block!important}
-body:has(.me) .hdr .chip.chip--ig{background:rgba(255,255,255,.12);color:#ededed}body:has(.me) .hdr .chip.chip--ig:hover{background:rgba(255,255,255,.22)}body:has(.me) .ftr{margin-top:0}
+
+body:has(.me) .ftr{margin-top:0}
 /* ---- anillo de focales ---- */
 .fo{position:relative;height:max(100svh,680px);overflow:hidden;--ph:min(50svh,34vw);--an:clamp(112px,15svh,150px);margin-top:clamp(20px,5vw,80px)}
 .fo__am{position:absolute;inset:-12%;background:center/cover;filter:blur(70px) saturate(1.5) brightness(.42);opacity:0;transition:opacity .9s;-webkit-mask:linear-gradient(transparent 12%,#000 40%);mask:linear-gradient(transparent 12%,#000 40%)}.fo__am.on{opacity:.85}

@@ -19,7 +19,7 @@ os.chdir(ROOT)
 
 # página -> enlace del menú que se marca como actual
 ACTUAL = {"index.html": "/", "works/index.html": "/works", "sobre-mi/index.html": "/sobre-mi",
-          "mi-equipo/index.html": "/sobre-mi", "contacto/index.html": "/contacto"}
+          "mi-equipo/index.html": "/mi-equipo", "contacto/index.html": "/contacto"}
 EXCLUIR = {"redes/index.html"}
 
 cab = open("_partials/cabecera.html").read().strip()
@@ -105,6 +105,8 @@ def pagina(f):
     h = cab
     if f in ACTUAL:
         h = h.replace(f'<a href="{ACTUAL[f]}">', f'<a href="{ACTUAL[f]}" aria-current="page">', 1)
+    elif f.split("/")[0] in ("works", "fotografia-deportiva", "fotografia-de-eventos", "fotos-en-estudio", "diseno-grafico", "proyectos-audiovisuales", "herida-ferrea"):
+        h = h.replace('<a href="/works">', '<a href="/works" aria-current="true">', 1)  # categorías y álbumes cuelgan de Trabajos
     s = re.sub(r'<header class="hdr">.*?</header>', lambda m: h, s, count=1, flags=re.S)
     s = re.sub(r'<footer class="ftr">.*?</footer>', lambda m: pie, s, count=1, flags=re.S)
     # 2. scripts por página
