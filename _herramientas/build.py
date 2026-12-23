@@ -54,7 +54,7 @@ def fichas(s, f):
     s = re.sub(r'<section class="(wrap masonry)"[^>]*>', lambda m: f'<section class="{m.group(1)}" data-ficha="{a}">', s, count=1)
     def fig(m):
         p = parametros(m.group(0))
-        return re.sub(r"<figure(?: data-p=\"[^\"]*\")?", f'<figure data-p="{p}"' if p else "<figure", m.group(0), count=1)
+        return re.sub(r"<figure\b[^>]*", lambda t: re.sub(r' data-p="[^"]*"', "", t.group(0)).replace("<figure", f'<figure data-p="{p}"' if p else "<figure", 1), m.group(0), count=1)
     return re.sub(r"<figure.*?</figure>", fig, s, flags=re.S)
 
 
@@ -150,7 +150,7 @@ def pagina(f):
             elif "srcset=" in t:
                 t = re.sub(r'srcset="[^"]*"', f'srcset="{srcset(k.group(1))}"', t)
             else:
-                t = t[:-1].rstrip("/").rstrip() + f' srcset="{srcset(k.group(1))}" sizes="(max-width: 809px) 100vw, 50vw">'
+                t = t[:-1].rstrip("/").rstrip() + f' srcset="{srcset(k.group(1))}"' + ("" if " sizes=" in t else ' sizes="(max-width: 809px) 100vw, 50vw"') + ">"
             # solo la foto principal (fetchpriority="high") se pide de inmediato; el resto, en diferido
             if 'fetchpriority="high"' not in t and "loading=" not in t:
                 t = t.replace("<img ", '<img loading="lazy" ', 1)

@@ -1,6 +1,17 @@
-/* sobre mí: las curvas de los programas se dibujan al llegar a ellas, y las tiras del móvil empiezan un poco movidas para que se vea que se deslizan */
+/* sobre mí: las curvas de los programas se dibujan al llegar a ellas, las tiras del móvil empiezan un poco movidas para que se vea que se deslizan, y las fotos del premio se turnan */
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* premio: las dos fotos se turnan mientras la ficha está a la vista; al elegir una con las barras se queda fija */
+  const pr = document.querySelector(".pr");
+  if (pr) {
+    const fo = [...pr.querySelectorAll(".pr__f img")], bo = [...pr.querySelectorAll(".pr__s button")]; let n = 0, reloj = 0, fija = quieto, vista = false, encima = false;
+    const pon = (k) => { n = k; const im = fo[k]; im.loading = "eager"; im.decode().catch(() => {}).then(() => { if (n !== k) return; fo.forEach((f, i) => f.classList.toggle("on", i === k)); bo.forEach((b, i) => b.setAttribute("aria-pressed", i === k)); }); };
+    const marcha = () => { clearInterval(reloj); if (vista && !fija && !encima) reloj = setInterval(() => document.hidden || pon(1 - n), 5000); };
+    bo.forEach((b, i) => b.addEventListener("click", () => { fija = true; marcha(); pon(i); }));
+    pr.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { encima = true; marcha(); } }); pr.addEventListener("pointerleave", () => { encima = false; marcha(); });
+    new IntersectionObserver(([e]) => { vista = e.isIntersecting; marcha(); }, { threshold: .45 }).observe(pr);
+  }
+  if (quieto) return;
   const so = [...document.querySelectorAll(".so")]; let tick = 0, ver = false;
   const lee = () => { tick = 0; so.forEach((s) => { const r = s.getBoundingClientRect(), t = Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .55))).toFixed(2); if (s._t !== t) { s._t = t; s.style.setProperty("--t", t); } }); };
   const req = () => { if (ver && !tick) tick = requestAnimationFrame(lee); };
