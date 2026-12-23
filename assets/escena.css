@@ -20,7 +20,7 @@ body:has(.es) .ftr{margin-top:0}
 .es .btn,.es-po .btn{min-height:50px;padding:0 24px;border-radius:10px;background:var(--li);color:#131313;font-size:16px;white-space:nowrap}.es .btn:hover,.es-po .btn:hover{background:#e2ff52}
 .es .btn.btn--2{background:rgba(255,255,255,.12);color:var(--ink)}.es .btn.btn--2:hover{background:rgba(255,255,255,.24)}
 /* fondo que toma el color de la foto */
-.es-am{position:absolute;inset:0;overflow:hidden;pointer-events:none}.es-am i{position:absolute;inset:-14%;background:center/cover;filter:blur(70px) saturate(1.5) brightness(.42);opacity:0;transition:opacity 1s}.es-am i.on{opacity:.9}:is(.es-am,.al__fo)::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(rgba(8,9,11,0),#08090b)}
+.es-am{position:absolute;inset:0;overflow:hidden;pointer-events:none}.es-am i{position:absolute;inset:-14%;background:center/cover;filter:blur(70px) saturate(1.5) brightness(.42);opacity:0;transition:opacity 1s}.es-am i.on{opacity:.9}.es-am::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(rgba(8,9,11,0),#08090b)}
 /* ---- categorías: cada álbum es un abanico; al pasar por encima cambian la palabra y el fondo ---- */
 .ca{position:relative;overflow:hidden;min-height:max(100svh,640px);padding:104px 0 clamp(28px,4svh,48px);display:flex;flex-direction:column;background:radial-gradient(ellipse 58% 70% at 50% 62%,#3a3f4a 0,#22262e 40%,#101216 74%,#08090b 100%);--alto:27svh;--ph:min(47svh,33vw);--ar:.75}
 .ca .es-v{position:relative;z-index:4;margin:0 var(--la)}
@@ -54,7 +54,7 @@ html:not(.js) .ca__w:not(.on){display:none}
 .al .masonry{position:relative;z-index:1;max-width:none;padding:0 var(--la);margin-top:calc(min(calc(var(--R)/var(--k)),38svh)*-.39);grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.15vw,20px);grid-auto-flow:dense}
 .al .masonry figure{aspect-ratio:var(--ar,3/4)}.al .masonry figure.g1,.al .masonry figure.g2{grid-row:span 2;aspect-ratio:auto}.al .masonry .g1{grid-column:1/span 2}.al .masonry .g2{grid-column:3/span 2}.al .masonry .g3{grid-column:2/span 2;aspect-ratio:var(--ar,3/4)}
 .al .masonry img{aspect-ratio:auto;height:100%;border-radius:12px;background:#1c1d20}.al .masonry figure.rvf{border-radius:12px}
-.al .es-fin{position:relative}@media(min-width:810px){.al--l>.es-w{padding-top:clamp(56px,8.4svh,90px)}}
+.al .es-fin{position:relative;height:clamp(150px,18vw,260px);margin-top:clamp(-140px,-11vw,-94px);background:linear-gradient(rgba(8,9,11,0),#08090b)}@media(min-width:810px){.al--l>.es-w{padding-top:clamp(56px,8.4svh,90px)}}
 /* ---- filas con título grande (Herida Férrea, Estelas) ---- */
 .fi-s{padding:clamp(56px,7vw,120px) var(--la) 0}.fi-r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px var(--pad);align-items:start;padding:clamp(24px,3vw,46px) 0;border-top:1px solid var(--line)}
 .fi-r h2{font-size:clamp(40px,6.4vw,104px);line-height:.95;letter-spacing:-.055em;text-wrap:balance}.fi-r p{margin:0 0 1.1em;font-size:clamp(17px,1.35vw,21px);line-height:1.5;font-weight:400;letter-spacing:-.012em;color:var(--muted);max-width:38em;text-wrap:pretty}.fi-r p:last-child{margin-bottom:0}
