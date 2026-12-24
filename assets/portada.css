@@ -49,6 +49,11 @@ html.js .hero{transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rota
 .intro__sig{transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) translateZ(calc(var(--hv,0)*60px))}}}
 @media(max-width:900px){.intro__pin>.topo{display:none}}
 /* presentación: texto enorme; manda el grosor (nombre y marca, lo que hace, y el resto en fino) */
+/* malla de puntos que reacciona al ratón y al dedo (efectos.js), quieta detrás del texto y de la ficha de Estelas; se apaga arriba y abajo */
+.pu{--ink:#e4e4e4;--muted:rgba(255,255,255,.68);position:relative;isolation:isolate;color:var(--ink);padding-bottom:clamp(56px,7vw,120px)}
+.pu__d{position:absolute;z-index:-1;inset:0;clip-path:inset(0)}
+.pu .dots{display:block;background-image:radial-gradient(rgba(255,255,255,.17) 1px,transparent 1.3px)}
+.pu__d::before,.pu__d::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:clamp(120px,24vh,240px);background:linear-gradient(#08090b,rgba(8,9,11,0))}.pu__d::after{top:auto;bottom:0;height:clamp(56px,7vw,120px);background:linear-gradient(rgba(8,9,11,0),#08090b)}
 .es .about--c{display:block;max-width:none;text-align:left;padding:clamp(70px,14vh,170px) var(--la) clamp(60px,9vw,140px)}
 .about--c .big:first-of-type{margin:0;max-width:none;font:300 clamp(37px,6.35vw,132px)/1.08 "Space Grotesk",Inter,sans-serif;letter-spacing:-.056em;text-wrap:pretty}.es .about--c .big b{font-weight:700;color:#fff}.about--c .big:first-of-type b.of{font-weight:500}.es .about--c .big em{font:inherit}
 .ho__2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px var(--pad);align-items:end;margin-top:clamp(36px,5vw,84px)}
@@ -62,7 +67,7 @@ html.js .hero{transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rota
 .ef__t{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(20px,2.8vw,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}.ef__t img{width:min(44vw,620px);height:auto}
 .ef__p{flex:none;padding:11px 16px;border-radius:9px;background:rgba(8,9,11,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#ededed;font-size:16px;line-height:1.2;letter-spacing:-.02em}
 /* cada foto cuenta algo: la frase cruza la pantalla con fotos por detrás y por delante */
-.co{position:relative;margin-top:clamp(20px,4vw,70px)}
+.co{position:relative}
 .co__st{position:relative;overflow:hidden;padding:80px var(--la)}
 .co h2{font:600 clamp(48px,11vw,190px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.06em;color:#e4e4e4}
 .co__fs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}.co__fs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}

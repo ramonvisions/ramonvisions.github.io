@@ -246,30 +246,41 @@ void main(){
   add({ rel: "icon", href: "/assets/icono-claro.png", type: "image/png", media: "(prefers-color-scheme: dark)" });
   add({ rel: "apple-touch-icon", href: "/assets/apple-touch-icon.png" }); } catch (e) {} })();
 
-/* malla de puntos que reacciona al ratón (escritorio) */
+/* malla de puntos que reacciona al ratón; en la portada (.pu) también al dedo, y solo trabaja mientras esa zona está a la vista */
 ;(function () {
   try {
-    var dots = document.querySelector(".dots");
-    if (!dots || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var pu = document.querySelector(".pu"), dots = document.querySelector(".pu .dots") || document.querySelector(".dots"), raton = matchMedia("(hover:hover) and (pointer:fine)").matches, ver = !pu;
+    if (!dots || !(raton || pu) || (!pu && document.querySelector("main.es")) || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     var cv = document.createElement("canvas"); cv.className = "dots-fx"; cv.setAttribute("aria-hidden", "true");
     dots.after(cv); var cx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
     var S = 24, O = 12, R = 150;
     var m = { x: -999, y: -999, tx: -999, ty: -999, a: 0, ta: 0 }, rip = [], run = false, last = 0;
-    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    /* en táctil el lienzo es solo un cuadrado alrededor del dedo (mucho menos que pintar) */
+    var L = 2 * R + 40, lx = 0, ly = 0;
+    if (!raton) { cv.style.cssText = "inset:auto;left:0;top:0;width:" + L + "px;height:" + L + "px;will-change:transform"; }
+    function size() { if (!raton) { dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; if (cv.width !== L * dpr) cv.width = cv.height = L * dpr; return; } dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener("resize", size);
-    function go() { if (!run) { run = true; last = performance.now(); requestAnimationFrame(tick); } }
+    function go() { if (!run && ver) { run = true; last = performance.now(); requestAnimationFrame(tick); } }
     addEventListener("pointermove", function (e) { if (e.pointerType === "touch") return; m.tx = e.clientX; m.ty = e.clientY; m.ta = 1; if (m.a < .02) { m.x = m.tx; m.y = m.ty; } go(); }, { passive: true });
     document.addEventListener("pointerleave", function () { m.ta = 0; go(); });
     addEventListener("blur", function () { m.ta = 0; go(); });
     addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") return; rip.push({ x: e.clientX, y: e.clientY, t: 0 }); go(); });
+    if (pu) {
+      new IntersectionObserver(function (es) { ver = es[0].isIntersecting; if (ver && m.ta) go(); }).observe(pu);
+      if (!raton) {
+        var dedo = function (e) { var t = e.touches[0]; m.tx = t.clientX; m.ty = t.clientY; m.ta = 1; if (m.a < .02) { m.x = m.tx; m.y = m.ty; } go(); }, suelta = function () { m.ta = 0; go(); };
+        pu.addEventListener("touchstart", dedo, { passive: true }); pu.addEventListener("touchmove", dedo, { passive: true }); pu.addEventListener("touchend", suelta, { passive: true }); pu.addEventListener("touchcancel", suelta, { passive: true });
+      }
+    }
     function tick(now) {
       var dt = Math.min(.05, (now - last) / 1000); last = now;
       var k = 1 - Math.pow(.0009, dt);
       m.x += (m.tx - m.x) * k; m.y += (m.ty - m.y) * k; m.a += (m.ta - m.a) * (1 - Math.pow(m.ta ? .002 : .02, dt));
       for (var i = rip.length - 1; i >= 0; i--) { rip[i].t += dt; if (rip[i].t > 1.1) rip.splice(i, 1); }
-      cx.clearRect(0, 0, W, H);
-      var col = "210,255,2", lt = .6;
-      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + (.045 * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
+      if (raton) cx.clearRect(0, 0, W, H);
+      else { lx = Math.round(m.x - L / 2); ly = Math.round(m.y - L / 2); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, L, L); cx.setTransform(dpr, 0, 0, dpr, -lx * dpr, -ly * dpr); cv.style.transform = "translate(" + lx + "px," + ly + "px)"; }
+      var col = "210,255,2", lt = pu ? 1.15 : .6;
+      var halo = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, R * 1.1); halo.addColorStop(0, "rgba(" + col + "," + ((pu ? .075 : .045) * m.a) + ")"); halo.addColorStop(1, "rgba(" + col + ",0)");
       cx.fillStyle = halo; cx.fillRect(m.x - R * 1.2, m.y - R * 1.2, R * 2.4, R * 2.4);
       var x0 = Math.max(0, Math.floor((m.x - R - O) / S)), x1 = Math.ceil((m.x + R - O) / S), y0 = Math.max(0, Math.floor((m.y - R - O) / S)), y1 = Math.ceil((m.y + R - O) / S);
       if (m.a > .01) for (var gy = y0; gy <= y1; gy++) for (var gx = x0; gx <= x1; gx++) {
@@ -280,7 +291,7 @@ void main(){
         if (al < .02) continue;
         cx.fillStyle = "rgba(" + col + "," + Math.min(al * lt, .9).toFixed(3) + ")"; cx.beginPath(); cx.arc(px + ox, py + oy, r, 0, 6.2832); cx.fill();
       }
-      if (m.a > .01 || m.ta || rip.length) requestAnimationFrame(tick); else { run = false; cx.clearRect(0, 0, W, H); }
+      if (ver && (m.a > .01 || m.ta || rip.length)) requestAnimationFrame(tick); else { run = false; if (!raton) cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); }
     }
   } catch (e) {}
 })();
