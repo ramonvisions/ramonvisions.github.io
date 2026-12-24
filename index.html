@@ -10,17 +10,16 @@
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("rv-tr"))d.classList.add("rv-cov")}catch(e){}setTimeout(function(){if(!d.classList.contains("rv-ready"))d.classList.remove("js","rv-cov")},4000)})(document.documentElement)</script>
 <link rel="stylesheet" href="/assets/site.css?v=dc40a274"><link rel="stylesheet" href="/assets/escena.css?v=fde2274d"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ramón Menéndez","alternateName":"ramonvisions","jobTitle":"Fotógrafo y creador audiovisual","url":"https://ramonvisions.github.io/","image":"https://ramonvisions.github.io/img/n9jc0VO4B4hvn7rXDMTeAYSJr8.jpg","address":{"@type":"PostalAddress","addressLocality":"Langreo","addressRegion":"Asturias","addressCountry":"ES"},"sameAs":["https://www.instagram.com/ramonvisions/"],"email":"ramonvisions@gmail.com"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ramonvisions","url":"https://ramonvisions.github.io/","image":"https://ramonvisions.github.io/assets/og/inicio.jpg","description":"Fotografía deportiva, de eventos y de estudio, diseño gráfico y producción audiovisual en Langreo, Asturias.","areaServed":{"@type":"AdministrativeArea","name":"Asturias"},"address":{"@type":"PostalAddress","addressLocality":"Langreo","addressRegion":"Asturias","addressCountry":"ES"},"founder":{"@type":"Person","name":"Ramón Menéndez"},"serviceType":["Fotografía deportiva","Fotografía de eventos","Fotografía en estudio","Diseño gráfico","Producción audiovisual"],"sameAs":["https://www.instagram.com/ramonvisions/"]}</script><style data-src="/assets/portada.css">/* portada */
-/* ===== entrada: la foto se mete en la caja, «OTRA MIRADA» se abre a toda la pantalla por detrás de la cabeza y se firma (portada.js) =====
-   capas: caja (z2) < palabras (z3) < retrato recortado (z4) < firma (z5) */
+/* ===== entrada: la foto se mete en la caja, «OTRA MIRADA» se queda a los lados y luego cruza por detrás; al final se firma (portada.js) =====
+   la foto va siempre entera, con su fondo negro: nada de otro color toca el pelo. Las palabras están delante (z3) en la parte negra de la foto y,
+   cuando la caja ya ha pasado de largo, se quedan detrás (.tras, z1) */
 .es .intro-wrap{--fade:0px;background:none}.es .intro-wrap::after{display:none}
 .intro{position:relative}
 .intro__pin{--vh:1svh;--W:max(min(66vw,calc(110*var(--vh))),calc(92*var(--vh)));position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#08090b}
+/* la pared: se ilumina alrededor de la caja */
+.intro__pin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 66% 50% at 50% 50%,#3c424e 0,#262a33 38%,#13151a 72%,#08090b 100%);opacity:var(--bw,0)}
 .intro__pin>.topo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 220px),transparent);mask-image:linear-gradient(#000 calc(100% - 220px),transparent)}
-.intro__card,.hero{position:absolute;inset:0;overflow:hidden}
-.intro__card{z-index:2;background:#0b0b0b}
-/* al entrar en la caja se enciende la luz del estudio */
-.intro__card::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 66% at 50% 38%,#59606e 0,#363b46 38%,#1c1f26 76%,#15171c 100%);opacity:var(--bw,0)}
-.hero{z-index:4;color:#fff}
+.hero{position:absolute;inset:0;z-index:2;overflow:hidden;color:#fff;background:#0d0d0d}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(/assets/grano.png)}
 .hero__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 25%,transparent 60%,rgba(0,0,0,.4));opacity:calc(1 - var(--bw,0))}
 .hero .yo{position:absolute;max-width:none;height:auto;will-change:transform}
@@ -28,39 +27,37 @@
 .hero__q{position:absolute;z-index:2;right:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));bottom:clamp(24px,4.4svh,44px);margin:0;text-align:right;color:#ededed;font-size:clamp(17px,1.35vw,22px);line-height:1.3;letter-spacing:-.018em;font-weight:400;opacity:calc(1 - var(--bw,0)*5);pointer-events:none}
 .hero__q b{display:block;font:600 clamp(26px,2.5vw,42px)/1.06 "Space Grotesk",Inter,sans-serif;letter-spacing:-.045em;margin-bottom:6px}
 /* las palabras: aquí, su sitio al entrar; portada.js mueve cada letra (.vivo) */
-.tajo{position:absolute;inset:0;z-index:3;font:600 min(8vw,calc((48vw - var(--W)*.273)/3.6))/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.055em;color:#e4e4e4;pointer-events:none}
+.tajo{position:absolute;inset:0;z-index:3;font:600 min(8vw,calc((48vw - var(--W)*.3)/3.6))/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.055em;color:#e4e4e4;pointer-events:none}
 .tajo span{position:absolute;white-space:nowrap}.tajo b{display:inline-block;font-weight:inherit;transform-origin:0 0}
-.tajo.vivo{display:block;padding:0}.tajo.vivo span{position:static}.tajo.vivo b{position:absolute;left:0;top:0}
-.intro__sig{position:absolute;z-index:5;left:50%;top:50%;pointer-events:none;color:var(--li,#d2ff02)}
+.tajo.vivo{display:block;padding:0}.tajo.vivo span{position:static}.tajo.vivo b{position:absolute;left:0;top:0}.tajo.tras{z-index:1}
+.cinta{position:absolute;left:0;top:0;z-index:1;margin:0;display:flex;gap:.34em;white-space:nowrap;font:600 100px/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.055em;color:#e4e4e4;pointer-events:none;visibility:hidden;transform-origin:0 0;will-change:transform}.cinta--2{font-weight:500;color:#8b8d92}
+.intro__sig{position:absolute;z-index:4;left:50%;top:50%;pointer-events:none;color:var(--li,#d2ff02)}
 .intro__sig svg{display:block;width:100%;height:auto;overflow:visible}
 @media(min-aspect-ratio:23/20){
 .hero .yo{width:var(--W);left:50%;top:0;transform:translate3d(calc(-50% + var(--bw,0)*1.5%),calc(var(--W)*-.166*(1 - var(--bw,0)) + (50*var(--vh) - var(--W)*.5)*var(--bw,0)),0) scale(calc(1 - var(--bw,0)*.12));transform-origin:50% 39%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
-.tajo span{top:calc(var(--W)*.417)}.tajo span:first-child{right:calc(50% + var(--W)*.31)}.tajo span:last-child{left:calc(50% + var(--W)*.273)}
-.intro__sig{width:calc(31*var(--vh));margin:calc(8*var(--vh)) 0 0 calc(-15*var(--vh))}}
-@media(min-aspect-ratio:23/20) and (min-width:1100px){.tajo span:last-child{left:calc(50% + var(--W)*.287)}}
-/* ventana vertical (móvil, media pantalla): el texto arriba, tapado por el pelo */
+.tajo span{top:calc(var(--W)*.417)}.tajo span:first-child{right:calc(50% + var(--W)*.316)}.tajo span:last-child{left:calc(50% + var(--W)*.3)}
+.intro__sig{width:calc(31*var(--vh));margin:calc(11*var(--vh)) 0 0 calc(-16*var(--vh))}}
+/* ventana vertical (móvil, media pantalla): el texto arriba y la cabeza justo debajo, sin tocarse */
 @media not all and (min-aspect-ratio:23/20){
-.hero .yo{height:86%;width:auto;aspect-ratio:1250/1600;left:50%;bottom:0;top:auto;transform:translate3d(-54%,calc(-3% + var(--bw,0)*3%),0) scale(1.06)}
+.hero .yo{--alto:calc(94.7svh - 13.3vw - 11px);height:var(--alto);width:auto;aspect-ratio:1250/1600;left:50%;bottom:0;top:auto;transform:translate3d(-54%,0,0);-webkit-mask-image:linear-gradient(transparent 0,#000 9%);mask-image:linear-gradient(transparent 0,#000 9%)}
 .hero__q{left:var(--pad);right:var(--pad);text-align:left;bottom:max(26px,calc(100lvh - 100svh + 26px))}.hero__q b{font-size:clamp(30px,8.6vw,54px)}.hero__shade{background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 25%,transparent 58%,rgba(0,0,0,.78))}
-.tajo{font-size:14.6vw;display:flex;justify-content:center;padding-top:11.4svh;gap:.24em}.tajo span{position:static}
+.tajo{font-size:14.6vw;display:flex;justify-content:center;padding-top:min(11.4svh,calc(18.4svh - 12.35vw));gap:.24em}.tajo span{position:static}.cinta{display:none}
 .intro__sig{width:min(56vw,34svh);margin:7svh 0 0 max(-26vw,-16svh)}}
 @media (min-width:600px){@media not all and (min-aspect-ratio:23/20){
-.hero .yo{height:calc(100% - 150px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
-.tajo{font-size:min(14.6vw,17svh);padding-top:180px}}}
+.hero .yo{height:calc(100% - 104px - min(12.4vw,14.4svh));-webkit-mask-image:linear-gradient(transparent 0,#000 9%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 9%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.tajo{font-size:min(14.6vw,17svh);padding-top:min(120px,calc(18.4svh - min(12.35vw,14.4svh)))}}}
 @media(prefers-reduced-motion:no-preference){
-html.js .intro{height:250vh;height:250svh}@media(max-width:809px){html.js .intro{height:230vh;height:230svh}}html.js .intro__pin{position:sticky;top:0;height:100vh;height:100svh}
-html.js :is(.intro__card,.hero){transform:scale(var(--sc,1));border-radius:var(--rad,0);will-change:transform}
+html.js .intro{height:270vh;height:270svh}@media(max-width:809px){html.js .intro{height:230vh;height:230svh}}html.js .intro__pin{position:sticky;top:0;height:100vh;height:100svh}
+html.js .hero{transform:scale(var(--sc,1));border-radius:var(--rad,0);will-change:transform}
 /* hasta que portada.js coloca las letras no se ven; si no llegara a cargar, aparecen solas */
 html.js .tajo:not(.vivo){opacity:0;animation:tajo .01s 3s forwards}@keyframes tajo{to{opacity:1}}
 /* la foto se enciende al llegar */
 .hero::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:#0b0b0b;opacity:0;animation:luz 1.6s cubic-bezier(.3,0,.2,1) backwards}@keyframes luz{from{opacity:.88}}
-@media(min-aspect-ratio:23/20){html.js :is(.intro__card,.hero){clip-path:inset(0 calc(max(0px,(100vw - 92*var(--vh))/2)*var(--bw,0)) round var(--rad,0px))}}
+@media(min-aspect-ratio:23/20){html.js .hero{clip-path:inset(0 calc(max(0px,(100vw - 92*var(--vh))/2)*var(--bw,0)) round var(--rad,0px))}}
 /* con ratón: la caja y la firma se inclinan hacia él, como las tarjetas de los álbumes */
 @media(hover:hover) and (pointer:fine){
-html.js :is(.intro__card,.hero){transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) scale(calc(var(--sc,1)*(1 + var(--hv,0)*.02)))}
-.hero .yo{translate:calc(var(--px,0)*-7px) calc(var(--py,0)*-5px)}
-.intro__sig{transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) translateZ(calc(var(--hv,0)*60px))}
-.intro__card::before{content:"";position:absolute;inset:0;z-index:1;opacity:var(--hv,0);background:radial-gradient(circle 60vh at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent)}}}
+html.js .hero{transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) scale(calc(var(--sc,1)*(1 + var(--hv,0)*.02)))}
+.intro__sig{transform:perspective(1300px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) translateZ(calc(var(--hv,0)*60px))}}}
 @media(max-width:900px){.intro__pin>.topo{display:none}}
 /* presentación: texto enorme; manda el grosor (nombre y marca, lo que hace, y el resto en fino) */
 .es .about--c{display:block;max-width:none;text-align:left;padding:clamp(70px,14vh,170px) var(--la) clamp(60px,9vw,140px)}
@@ -105,7 +102,7 @@ html.js :is(.intro__card,.hero){transform:perspective(1300px) rotateX(calc(var(-
 <nav class="nav" aria-label="Principal"><a href="/" aria-current="page">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/works">Trabajos</a><a href="/mi-equipo">Mi equipo</a><a href="/contacto">Contacto</a></nav>
 <div class="hdr__d"><a class="chip chip--ig" href="/redes">Mis redes</a><a class="chip hdr__cta" href="/contacto">Hablemos</a></div>
 <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button></header>
-<main id="main" tabindex="-1" class="es"><h1 class="sr-only">Ramón Menéndez, fotógrafo y creador audiovisual en Langreo, Asturias</h1><div class="intro-wrap"><div class="intro"><div class="intro__pin"><div class="intro__card" aria-hidden="true"></div><div class="tajo" aria-hidden="true"><span><b>O</b><b>T</b><b>R</b><b>A</b></span><span><b>M</b><b>I</b><b>R</b><b>A</b><b>D</b><b>A</b></span></div><section class="hero" id="top"><picture><source type="image/avif" srcset="/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-recorte-640.avif 640w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-recorte-800.avif 800w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-recorte-1250.avif 1250w" sizes="(max-width: 809px) 108vw, 66vw"><img fetchpriority="high" class="slide__bg yo" src="/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-recorte-1250.webp" alt="Ramón Menéndez" width="1250" height="1600" srcset="/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-recorte-640.webp 640w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-recorte-800.webp 800w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-recorte-1250.webp 1250w" sizes="(max-width: 809px) 108vw, 66vw"></picture><div class="hero__shade"></div><p class="hero__q"><b>Fotógrafo en Asturias</b> <span>Deporte, conciertos y eventos</span></p></section><div class="intro__sig" aria-hidden="true"></div></div></div>
+<main id="main" tabindex="-1" class="es"><h1 class="sr-only">Ramón Menéndez, fotógrafo y creador audiovisual en Langreo, Asturias</h1><div class="intro-wrap"><div class="intro"><div class="intro__pin"><section class="hero" id="top"><picture><source type="image/avif" srcset="/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-640.avif 640w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-800.avif 800w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-1250.avif 1250w" sizes="(max-width: 809px) 108vw, 66vw"><img fetchpriority="high" class="slide__bg yo" src="/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-1250.webp" alt="Ramón Menéndez" width="1250" height="1600" srcset="/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-640.webp 640w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-800.webp 800w, /img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-1250.webp 1250w" sizes="(max-width: 809px) 108vw, 66vw"></picture><div class="hero__shade"></div><p class="hero__q"><b>Fotógrafo en Asturias</b> <span>Deporte, conciertos y eventos</span></p></section><div class="tajo" aria-hidden="true"><span><b>O</b><b>T</b><b>R</b><b>A</b></span><span><b>M</b><b>I</b><b>R</b><b>A</b><b>D</b><b>A</b></span></div><p class="cinta cinta--1" aria-hidden="true">Fotografía documental</p><p class="cinta cinta--2" aria-hidden="true"><span>Creación audiovisual</span><span>Diseño gráfico</span><span>Creación audiovisual</span><span>Diseño gráfico</span></p><div class="intro__sig" aria-hidden="true"></div></div></div>
 <section class="about about--c"><h2 class="sr-only">Sobre mí</h2><p class="big">Hola, soy <b>Ramón Menéndez</b> — el <b class="of">fotógrafo</b> y <b class="of">creador</b> detrás de <b translate="no">ramonvisions</b>, un <em>freelance</em> especializado en <b class="of">fotografía</b> y <b class="of">creación audiovisual</b>.</p>
 <div class="ho__2"><p class="small">43°18′ N · 5°41′ W<br>Langreo, Asturias.</p><div><p class="big">Creo narrativas visuales dinámicas e imágenes con una fuerte <b>identidad documental</b>. Lo mismo documento una <b>historia real</b> en la calle que diseño la <b>iluminación de un set</b> o monto una <b>pieza de vídeo</b>.</p><a class="btn" href="/sobre-mi">Conóceme</a></div></div></section></div>
 <section class="ef" aria-label="Estelas en Flor"><img class="ef__f" loading="lazy" src="/img/1tt1G5at7sWBYs0Eo0GmBxyoA.jpg" alt="Flores naranjas en movimiento, de la serie Estelas en Flor" width="1200" height="1600" srcset="/img/w/1tt1G5at7sWBYs0Eo0GmBxyoA-400.webp 400w, /img/w/1tt1G5at7sWBYs0Eo0GmBxyoA-640.webp 640w, /img/w/1tt1G5at7sWBYs0Eo0GmBxyoA-800.webp 800w, /img/w/1tt1G5at7sWBYs0Eo0GmBxyoA-1200.webp 1200w" sizes="110vw"><div class="ef__t"><img loading="lazy" src="/img/s1sDGtrlAfCxxPQtfJfz2K05I.png" alt="Estelas en Flor" width="1080" height="493" srcset="/img/w/s1sDGtrlAfCxxPQtfJfz2K05I-400.webp 400w, /img/w/s1sDGtrlAfCxxPQtfJfz2K05I-640.webp 640w, /img/w/s1sDGtrlAfCxxPQtfJfz2K05I-800.webp 800w, /img/w/s1sDGtrlAfCxxPQtfJfz2K05I-1080.webp 1080w" sizes="(max-width: 809px) 64vw, 620px"><span class="ef__p" aria-disabled="true">Próximamente</span></div></section>
@@ -116,4 +113,4 @@ html.js :is(.intro__card,.hero){transform:perspective(1300px) rotateX(calc(var(-
 <div class="ftr__cols"><div><span>Menú</span><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/works">Trabajos</a><a href="/mi-equipo">Mi equipo</a><a href="/contacto">Contacto</a></div><div><span>Sígueme</span><a href="https://www.instagram.com/ramonvisions/" target="_blank" rel="noopener">Instagram</a></div></div></div>
 <p class="ftr__big" aria-hidden="true">ramonvisions.</p>
 <div class="ftr__bot"><span>© 2026 Ramón Menéndez Rodríguez</span><a href="/aviso-legal">Aviso legal</a><a href="/condiciones">Condiciones</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a><a class="chip" href="#top" data-top><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Volver arriba</a></div></div></footer>
-<script src="/assets/app.js?v=bc178e0b" defer></script><script src="/assets/consentimiento.js?v=ebe03a31" data-ga="G-NBGSFMG7H8" defer></script><script src="/assets/efectos.js?v=21fa315c" defer></script><script src="/assets/portada.js?v=fe415d1e" defer></script><script src="/assets/escena.js?v=5a9787e0" defer></script></body></html>
+<script src="/assets/app.js?v=bc178e0b" defer></script><script src="/assets/consentimiento.js?v=ebe03a31" data-ga="G-NBGSFMG7H8" defer></script><script src="/assets/efectos.js?v=21fa315c" defer></script><script src="/assets/portada.js?v=40a3730b" defer></script><script src="/assets/escena.js?v=5a9787e0" defer></script></body></html>
