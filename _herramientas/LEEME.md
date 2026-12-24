@@ -107,3 +107,6 @@ Rendimiento (importante para el móvil):
 - Portada, texto de presentación y Estelas en Flor: van dentro de `.pu`, con la malla de puntos detrás (`.pu__d`, estilos en `portada.css`). La reacción al ratón y al dedo está en `efectos.js`; en táctil el lienzo es solo un cuadrado alrededor del dedo.
 - Regla del lateral (`assets/regla.css` y `assets/regla.js`): sale sola en las páginas que tengan secciones con `data-rg="Nombre"` (portada y Sobre mí), solo en ordenador y con 1280 px o más de ancho; ahí sustituye a la línea de avance de arriba. La regla entera es la página: cada nombre tiene su sitio; los que faltan esperan apilados abajo y suben letra a letra al acercarse su parte. Las cifras (18-135, como el objetivo) son solo fondo y se esconden donde hay un nombre. «Inicio» y «Contacto» se añaden solos.
 - Desplazamiento suave: `rvIr(destino)` en `efectos.js` (lo usan «Volver arriba» y la regla) y, con ratón, la rueda convertida en movimiento continuo. Con «reducir movimiento», nada de esto.
+
+Google Search Console:
+- La etiqueta `google-site-verification` de `index.html` demuestra a Google que la web es de Ramón. No quitarla: se perdería el acceso a Search Console.
