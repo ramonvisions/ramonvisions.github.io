@@ -66,7 +66,7 @@ Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
 - Categoría: cada álbum es un `<a class="ca__m">` con 1 a 3 fotos (`.a` delante, `.b` y `.c` detrás) y su palabra es el `<p class="ca__w" data-w="N">` con el mismo orden.
 - Los botones «Escríbeme» abren Contacto con la opción ya marcada: `/contacto#foto-deportiva` (el nombre de la opción en minúsculas, sin tildes y con guiones).
 - `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca. Es la página de enlaces de la bio de Instagram (no la indexa Google y no lleva Analytics).
-  Solo el logo y cinco botones. El efecto es el ojo del logo: se abre en grande, pasa a su sitio, parpadea, mira alrededor y sigue al dedo o al ratón. El logo va en dos imágenes sin el ojo (`assets/logo-ramon.webp` y `assets/logo-visi-ns.webp`) y el ojo está dibujado en SVG dentro de la página. Con «reducir movimiento» el logo se queda quieto.
+  Solo el logo y cinco botones. El efecto es el ojo del logo: se abre en grande, pasa a su sitio, parpadea, mira alrededor y sigue al dedo o al ratón. El logo va en dos imágenes sin el ojo (`assets/logo-ramon.webp` y `assets/logo-visi-ns.webp`) y el ojo está dibujado en SVG dentro de la página. Por el fondo se mueven despacio dos manchas suaves del color de acento (`.ac`). Con «reducir movimiento» todo se queda quieto.
 
 Aspecto general:
 - La web es siempre oscura (`--bg:#08090b` en `site.css`), también con el dispositivo en modo claro.
