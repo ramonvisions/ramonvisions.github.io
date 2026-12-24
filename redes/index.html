@@ -10,47 +10,65 @@
 <title>ramonvisions — Redes</title>
 <meta property="og:title" content="ramonvisions — Redes"><meta property="og:description" content="Instagram, contacto y portfolio de Ramón Menéndez, fotógrafo en Langreo."><meta property="og:type" content="website"><meta property="og:url" content="https://ramonvisions.github.io/redes/"><meta property="og:site_name" content="ramonvisions"><meta property="og:locale" content="es_ES"><meta property="og:image" content="https://ramonvisions.github.io/assets/og/inicio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ramonvisions"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box}
 html{background:#08090b}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse 90% 60% at 50% 40%,#3a3f4a 0,#22262e 42%,#101216 76%,#08090b 100%);color:#ededed;font:500 17px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
-main{width:100%;max-width:460px;padding:26px 20px 22px}
-h1{margin:0;line-height:0}.logo{width:118px;height:auto}
-.esc{position:relative;height:min(64vw,31svh,300px);min-height:150px;margin:18px 0 14px}
-.pal{position:absolute;left:0;right:0;top:0;margin:0;display:flex;justify-content:center;font:600 min(45vw,24svh,212px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.06em;color:#e4e4e4}
-.pal span{display:flex;overflow:hidden;padding:0 .06em .1em .02em}.pal b{font-weight:inherit;animation:sube 1s cubic-bezier(.16,1,.3,1) calc(.1s + var(--n)*.06s) backwards}
-.me{position:relative;display:flow-root}@media(max-width:520px){main{overflow-x:clip}}.mn{--h:min(88vw,41svh,350px);position:absolute;right:0;bottom:calc(var(--h)*-.23);height:var(--h);aspect-ratio:380/601;transform-origin:44% 110%;animation:entra 1s cubic-bezier(.16,1,.3,1) .3s backwards,br 2.3s cubic-bezier(.45,0,.55,1) 1.2s}
-.mn img{position:absolute;inset:0;width:100%;height:100%}.mn .ma{transform-origin:48% 70%;animation:ma 2.3s cubic-bezier(.45,0,.55,1) 1.2s}
-@keyframes sube{from{transform:translateY(115%)}}@keyframes entra{from{transform:translateY(60%);opacity:0}}
-@keyframes br{0%,100%{transform:none}14%,42%,70%{transform:rotate(5deg)}28%,56%,84%{transform:rotate(-5deg)}}@keyframes ma{0%,100%{transform:none}17%,45%,73%{transform:rotate(11deg)}31%,59%,87%{transform:rotate(-11deg)}}
-.sub{margin:0 0 16px;max-width:9em;font:500 21px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em}
-ul{position:relative;list-style:none;margin:0;padding:0;border-radius:18px;overflow:hidden;background:#15171b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
-li+li{border-top:1px solid rgba(255,255,255,.13)}
-li a{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:14px;min-height:60px;padding:0 20px;color:inherit;text-decoration:none;transition:background .25s,color .25s}
-.ar{width:15px;height:15px;opacity:.7;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-li:first-child a{background:#d2ff02;color:#131313}
-@media(hover:hover){li a:hover{background:#d2ff02;color:#131313}li:first-child a:hover{background:#e2ff52}li a:hover .ar{transform:translateX(4px);opacity:1}}
-li a:active{background:#d2ff02;color:#131313}li a:focus-visible{outline:2px solid #fff;outline-offset:-4px}li:first-child a:focus-visible{outline-color:#131313}
-footer{margin-top:18px;color:rgba(255,255,255,.62);font-size:13px}
+body{--li:#d2ff02;--p:18px;--m:cubic-bezier(.3,1.35,.5,1);--s:cubic-bezier(.16,1,.3,1);margin:0;overflow-x:clip;background:radial-gradient(ellipse 90% 60% at 50% 34%,#3a3f4a 0,#22262e 42%,#101216 76%,#08090b 100%) no-repeat #08090b;color:#ededed;font:500 19px/1.24 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;-webkit-font-smoothing:antialiased}
+main{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:20px var(--p) 18px;outline:0}
+h1{position:relative;z-index:4;margin:0;line-height:0}.lo{width:112px;height:auto}
+a{color:inherit;text-decoration:none}
+/* arriba: las palabras, con unas fotos que pasan por detrás y otras por delante */
+.esc{flex:1 1 0;min-height:176px;max-height:720px;margin:10px calc(var(--p)*-1) 14px;position:relative;overflow:clip;container-type:size}
+.pal{position:absolute;z-index:2;inset:0 var(--p);margin:0;display:flex;flex-direction:column;justify-content:center;font-weight:600;font-size:min(25vw,12svh);font-size:min(25.4cqw,46cqh);line-height:.86;letter-spacing:-.055em;color:#f0f0f0}
+.pal span{display:flex;overflow:hidden;padding:.02em .05em .05em 0}.pal span+span{align-self:flex-end}.pal b{font-weight:inherit;animation:sube .95s var(--s) calc(.08s + var(--n)*.04s) backwards}@keyframes sube{from{transform:translateY(112%)}}
+.fo{position:absolute;inset:0;animation:sale .9s .15s backwards}@keyframes sale{from{opacity:0}}
+.fo>div{display:flex;height:100%;width:max-content;will-change:transform;animation:pasa var(--t) linear infinite}@keyframes pasa{to{transform:translateX(-50%)}}
+.fo img{display:block;width:auto;height:var(--h);aspect-ratio:3/4;margin-right:var(--g);object-fit:cover;border-radius:10px;background:#1c1d20}
+.fo--d{z-index:1;opacity:.5;--h:52cqh;--g:20px;--t:64s}.fo--d>div{align-items:flex-start}.fo--d img:nth-child(even){margin-top:44cqh}.fo--d img:nth-child(odd){margin-top:4cqh}
+.fo--a{z-index:3;--h:42cqh;--g:max(70cqw,230px);--t:52s}.fo--a>div{margin-left:calc(var(--h)*-.72)}.fo--a>div{animation-direction:reverse}.fo--a img{box-shadow:0 16px 34px -12px rgba(0,0,0,.75)}.fo--a img:nth-child(odd){margin-top:56cqh}.fo--a img:nth-child(even){margin-top:0}
+/* el chat, como en Contacto: Ramón saluda y la respuesta es el botón */
+.ch{display:flex;flex-direction:column;gap:9px;width:100%;max-width:560px;margin:0 auto 16px}
+.bo{margin:0;display:flex;align-items:flex-end;gap:10px}.bo>span{padding:.62em .92em .7em;border-radius:20px;border-bottom-left-radius:6px;background:#f1f1ef;color:#131313;transform-origin:0 100%;animation:globo .55s var(--m) .5s backwards;text-wrap:balance}
+.bo img{flex:none;width:36px;height:36px;padding:6px;border-radius:50%;background:#131417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);animation:ojo 1.6s 1.5s 2}@keyframes ojo{0%,44%,56%,100%{transform:none}50%{transform:scaleY(.1)}}
+@keyframes globo{from{transform:scale(.3);opacity:0}}
+.tu{align-self:flex-end;display:flex;align-items:center;gap:12px;min-height:54px;padding:.62em .95em .7em 1em;border-radius:20px;border-bottom-right-radius:6px;background:var(--li);color:#131313;font-weight:600;transform-origin:100% 100%;animation:globo .55s var(--m) .85s backwards;transition:background .25s}
+.ar{flex:none;width:16px;height:16px;transition:transform .35s var(--s)}
+/* enlaces */
+ul{list-style:none;width:100%;max-width:560px;margin:0 auto;padding:0;border-radius:18px;overflow:hidden;background:rgba(20,21,24,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);animation:lista .9s var(--s) .3s backwards}@keyframes lista{from{transform:translateY(40px);opacity:0}}
+li+li{border-top:1px solid rgba(255,255,255,.12)}
+li a{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:14px;min-height:54px;padding:0 18px;font-size:21px;font-weight:600;letter-spacing:-.04em;transition:background .25s,color .25s}li .ar{opacity:.6}
+@media(hover:hover){li a:hover{background:var(--li);color:#131313}.tu:hover{background:#e2ff52}a:hover .ar{transform:translateX(4px);opacity:1}}
+li a:active{background:var(--li);color:#131313}li a:focus-visible{outline:2px solid var(--li);outline-offset:-4px}.tu:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:600px){body{--p:28px}.lo{width:140px}}
+/* pantalla ancha o móvil tumbado: palabras y fotos a la izquierda, chat y enlaces a la derecha */
+@media(min-width:640px) and (min-aspect-ratio:6/5){
+body{--p:clamp(22px,3.8vw,72px);--c:clamp(300px,31vw,540px);background:radial-gradient(ellipse 58% 70% at 36% 54%,#3a3f4a 0,#22262e 40%,#101216 74%,#08090b 100%) no-repeat #08090b}
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--c);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(20px,3vw,56px);padding:clamp(18px,3.4svh,34px) var(--p)}
+h1{position:absolute;left:var(--p);top:clamp(18px,3.4svh,34px)}.lo{width:clamp(110px,11vw,160px)}
+.esc{grid-area:1/1/-1/2;max-height:none;margin:calc(clamp(18px,3.4svh,34px)*-1) 0 calc(clamp(18px,3.4svh,34px)*-1) calc(var(--p)*-1);-webkit-mask-image:linear-gradient(to left,transparent,#000 12%);mask-image:linear-gradient(to left,transparent,#000 12%)}
+.pal{right:9cqw;font-size:min(21.6cqw,38cqh)}.fo--d{--h:44cqh}.fo--a{--h:27cqh;--g:36cqw}.fo--a img:nth-child(even){margin-top:12cqh}.fo--a img:nth-child(odd){height:34cqh;margin-top:62cqh}
+.ch{grid-area:2/2;margin-bottom:22px}ul{grid-area:3/2}}
+@media(max-height:500px) and (min-aspect-ratio:6/5){body{font-size:17px}.bo img{width:32px;height:32px}.tu{min-height:48px}.ch{margin-bottom:12px}li a{min-height:48px;font-size:18px}}
+@supports not (height:1cqh){.fo{display:none}}
+@media(min-width:1100px) and (min-height:640px){body{font-size:22px}.bo img{width:42px;height:42px}li a{min-height:66px;font-size:25px;padding:0 22px}.tu{min-height:60px}}
+@media(min-width:1700px) and (min-height:800px){body{font-size:26px}.bo img{width:48px;height:48px}li a{min-height:80px;font-size:31px;padding:0 28px;gap:20px}.tu{min-height:70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main id="main" tabindex="-1">
-  <h1><img class="logo" src="/assets/logo-blanco-720.webp" alt="ramonvisions" width="720" height="221" translate="no"></h1>
-  <div class="me"><div class="esc" aria-hidden="true"><p class="pal"><span><b style="--n:0">H</b><b style="--n:1">o</b><b style="--n:2">l</b><b style="--n:3">a</b></span></p></div>
-  <p class="sub">Fotografía y creación audiovisual</p><i class="mn"><img src="/img/3d/manga-380.webp" alt="" width="380" height="601"><img class="ma" src="/img/3d/mano-380.webp" alt="" width="380" height="601"><img src="/img/3d/puno-380.webp" alt="" width="380" height="601"></i></div>
+  <h1><img class="lo" src="/assets/logo-blanco-720.webp" alt="ramonvisions" width="720" height="221" translate="no"></h1>
+  <div class="esc" aria-hidden="true"><div class="fo fo--d"><div><img src="/img/hoja/3536Jod41ykLT4oowL6usuL6kHw.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/jn4F9ntTNGWYiebe2jw5SL1Mc5g.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/rodajes-05.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/BT1aNWkECzMky9O7zrA57AD9Fg.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/rodajes-01.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/o8m0NL2SWeorsgvi74YU7EIUg4.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/3536Jod41ykLT4oowL6usuL6kHw.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/jn4F9ntTNGWYiebe2jw5SL1Mc5g.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/rodajes-05.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/BT1aNWkECzMky9O7zrA57AD9Fg.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/rodajes-01.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/o8m0NL2SWeorsgvi74YU7EIUg4.webp" alt="" width="300" height="400" decoding="async"></div></div><p class="pal"><span><b style="--n:0">O</b><b style="--n:1">T</b><b style="--n:2">R</b><b style="--n:3">A</b></span><span><b style="--n:4">M</b><b style="--n:5">I</b><b style="--n:6">R</b><b style="--n:7">A</b><b style="--n:8">D</b><b style="--n:9">A</b></span></p><div class="fo fo--a"><div><img src="/img/hoja/ZNbeLsIyGvDU9S9cXV1neAGtOk.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/5aJ4WLTbwJl94PPN4uc5KOvmkUU.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/rodajes-03.webp" alt="" width="300" height="400" decoding="async"><img src="/img/w/qEcdehY52a5rBY7ckJnTrWN70B8-400.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/bKxe1TX2u1iqcc7sRQM5tsou8Y8.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/ZNbeLsIyGvDU9S9cXV1neAGtOk.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/5aJ4WLTbwJl94PPN4uc5KOvmkUU.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/rodajes-03.webp" alt="" width="300" height="400" decoding="async"><img src="/img/w/qEcdehY52a5rBY7ckJnTrWN70B8-400.webp" alt="" width="300" height="400" decoding="async"><img src="/img/hoja/bKxe1TX2u1iqcc7sRQM5tsou8Y8.webp" alt="" width="300" height="400" decoding="async"></div></div></div>
+  <div class="ch"><p class="bo"><img src="/assets/icono-claro.png" alt="" width="100" height="100"><span>¡Hola!<br>¿Necesitas fotos o diseño?</span></p>
+  <a class="tu" href="https://ig.me/m/ramonvisions" target="_blank" rel="noopener">Escríbeme por Instagram<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
   <ul>
-    <li><a href="https://ig.me/m/ramonvisions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Escríbeme por Instagram</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
-    <li><a href="/contacto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contacto</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
-    <li><a href="/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>Mi portfolio</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
-    <li><a href="https://www.instagram.com/ramonvisions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Instagram</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+    <li><a href="/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>Portfolio</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+    <li><a href="/contacto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contacto</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+    <li><a href="https://www.instagram.com/ramonvisions/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Instagram</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/@ramonvisions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.4 5 4.7"/></svg><span>TikTok</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
   </ul>
-  <footer>© <span translate="no">ramonvisions</span></footer>
 </main>
 </body>
 </html>

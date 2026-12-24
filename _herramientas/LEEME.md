@@ -65,7 +65,8 @@ Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
   y actualiza los contadores de Trabajos, las categorías y la portada. `--ar` en `<main>` es la proporción de las fotos.
 - Categoría: cada álbum es un `<a class="ca__m">` con 1 a 3 fotos (`.a` delante, `.b` y `.c` detrás) y su palabra es el `<p class="ca__w" data-w="N">` con el mismo orden.
 - Los botones «Escríbeme» abren Contacto con la opción ya marcada: `/contacto#foto-deportiva` (el nombre de la opción en minúsculas, sin tildes y con guiones).
-- `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca.
+- `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca. Es la página de enlaces de la bio de Instagram (no la indexa Google y no lleva Analytics).
+  Arriba, «OTRA MIRADA» con dos tiras de fotos de `img/hoja/`: `.fo--d` pasa por detrás y `.fo--a` por delante (cada tira repite sus fotos dos veces para que el bucle no salte). Debajo, el chat con el botón y la lista de enlaces.
 
 Aspecto general:
 - La web es siempre oscura (`--bg:#08090b` en `site.css`), también con el dispositivo en modo claro.
