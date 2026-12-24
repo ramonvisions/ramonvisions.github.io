@@ -1,18 +1,21 @@
-/* regla del lateral (portada y Sobre mí, en ordenador): la barra de avance es el zoom del 18-135, y los nombres de cada parte van a su altura (regla.js) */
+/* regla del lateral (portada y Sobre mí, en ordenador): el índice de la página. Los nombres que faltan esperan apilados abajo y,
+   al acercarse su parte, suben letra a letra hasta su sitio en la regla. La escala (18-135, como el objetivo) queda de fondo (regla.js) */
 .rg{display:none}
 @media(min-width:1280px) and (min-height:560px) and (hover:hover) and (pointer:fine){
 html.con-rg .rv-prog{display:none}
-.rg{display:block;position:fixed;z-index:30;right:0;top:0;bottom:0;width:54px;pointer-events:none;user-select:none;-webkit-user-select:none;font:500 12px/1 "Space Grotesk",Inter,sans-serif;color:#ededed;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.66) 45%,rgba(8,9,11,.82));animation:rgEn 1.2s .9s backwards}@keyframes rgEn{from{opacity:0}}
-.rg__c,.rg__p{position:absolute;right:0;top:0;width:100%;will-change:transform}
-.rg__c i{position:absolute;right:0;width:5px;height:1px;background:rgba(255,255,255,.36)}.rg__c i.m{width:11px;background:rgba(255,255,255,.8)}
-.rg__c b{position:absolute;right:14px;transform:translateY(-50%);font-weight:500;color:rgba(255,255,255,.68);font-variant-numeric:tabular-nums}
-.rg__c a{position:absolute;right:29px;width:24px;display:flex;align-items:center;pointer-events:auto;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 0;font-size:15px;font-weight:600;letter-spacing:-.03em;color:rgba(255,255,255,.62);white-space:nowrap;transition:color .35s}
-.rg__c a:hover,.rg__c a[aria-current]{color:#fff}.rg__c a:hover{text-decoration:underline;text-decoration-color:#d2ff02;text-decoration-thickness:2px;text-underline-offset:3px}
-.rg__c a:focus-visible{outline:2px solid #d2ff02;outline-offset:-2px;border-radius:4px}
-/* la franja de las rayas se arrastra, como el anillo del zoom */
-.rg__z{position:absolute;right:0;top:0;bottom:0;width:22px;pointer-events:auto;cursor:ns-resize;touch-action:none}
-.rg__p span{position:absolute;right:0;top:0;transform:translateY(-50%);padding:5px 4px 5px 6px;border-radius:5px 0 0 5px;background:#d2ff02;color:#131313;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
-@media(min-width:1600px){.rg{width:72px;font-size:14px}.rg__c i{width:7px}.rg__c i.m{width:15px}.rg__c b{right:19px}.rg__c a{right:41px;width:28px;font-size:18px}.rg__z{width:32px}.rg__p span{padding:6px 7px 6px 8px;border-radius:6px 0 0 6px}}
+.rg{--e:15px;display:block;position:fixed;z-index:30;right:0;top:0;bottom:0;width:54px;pointer-events:none;user-select:none;-webkit-user-select:none;font:400 11px/1 "Space Grotesk",Inter,sans-serif;color:#ededed;animation:rgEn 1.2s .9s backwards}@keyframes rgEn{from{opacity:0}}
+.rg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.6) 50%,rgba(8,9,11,.76))}
+/* sombra bajo la pila, para que se lea encima de una foto */
+.rg__s{position:absolute;right:0;bottom:0;width:116px;height:210px;transform-origin:100% 100%;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.78) 46%);-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%);transition:opacity .5s,transform .5s}
+.rg__r i{position:absolute;right:0;width:5px;height:1px;background:rgba(255,255,255,.26)}.rg__r i.m{width:9px;background:rgba(255,255,255,.4)}.rg__r i.s{width:13px;background:rgba(255,255,255,.75)}
+.rg__r b{position:absolute;right:14px;transform:translateY(-50%);font-weight:400;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums;transition:opacity .4s}.rg__r b.no{opacity:0}
+.rg__p{position:absolute;right:0;top:-1px;width:18px;height:2px;background:#d2ff02;will-change:transform}
+.rg__z{position:absolute;right:0;top:0;bottom:0;width:14px;pointer-events:auto;cursor:ns-resize;touch-action:none}
+.rg a{color:rgba(255,255,255,.66);font-weight:600;transition:color .4s}.rg a[aria-current]{color:#fff}.rg a:hover{color:#d2ff02}
+.rg a u{position:absolute;left:0;top:0;display:block;white-space:pre;text-decoration:none;pointer-events:none}
+.rg a s{position:absolute;pointer-events:auto;border-radius:4px}.rg a:focus-visible{outline:0}.rg a:focus-visible s{outline:2px solid #d2ff02;outline-offset:-1px}
+.con-rg .hero__q{right:max(var(--la),112px)}
+@media(min-width:1600px){.rg{width:72px;font-size:12px}}
 }
 @media(prefers-reduced-motion:reduce){.rg{animation:none}}
 @media print{.rg{display:none!important}}
