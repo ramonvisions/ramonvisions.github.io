@@ -2,20 +2,24 @@
    al acercarse su parte, suben letra a letra hasta su sitio en la regla. La escala (18-135, como el objetivo) queda de fondo (regla.js) */
 .rg{display:none}
 @media(min-width:1280px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+/* más margen a los dos lados, para que el contenido no quede pegado a la regla */
+:root{--pad:clamp(100px,7.4vw,118px)}
+.ftr__big{font-size:min(calc((100vw - 2*var(--pad))*.163),230px)}
 html.con-rg .rv-prog{display:none}
-.rg{--e:15px;display:block;position:fixed;z-index:30;right:0;top:0;bottom:0;width:54px;pointer-events:none;user-select:none;-webkit-user-select:none;font:400 11px/1 "Space Grotesk",Inter,sans-serif;color:#ededed;animation:rgEn 1.2s .9s backwards}@keyframes rgEn{from{opacity:0}}
-.rg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.6) 50%,rgba(8,9,11,.76))}
+.rg{--e:15px;display:block;position:fixed;z-index:30;right:0;top:0;bottom:0;width:84px;pointer-events:none;user-select:none;-webkit-user-select:none;font:400 11px/1 "Space Grotesk",Inter,sans-serif;color:#ededed;animation:rgEn 1.2s .9s backwards}@keyframes rgEn{from{opacity:0}}
+.rg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.72) 48%,rgba(8,9,11,.84))}
 /* sombra bajo la pila, para que se lea encima de una foto */
 .rg__s{position:absolute;right:0;bottom:0;width:116px;height:210px;transform-origin:100% 100%;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.78) 46%);-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%);transition:opacity .5s,transform .5s}
 .rg__r i{position:absolute;right:0;width:5px;height:1px;background:rgba(255,255,255,.26)}.rg__r i.m{width:9px;background:rgba(255,255,255,.4)}.rg__r i.s{width:13px;background:rgba(255,255,255,.75)}
-.rg__r b{position:absolute;right:14px;transform:translateY(-50%);font-weight:400;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums;transition:opacity .4s}.rg__r b.no{opacity:0}
+.rg__r b{position:absolute;right:16px;transform:translateY(-50%);font-weight:400;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums;transition:opacity .4s}.rg__r b.no{opacity:0}
 .rg__p{position:absolute;right:0;top:-1px;width:18px;height:2px;background:#d2ff02;will-change:transform}
 .rg__z{position:absolute;right:0;top:0;bottom:0;width:14px;pointer-events:auto;cursor:ns-resize;touch-action:none}
 .rg a{color:rgba(255,255,255,.66);font-weight:600;transition:color .4s}.rg a[aria-current]{color:#fff}.rg a:hover{color:#d2ff02}
 .rg a u{position:absolute;left:0;top:0;display:block;white-space:pre;text-decoration:none;pointer-events:none}
 .rg a s{position:absolute;pointer-events:auto;border-radius:4px}.rg a:focus-visible{outline:0}.rg a:focus-visible s{outline:2px solid #d2ff02;outline-offset:-1px}
-.con-rg .hero__q{right:max(var(--la),112px)}
-@media(min-width:1600px){.rg{width:72px;font-size:12px}}
+.hero__q{right:max(var(--la,0px),var(--pad),144px)}
+@media(min-aspect-ratio:1/1){.tajo{font-size:min(8vw,calc((50vw - var(--pad) - var(--W)*.3)/3.32))}}
+@media(min-width:1600px){.rg{width:104px;font-size:12px}}
 }
 @media(prefers-reduced-motion:reduce){.rg{animation:none}}
 @media print{.rg{display:none!important}}

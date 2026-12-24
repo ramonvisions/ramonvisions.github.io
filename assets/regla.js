@@ -7,7 +7,7 @@
   const nuevo = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.append(e); return e; };
   const rg = nuevo("nav", "rg"); rg.setAttribute("aria-label", "Partes de esta página");
   const sombra = nuevo("div", "rg__s", rg), rayas = nuevo("div", "rg__r", rg), marca = nuevo("div", "rg__p", rg), zona = nuevo("div", "rg__z", rg); [sombra, rayas, marca, zona].forEach((e) => e.setAttribute("aria-hidden", "true"));
-  const A = 84, B = 30, FOCAL = [18, 24, 35, 50, 70, 100, 135], R = [], NUM = [];
+  const A = 96, B = 34, FOCAL = [18, 24, 35, 50, 70, 100, 135], R = [], NUM = [];
   for (let k = 0; k <= 96; k++) R.push([nuevo("i", "", rayas), k / 96]);
   FOCAL.forEach((f) => { const y = Math.log(f / 18) / Math.log(7.5), b = nuevo("b", "", rayas); b.textContent = f; NUM.push({ b, y }); R.push([nuevo("i", "m", rayas), y], [b, y]); });
   const arriba = (e) => e.getBoundingClientRect().top + scrollY;
@@ -24,7 +24,7 @@
   function mide() {
     if (!cabe.matches) return;
     H = innerHeight; L = H - A - B; M = Math.max(1, html.scrollHeight - H);
-    const grande = innerWidth >= 1600; E = grande ? 18 : 15; X = grande ? 36 : 27; BORDE = grande ? 22 : 17; FILA = grande ? 26 : 21;
+    const grande = innerWidth >= 1600; E = grande ? 17 : 14; X = grande ? 42 : 33; BORDE = grande ? 28 : 24; FILA = grande ? 25 : 20;
     /* anchos de las letras, en em */
     cx.font = '600 100px "Space Grotesk"'; let total = 0;
     N.forEach((n) => { n.c = [...n.t].map((c, i) => (cx.measureText(n.t.slice(0, i)).width + cx.measureText(c).width / 2) / 100 - .03 * i); n.w = cx.measureText(n.t).width / 100 - .03 * n.t.length; total += n.w; });
@@ -32,7 +32,7 @@
     /* sitio de cada nombre: desde la raya de su parte hacia abajo, sin montarse ni salirse */
     let libre = 0; N.forEach((n) => { n.y = n.e ? lim((arriba(n.e) - H * .4) / M) : 0; n.s0 = n.y - H * .58 / M; n.top = libre = Math.max(A + L * n.y + (n.e ? 5 : 0), libre); libre += n.w * F + 14; });
     let tope = A + L; for (let i = N.length - 1; i >= 0; i--) { N[i].top = Math.min(N[i].top, tope - N[i].w * F); tope = N[i].top - 14; }
-    N.forEach((n, i) => { n.fila = H - 28 - (N.length - 1 - i) * FILA; n.letras.forEach((u) => { u.style.fontSize = F.toFixed(2) + "px"; }); if (n.raya) n.raya.style.top = (A + L * n.y).toFixed(1) + "px"; n.u = -1; });
+    N.forEach((n, i) => { n.fila = H - 32 - (N.length - 1 - i) * FILA; n.letras.forEach((u) => { u.style.fontSize = F.toFixed(2) + "px"; }); if (n.raya) n.raya.style.top = (A + L * n.y).toFixed(1) + "px"; n.u = -1; });
     R.forEach(([e, y]) => { e.style.top = (A + L * y).toFixed(1) + "px"; });
     NUM.forEach((k) => { const y = A + L * k.y; k.py = y; k.tapa = N.some((n) => y > n.top - 12 && y < n.top + n.w * F + 12); });
     faltan = cur = -1; pv = lim(scrollY / M); pinta(pv);
@@ -52,7 +52,7 @@
     rgW = rg.offsetWidth; marca.style.transform = `translate3d(0,${(A + L * p).toFixed(1)}px,0)`;
     let k = 0, q = 0; N.forEach((n, i) => { if (p >= n.y - .002) k = i; const u = !n.e || quieto ? 1 : lim((p - n.s0) / (n.y - n.s0)); if (u < .5) q++; pon(n, u); });
     if (k !== cur) { cur = k; N.forEach((n, i) => (i === k ? n.a.setAttribute("aria-current", "true") : n.a.removeAttribute("aria-current"))); }
-    if (q !== faltan) { faltan = q; sombra.style.opacity = q ? 1 : 0; sombra.style.transform = `scaleY(${((q * FILA + 46) / 210).toFixed(3)})`; const y0 = H - 28 - (q - .5) * FILA - 14; NUM.forEach((m) => m.b.classList.toggle("no", m.tapa || (q > 0 && m.py > y0))); }
+    if (q !== faltan) { faltan = q; sombra.style.opacity = q ? 1 : 0; sombra.style.transform = `scaleY(${((q * FILA + 46) / 210).toFixed(3)})`; const y0 = H - 32 - (q - .5) * FILA - 14; NUM.forEach((m) => m.b.classList.toggle("no", m.tapa || (q > 0 && m.py > y0))); }
   }
   /* sigue al scroll con un poco de inercia */
   let antes = 0;

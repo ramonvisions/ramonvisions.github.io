@@ -55,7 +55,8 @@
     vw = pin.clientWidth; vh = pin.clientHeight; pad = vw - pie.offsetLeft - pie.offsetWidth; const [o, m] = ps.map((p) => p.w);
     if (ancha.matches) {
       W = Math.max(Math.min(.66 * vw, 1.1 * vh), .92 * vh); caja = CAJA; fin = .36; media = .46 * vh * caja;
-      fi = Math.min(.08 * vw, (.48 * vw - W * .3) / 3.6); fh = Math.min((vw / 2 - media - .035 * vh - pad) / m, fi * 1.2); ff = .255 * vh;
+      const lado = vw - document.querySelector(".hdr__cta").getBoundingClientRect().right; /* margen del contenido: «MIRADA» acaba ahí */
+      fi = Math.min(.08 * vw, (.48 * vw - W * .3) / 3.6, (vw / 2 - lado - W * .3) / m); fh = Math.min((vw / 2 - media - .035 * vh - lado) / m, fi * 1.2); ff = .255 * vh;
       [c1, c2].forEach((c) => { c.style.fontSize = ff.toFixed(1) + "px"; }); w2 = c2.scrollWidth;
     } else {
       const g = vw >= 600; caja = .6; fin = .44; fi = g ? Math.min(.146 * vw, .17 * vh) : .146 * vw; const y = Math.min(g ? 120 : .114 * vh, .184 * vh - BASE * fi); ff = Math.min((vw - 2 * pad) / (m - .05), .22 * vh);
