@@ -49,7 +49,7 @@ Trabajos (`/works/`):
 - El número de fotos (`data-cuenta`) lo pone `build.py` contando las del álbum.
 
 Sobre mí:
-- Arriba, tres tiras de contactos (`.hj__t`), cada una enlaza a su álbum. Las fotos son miniaturas de 300×400 en `img/hoja/`; la marcada lleva `class=ok` y su `<svg>`.
+- Arriba, tres fotos de Ramón (`.ft`: `ramon-calle`, `ramon-visor` y `ramon-rodaje`): una abierta y dos en franja. Se turnan solas; se abre la que se señala, y al tocar una o deslizar se queda fija. `--k` es la parte de la foto que se ve en la franja (para que salga la cara).
 - El retrato de Ramón no se usa en esta página a propósito.
 
 Mi equipo (resto de la página, sin el 3D):
