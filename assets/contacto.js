@@ -17,7 +17,7 @@
     pal.querySelectorAll("span").forEach((s) => s.classList.toggle("on", s.dataset.p === palabra));
     const c = r && capa(r); Object.values(cosa).forEach((x) => x.classList.remove("on"));
     Object.values(capas).forEach((x) => { x.a.classList.toggle("on", x === c); x.p.classList.toggle("on", x === c); });
-    chat.classList.toggle("no", palabra !== "Hola"); charla(palabra === "Hola");
+    chat.classList.toggle("no", palabra !== "Hola" && palabra !== "Gracias"); chat.classList.toggle("gr", palabra === "Gracias"); charla(palabra === "Hola");
   };
   /* el chat: quien busca un servicio (tú, derecha) pregunta y Ramón (yo, izquierda) contesta. Tres conversaciones, una detrás de otra */
   const DEP = "a2wOhOc6RPDz1ayjRJpuqkkRV4", CON = "4VQ9weTyOGZoA6oK48LG5vX8Ck", DIS = "qEcdehY52a5rBY7ckJnTrWN70B8";
@@ -48,7 +48,7 @@
     const F = parseFloat(getComputedStyle(chat).fontSize); e.classList.add("escribe"); d.innerHTML = '<span class="pts"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span>';
     d.style.width = 3.72 * F + "px"; d.style.height = 2.62 * F + "px";
     mueve(() => lista.append(e)); sale(e); await espera(foto ? 900 : 700 + Math.min(900, que.length * 14), t);
-    if (foto) await Promise.race([dentro.decode().catch(() => {}), espera(1500, t)]);
+    if (foto) await Promise.race([dentro.decode().catch(() => {}), espera(1500, t)]); if (t !== turno) throw 0;
     /* …y los puntos se estiran hasta ser el mensaje */
     const w0 = d.offsetWidth, h0 = d.offsetHeight; e.classList.remove("escribe"); e.classList.toggle("fo", !!foto);
     mueve(() => { d.style.width = d.style.height = ""; d.textContent = ""; d.append(dentro); if (!foto) cine(dentro); }, e);
@@ -63,7 +63,7 @@
       for (;; n = (n + 1) % CHATS.length) {
         for (const m of CHATS[n]) { await manda(m, t); await espera(m[2] ? 650 : 900 + m[1].length * (m[0] === "tu" ? 14 : 30), t); }
         await espera(2200, t);
-        await Promise.all([...lista.children].map((e, i) => e.animate({ transform: ["none", "translateY(-46px)"], opacity: [1, 0] }, { duration: 420, delay: i * 45, easing: "cubic-bezier(.6,0,.9,.4)", fill: "forwards" }).finished));
+        await Promise.all([...lista.children].map((e, i) => e.animate({ transform: ["none", "translateY(-46px)"], opacity: [1, 0] }, { duration: 420, delay: i * 45, easing: "cubic-bezier(.6,0,.9,.4)", fill: "forwards" }).finished)); if (t !== turno) return;
         lista.textContent = ""; await espera(500, t);
       }
     } catch {}
@@ -72,7 +72,7 @@
   /* mientras se rellena el formulario, el chat espera */
   form.addEventListener("focusin", (e) => { escribe = e.target.matches("textarea,input:not([type=radio],[type=checkbox])"); }); form.addEventListener("focusout", () => { escribe = false; });
   new IntersectionObserver(([e]) => { visto = e.isIntersecting; }).observe(chat);
-  /* objetos que solo se cargan si hacen falta: el pulgar de «Gracias» y la cámara de «Otra cosa» */
+  /* la cámara de «Otra cosa», que solo se carga si hace falta */
   const saca = (cl, src) => { chat.classList.add("no"); let x = cosa[cl]; if (!x) { x = cosa[cl] = new Image(); x.className = cl; x.alt = ""; x.src = src; esc.append(x); void x.offsetWidth; } x.classList.add("on"); };
   const elige = () => {
     const i = radios.findIndex((r) => r.checked), r = radios[i];
@@ -83,9 +83,13 @@
   };
   op.addEventListener("change", elige);
   op.addEventListener("pointerover", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r) capa(r); });
-  /* al enviarse (app.js), la escena da las gracias */
+  /* al enviarse (app.js), la escena da las gracias y el chat se cierra con el mensaje de verdad y la respuesta */
+  let suyo = {}; form.addEventListener("submit", () => { suyo = { n: form.nombre.value.trim().split(/\s+/)[0], m: msg.value.trim().replace(/\s+/g, " ") }; }, true);
   form.addEventListener("rv:enviado", () => {
-    elige(); pon("Gracias"); saca("ct__ok", "/img/3d/bien-841.webp");
+    elige(); esc.classList.remove("charla"); pon("Gracias"); const t = ++turno, corto = (x, k) => x.length > k ? x.slice(0, k).replace(/\s+\S*$/, "") + "…" : x, { n = "", m = "" } = suyo;
+    const fin = [["tu", corto(m, 80) || "¡Hola! Busco fotógrafo."], ["yo", `¡Recibido${n && n.length < 16 ? ", " + n : ""}! Te contesto por correo en cuanto pueda.`]]; lista.classList.add("vivo"); lista.textContent = "";
+    if (quieto) return fin.forEach(([de, x]) => { const e = globo(de), p = document.createElement("p"); p.textContent = x; e.lastChild.append(p); lista.append(e); cine(p); });
+    sigue = true; escribe = false; espera(850, t).then(() => manda(fin[0], t)).then(() => espera(1000, t)).then(() => manda(fin[1], t)).catch(() => {});
   });
   /* los álbumes enlazan con la opción ya elegida: /contacto#foto-deportiva */
   const nombre = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-"), pide = nombre(decodeURIComponent(location.hash.slice(1)));
