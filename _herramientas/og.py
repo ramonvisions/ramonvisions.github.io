@@ -14,7 +14,7 @@ P = {
     "sobre-mi": ("Ramón", "Fotógrafo en Langreo, Asturias", ["8MU43L3hVoSPl9hfiPu9yuovL7Y", "7oP2cOtoWBjtFlo4AUkEf0ssDU", "rodajes/01"]),
     "works": ("Trabajos", "Fotografía, diseño gráfico y vídeo", TRIO),
     "mi-equipo": ("Mi equipo", "Sony A6700, 18-135 y 70-200 mm", "/img/a6700-18-135.webp"),
-    "contacto": ("Hola", "¿Necesitas fotos, vídeo o diseño? Escríbeme", "mano"),
+    "contacto": ("Hola", "¿Necesitas fotos, vídeo o diseño? Escríbeme", "chat"),
     "fotografia-deportiva": ("Deportiva", "Fotografía deportiva en Asturias", []),
     "fotografia-de-eventos": ("Eventos", "Fotografía de eventos en Asturias", []),
     "diseno-grafico": ("Diseño", "Pósters, carteles y diseño para redes", []),
@@ -54,8 +54,9 @@ def fotos(slug):
 
 def html(slug, w, t, f):
     f = f or fotos(slug)
-    if f == "mano":
-        am, img = "", '<div class="m">' + "".join(f'<img src="/img/3d/{n}-779.webp">' for n in ("manga", "mano", "puno")) + "</div><style>.m{position:absolute;left:50%;top:196px;height:640px;aspect-ratio:380/601;transform:translateX(-14%) rotate(6deg)}.m img{position:absolute;inset:0;width:100%;height:100%}</style>"
+    if f == "chat":
+        am, img = "", """<div class="m"><p class="tu">Busco fotógrafo para un partido.</p><p>¡Hola! ¿Qué deporte es y dónde se juega?</p></div><style>.w{color:rgba(228,228,228,.2)}.m{position:absolute;left:50%;top:236px;width:860px;margin-left:-430px;display:flex;flex-direction:column;gap:20px}
+.m p{align-self:flex-start;padding:24px 34px 27px;border-radius:40px 40px 40px 11px;background:#f1f1ef;color:#131313;font:500 41px/1.2 SG;letter-spacing:-.03em}.m .tu{align-self:flex-end;border-radius:40px 40px 11px 40px;background:#d2ff02}</style>"""
     elif isinstance(f, str):
         am, img = "", f'<img src="{f}" style="position:absolute;left:50%;top:248px;width:560px;transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))">'
     else:
@@ -72,7 +73,7 @@ def html(slug, w, t, f):
 # la palabra se ajusta a 1080 px de ancho (250 px de alto como mucho) y se apoya en la foto; con g, j, p, q o y queda por encima
 JS = """async()=>{await document.fonts.load('600 100px SG');await document.fonts.load('500 27px IN');await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
 const w=document.querySelector('.w'),r=document.createRange();r.selectNodeContents(w);const a=r.getBoundingClientRect().width/100,t=w.textContent,ba=/[gjpqy]/.test(t),alto=ba?200:226,fs=Math.min(1080/a,alto/(ba?.93:.72));w.style.fontSize=fs+'px';
-const y=document.querySelector('.f')?236:document.querySelector('.m')?300:270;const base=ba?y-.2*fs:y+.07*fs;w.style.top=(base-.846*fs)+'px';return [t,Math.round(fs),Math.round(base-.71*fs)]}"""
+const y=document.querySelector('.f')?236:document.querySelector('.m')?330:270;const base=ba?y-.2*fs:y+.07*fs;w.style.top=(base-.846*fs)+'px';return [t,Math.round(fs),Math.round(base-.71*fs)]}"""
 
 if __name__ == "__main__":
     class H(http.server.SimpleHTTPRequestHandler):
