@@ -50,7 +50,6 @@ Trabajos (`/works/`):
 
 Sobre mí:
 - Arriba, tres fotos de Ramón (`.ft`: `ramon-calle`, `ramon-visor` y `ramon-rodaje`): una abierta y dos en franja. Se turnan solas; se abre la que se señala, y al tocar una o deslizar se queda fija. `--k` es la parte de la foto que se ve en la franja (para que salga la cara).
-- El retrato de Ramón no se usa en esta página a propósito.
 
 Mi equipo (resto de la página, sin el 3D):
 - `assets/mi-equipo.css` y `assets/mi-equipo.js`: portada y anillo de focales. Las fotos del anillo están en `data-fotos` de la sección `.fo`:
