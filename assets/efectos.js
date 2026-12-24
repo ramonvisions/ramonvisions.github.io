@@ -52,18 +52,38 @@
   salida();
   root.classList.add("rv-ready");
 
-  /* ---- volver arriba con curva suave ---- */
-  $$("[data-top]").forEach((b) => b.addEventListener("click", (e) => {
-    e.preventDefault();
-    const start = scrollY; if (!start) return;
-    if (reduce) return scrollTo(0, 0);
-    const dur = Math.min(1400, 500 + start * .12), t0 = performance.now(); let stop = false;
-    const cancel = () => { stop = true; };
-    addEventListener("wheel", cancel, { once: true, passive: true }); addEventListener("touchstart", cancel, { once: true, passive: true });
-    root.style.scrollBehavior = "auto";
-    const step = (t) => { if (stop) { root.style.scrollBehavior = ""; return; } const k = clamp((t - t0) / dur), ease = 1 - Math.pow(1 - k, 3); scrollTo(0, start * (1 - ease)); if (k < 1) requestAnimationFrame(step); else root.style.scrollBehavior = ""; };
-    requestAnimationFrame(step);
-  }));
+  /* ---- desplazamiento suave ----
+     rvIr(destino): va a un punto o a un elemento arrancando y frenando despacio; cuanto más lejos, más tarda. Lo usan «Volver arriba» y la regla.
+     Rueda del ratón: cada muesca se convierte en un movimiento continuo. El panel táctil ya va suave de por sí y no se toca. */
+  let viaje = 0, rueda = 0, yy = 0, puesto = 0, ta = 0;
+  const tope = () => root.scrollHeight - innerHeight, salta = (y) => scrollTo({ top: y, behavior: "instant" });
+  const paraViaje = () => { if (viaje) { cancelAnimationFrame(viaje); viaje = 0; } };
+  window.rvIr = (d) => {
+    const fin = () => Math.max(0, Math.min(tope(), typeof d === "number" ? d : d.getBoundingClientRect().top + scrollY)), a = scrollY, b = fin(), l = Math.abs(b - a);
+    paraViaje(); rueda = 0; if (l < 2) return; if (reduce) return salta(b);
+    const dur = Math.min(3300, 1000 + l * .3); let t0 = 0;
+    const da = (t) => { t0 = t0 || t; const k = Math.min(1, (t - t0) / dur), e = .5 - Math.cos(Math.PI * k) / 2; salta(k < 1 ? a + (b - a) * e : fin()); viaje = k < 1 ? requestAnimationFrame(da) : 0; };
+    viaje = requestAnimationFrame(da);
+  };
+  ["touchstart", "keydown", "pointerdown"].forEach((t) => addEventListener(t, paraViaje, { passive: true }));
+  $$("[data-top]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); window.rvIr(0); }));
+  if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    const gira = (t) => {
+      if (!rueda) { ta = 0; return; } const d = Math.min(50, t - ta || 16); ta = t;
+      if (Math.abs(scrollY - puesto) > 3) { rueda = 0; ta = 0; return; } /* otra cosa ha movido la página: se deja estar */
+      yy += (meta - yy) * (1 - Math.exp(-d / 115)); if (Math.abs(meta - yy) < .5) { yy = meta; rueda = 0; }
+      salta(yy); puesto = scrollY; if (rueda) requestAnimationFrame(gira); else ta = 0;
+    };
+    let meta = 0;
+    addEventListener("wheel", (e) => {
+      paraViaje(); if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const muesca = e.deltaMode === 1 || (e.wheelDeltaY && Math.abs(e.wheelDeltaY) >= 120 && e.wheelDeltaY % 120 === 0); if (!muesca) { rueda = 0; return; }
+      if (getComputedStyle(root).overflowY === "hidden" || getComputedStyle(document.body).overflowY === "hidden") return;
+      for (let n = e.target; n && n !== document.body && n !== root; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return; /* un panel con su propio scroll */
+      e.preventDefault(); if (!rueda) { yy = meta = puesto = scrollY; }
+      meta = Math.max(0, Math.min(tope(), meta + (e.deltaMode === 1 ? e.deltaY * 36 : e.deltaY))); if (!rueda) { rueda = 1; ta = 0; requestAnimationFrame(gira); }
+    }, { passive: false });
+  }
 
   /* ---- firma que se dibuja ---- */
   const TR = ["M0 940Q34 849 52 807.5Q70 766 117 672.5Q164 579 186.5 541.5Q209 504 234.5 466.5Q260 429 317 353.5Q374 278 403 242Q432 206 460 175.5Q488 145 537 100Q586 55 618.5 29.5Q651 4 659 2Q667 0 670 3Q673 6 671.5 15.5Q670 25 650.5 67Q631 109 615.5 136Q600 163 515.5 290Q431 417 380 501Q329 585 327.5 591.5Q326 598 337 590Q348 582 362 569.5Q376 557 470.5 453Q565 349 604 313.5Q643 278 640 286.5Q637 295 627.5 309.5Q618 324 578 377Q538 430 526.5 448Q515 466 497.5 499Q480 532 483.5 533Q487 534 497.5 527.5Q508 521 521 510.5Q534 500 625.5 410Q717 320 697.5 332.5Q678 345 585.5 425Q493 505 466.5 530Q440 555 427.5 571Q415 587 404 603Q393 619 377.5 650Q362 681 357.5 692.5Q353 704 353 711.5Q353 719 356 723.5Q359 728 365 731Q371 734 381 732.5Q391 731 407 721Q423 711 444 694.5Q465 678 492 653Q519 628 579 564Q639 500 728 400Q817 300 873.5 234.5Q930 169 935 161Q940 153 932.5 156Q925 159 881.5 193Q838 227 742.5 324.5Q647 422 580 501.5Q513 581 457.5 658Q402 735 382.5 767Q363 799 340.5 844.5Q318 890 318 897.5Q318 905 324 904Q330 903 345 894.5Q360 886 380 868Q400 850 560.5 675Q721 500 780.5 440.5Q840 381 861 361Q882 341 900 329Q918 317 904 339.5Q890 362 804.5 471Q719 580 668 651Q617 722 608.5 737Q600 752 608.5 745L617 738", "M784 597Q722 750 761 674Q800 598 812.5 580Q825 562 826 566Q827 570 824 580Q821 590 802.5 633.5Q784 677 790 671Q796 665 822.5 627.5Q849 590 847.5 596.5Q846 603 819.5 657Q793 711 795.5 712Q798 713 806.5 703.5L815 694", "M856 622Q897 568 899 566.5Q901 565 897.5 579.5Q894 594 881 621.5Q868 649 841.5 689Q815 729 822.5 710.5Q830 692 839 677.5Q848 663 882 621.5Q916 580 925 570.5Q934 561 944 554Q954 547 956 552Q958 557 954 570Q950 583 932 628Q914 673 911 683.5Q908 694 908.5 703.5Q909 713 911.5 715Q914 717 921.5 715Q929 713 964.5 694L1000 675"];

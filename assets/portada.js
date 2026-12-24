@@ -38,7 +38,7 @@
 /* ---- entrada: al bajar, la foto se mete en la caja; «OTRA MIRADA» se queda a los lados, crece y cruza por detrás con el resto de textos; al final se firma ---- */
 (() => {
   const intro = document.querySelector(".intro"), pin = intro && intro.querySelector(".intro__pin"); if (!pin || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const pie = pin.querySelector(".hero__q"), taj = pin.querySelector(".tajo"), sig = pin.querySelector(".intro__sig"), [c1, c2] = pin.querySelectorAll(".cinta");
+  const marca = document.querySelector(".hdr a"), taj = pin.querySelector(".tajo"), sig = pin.querySelector(".intro__sig"), [c1, c2] = pin.querySelectorAll(".cinta");
   const raton = matchMedia("(hover:hover) and (pointer:fine)").matches, ancha = matchMedia("(min-aspect-ratio:23/20)");
   const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mez = (a, b, p) => a + (b - a) * p, suave = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2, blando = (p) => p * p * (3 - 2 * p);
   const pon = (el, k, v) => { const c = el._v || (el._v = {}); if (c[k] === v) return; c[k] = v; k[0] === "-" ? el.style.setProperty(k, v) : (el.style[k] = v); };
@@ -52,11 +52,10 @@
   const ALTA = .146, BASE = .846, CAJA = .56;
   let vw = 0, vh = 0, pad = 0, W = 0, fi = 0, fh = 0, ff = 0, caja = CAJA, media = 0, y0 = 0, tramo = 1, w2 = 0, libre = .3, fin = .36, A = [], Z = [];
   const mide = () => {
-    vw = pin.clientWidth; vh = pin.clientHeight; pad = vw - pie.offsetLeft - pie.offsetWidth; const [o, m] = ps.map((p) => p.w);
+    vw = pin.clientWidth; vh = pin.clientHeight; pad = marca.getBoundingClientRect().left; /* margen del contenido */ const [o, m] = ps.map((p) => p.w);
     if (ancha.matches) {
       W = Math.max(Math.min(.66 * vw, 1.1 * vh), .92 * vh); caja = CAJA; fin = .36; media = .46 * vh * caja;
-      const lado = vw - document.querySelector(".hdr__cta").getBoundingClientRect().right; /* margen del contenido: «MIRADA» acaba ahí */
-      fi = Math.min(.08 * vw, (.48 * vw - W * .3) / 3.6, (vw / 2 - lado - W * .3) / m); fh = Math.min((vw / 2 - media - .035 * vh - lado) / m, fi * 1.2); ff = .255 * vh;
+      fi = Math.min(.08 * vw, (.48 * vw - W * .3) / 3.6, (vw / 2 - pad - W * .3) / m); fh = Math.min((vw / 2 - media - .035 * vh - pad) / m, fi * 1.2); ff = .255 * vh;
       [c1, c2].forEach((c) => { c.style.fontSize = ff.toFixed(1) + "px"; }); w2 = c2.scrollWidth;
     } else {
       const g = vw >= 600; caja = .6; fin = .44; fi = g ? Math.min(.146 * vw, .17 * vh) : .146 * vw; const y = Math.min(g ? 120 : .114 * vh, .184 * vh - BASE * fi); ff = Math.min((vw - 2 * pad) / (m - .05), .22 * vh);

@@ -13,7 +13,7 @@
   const arriba = (e) => e.getBoundingClientRect().top + scrollY;
   const N = [["Inicio", null], ...partes.map((e) => [e.dataset.rg, e]), ["Contacto", document.querySelector(".ftr")]].filter(([, e], i) => !i || e).map(([t, e], i) => {
     const a = nuevo("a", "", rg); a.setAttribute("aria-label", t); if (e && !e.id) e.id = t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\W+/g, "-"); a.href = "#" + (e ? e.id : "top");
-    a.addEventListener("click", (ev) => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); scrollTo({ top: e ? Math.min(M, arriba(e)) : 0, behavior: quieto ? "instant" : "smooth" }); if (ev.detail === 0) { const d = e || document.getElementById("main"); d.tabIndex = -1; d.style.outline = "0"; d.focus({ preventScroll: true }); } });
+    a.addEventListener("click", (ev) => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); window.rvIr(e || 0); if (ev.detail === 0) { const d = e || document.getElementById("main"); d.tabIndex = -1; d.style.outline = "0"; d.focus({ preventScroll: true }); } });
     const toca = nuevo("s", "", a), letras = [...t].map((c) => { const u = nuevo("u", "", a); u.textContent = c; u.setAttribute("aria-hidden", "true"); return u; });
     return { t, a, e, toca, letras, raya: i ? nuevo("i", "s", rayas) : null, y: 0, u: -1 };
   });

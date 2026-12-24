@@ -17,7 +17,6 @@ html.con-rg .rv-prog{display:none}
 .rg a{color:rgba(255,255,255,.66);font-weight:600;transition:color .4s}.rg a[aria-current]{color:#fff}.rg a:hover{color:#d2ff02}
 .rg a u{position:absolute;left:0;top:0;display:block;white-space:pre;text-decoration:none;pointer-events:none}
 .rg a s{position:absolute;pointer-events:auto;border-radius:4px}.rg a:focus-visible{outline:0}.rg a:focus-visible s{outline:2px solid #d2ff02;outline-offset:-1px}
-.hero__q{right:max(var(--la,0px),var(--pad),144px)}
 @media(min-aspect-ratio:1/1){.tajo{font-size:min(8vw,calc((50vw - var(--pad) - var(--W)*.3)/3.32))}}
 @media(min-width:1600px){.rg{width:104px;font-size:12px}}
 }
