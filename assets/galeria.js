@@ -33,19 +33,17 @@
   v.className = (F ? "con-ficha" : "") + (hayP ? " con-par" : "");
   const inst = (k, n, svg) => `<div class="in in-${k}"><div class="in__d" aria-hidden="true">${svg}</div><dt>${n}</dt><dd data-v="${k}"></dd></div>`;
   v.innerHTML = `<div class="v-amb" aria-hidden="true"></div>
-<div class="v-top"><p class="v-alb"><b></b><span class="ct" role="status"></span></p><div class="v-acc">${F ? `<button class="fx" aria-pressed="true" aria-label="Mostrar la ficha de la foto" title="Ficha (F)">${flecha("M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4")}</button>` : ""}<a class="dl" download aria-label="Descargar foto" title="Descargar foto" href="#">${flecha("M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14")}</a><button class="x" aria-label="Cerrar" title="Cerrar (Esc)">${flecha("M6 6l12 12M18 6L6 18")}</button></div></div>
+<div class="v-top"><p class="v-alb"><b></b><span class="ct" role="status"></span></p><div class="v-acc">${F ? `<button class="fx" aria-pressed="true" aria-label="Mostrar la ficha de la foto" title="Ficha (F)">${flecha("M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4")}</button>` : ""}<button class="x" aria-label="Cerrar" title="Cerrar (Esc)">${flecha("M6 6l12 12M18 6L6 18")}</button></div></div>
 <div class="v-cu"><div class="v-esc"></div>${F ? `<div class="v-izq"><p class="v-num" aria-hidden="true"><span class="v-dg"></span><i></i></p>
 ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h2><dl>${inst("f", "Apertura", '<svg viewBox="-50 -50 100 100"><circle r="44" class="l0"/><path class="hj"/><path class="ab"/></svg>')}${inst("s", "Obturación", '<svg viewBox="0 0 100 100"><path class="l0" d="M6 78h88M6 72v12M94 72v12"/><rect class="es" y="25" height="36" rx="18"/><circle class="bo" cy="43" r="18"/></svg>')}${inst("iso", "ISO", `<svg viewBox="0 0 100 100">${Array.from({ length: 81 }, (_, i) => `<circle cx="${10 + (i % 9) * 10}" cy="${10 + Math.floor(i / 9) * 10}" r="2.6"/>`).join("")}</svg>`)}${inst("mm", "Focal", '<svg viewBox="0 0 100 100"><path class="l0" d="M88 8v84"/><path class="an"/><circle cx="12" cy="50" r="4" class="pt"/></svg>')}</dl></section>` : ""}</div>
 <div class="v-der"><section class="fi fi-map" aria-label="Lugar"><div class="mp" data-z="0"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" role="img"></svg><button class="mp__b" type="button"></button></div><div class="fi__t"><h2></h2><p></p><p class="co"></p></div></section>
 <section class="fi fi-eq" aria-label="Equipo y edición">${F.camara ? `<img class="eq3" src="/img/a6700-18-135.webp" width="746" height="398" loading="lazy" alt="">` : ""}<dl>${F.camara ? `<div><dt>Cámara</dt><dd>${F.camara}</dd></div><div><dt>Objetivo</dt><dd>${F.objetivo}</dd></div>` : ""}<div><dt>Edición</dt><dd class="ed">${F.edicion.map((e) => `<span>${e}</span>`).join("")}</dd></div></dl></section></div>` : ""}</div>
 <div class="v-tira"><button class="p" aria-label="Foto anterior">${flecha("M14.5 5L8 12l6.5 7")}</button><div class="v-mi"></div><button class="n" aria-label="Foto siguiente">${flecha("M9.5 5L16 12l-6.5 7")}</button></div>
-<div class="hint" aria-hidden="true"><span class="hint__a">‹</span> Desliza para pasar de foto <span class="hint__a">›</span></div>
-<div class="thx" role="status" aria-live="polite">¡Gracias por descargarla! Si la subes, etiquétame en <a href="https://www.instagram.com/ramonvisions/" target="_blank" rel="noopener">@ramonvisions</a> 🧡</div>`;
+<div class="hint" aria-hidden="true"><span class="hint__a">‹</span> Desliza para pasar de foto <span class="hint__a">›</span></div>`;
   document.body.appendChild(v); v.inert = true; if (fotos.length < 2) v.classList.add("una");
   $(".v-alb b", v).textContent = titulo;
-  const esc = $(".v-esc", v), ct = $(".ct", v), dl = $(".dl", v), hint = $(".hint", v), thx = $(".thx", v), tira = $(".v-mi", v), amb = $(".v-amb", v), cu = $(".v-cu", v);
-  let cur = 0, open = false, hT, tT, prev = null, capa = null;
-  const slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "foto";
+  const esc = $(".v-esc", v), ct = $(".ct", v), hint = $(".hint", v), tira = $(".v-mi", v), amb = $(".v-amb", v), cu = $(".v-cu", v);
+  let cur = 0, open = false, hT, prev = null, capa = null;
 
   /* tamaños disponibles de cada foto */
   const INFO = fotos.map((f) => {
@@ -120,8 +118,6 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
   const pon = (i, dir = 0, desde = null) => {
     cur = (i + fotos.length) % fotos.length; const n = fotos.length, vieja = capa, a = nueva(cur); capa = a;
     ct.textContent = `${cur + 1} / ${n}`;
-    const orig = INFO[cur].im.src;
-    dl.href = orig; dl.setAttribute("download", `ramonvisions-${slug}-${String(cur + 1).padStart(2, "0")}.${(orig.match(/\.(jpe?g|png|webp)(\?|$)/i) || [, "jpg"])[1].toLowerCase()}`);
     $$(".ph", esc).forEach((x) => { if (x !== vieja) x.remove(); }); esc.append(a);
     const dx = parseFloat(vieja?.dataset.dx) || 0, W = esc.clientWidth;
     if (reduce || !vieja) vieja?.remove();
@@ -157,7 +153,7 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
     if (!visto && !fine && fotos.length > 1) { clearTimeout(hT); hT = setTimeout(() => { if (!open) return; hint.classList.add("on"); hT = setTimeout(() => hint.classList.remove("on"), 3200); }, 900); }
   };
   const cerrar = () => {
-    if (!open) return; open = false; if (puse) { puse = false; vuelvo = true; history.back(); } v.inert = true; v.classList.remove("on"); root.style.overflow = ""; hint.classList.remove("on"); thx.classList.remove("on"); clearTimeout(hT); clearTimeout(tT);
+    if (!open) return; open = false; if (puse) { puse = false; vuelvo = true; history.back(); } v.inert = true; v.classList.remove("on"); root.style.overflow = ""; hint.classList.remove("on"); clearTimeout(hT);
     const im = $("img", fotos[cur]), r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) fotos[cur].scrollIntoView({ block: "center", behavior: "instant" });
     (prev && fotos.some((f) => f.contains(prev)) ? im : prev)?.focus?.({ preventScroll: true });
   };
@@ -166,7 +162,6 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
     if (anim && !reduce) { const q = capa.getBoundingClientRect(); capa.animate([{ transform: `translate(${r.left + r.width / 2 - q.left - q.width / 2}px,${r.top + r.height / 2 - q.top - q.height / 2}px) scale(${r.width / q.width})` }, { transform: "none" }], { duration: 620, easing: CURVA }); } };
   new ResizeObserver(() => ajusta(false)).observe(esc);
   $(".x", v).onclick = cerrar; $(".p", v).onclick = () => ir(-1); $(".n", v).onclick = () => ir(1); if ($(".fx", v)) $(".fx", v).onclick = ficha;
-  dl.addEventListener("click", () => { clearTimeout(tT); tT = setTimeout(() => { thx.classList.add("on"); tT = setTimeout(() => thx.classList.remove("on"), 7000); }, 600); });
   addEventListener("keydown", (e) => { if (!open) return;
     if (e.key === "Tab") { const fs = $$("button:not([tabindex='-1']), a[href]", v).filter((x) => x.offsetParent !== null && !x.closest("[inert]")); if (!fs.length) return; const a = fs[0], z = fs[fs.length - 1];
       if (!v.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }

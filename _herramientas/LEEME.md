@@ -102,3 +102,4 @@ Rendimiento (importante para el móvil):
 - **Visor**: abre una entrada en el historial, así «atrás» cierra la foto.
 - **Aviso de cookies**: sale al bajar o a los 6 segundos.
 - El lima queda para lo que se pulsa y para etiquetas de texto; nada de pastillas lima que no sean botones.
+- **Visor sin descarga**: quitado el botón de descargar fotos (24-12-2026), porque el permiso de quienes salen es solo verbal. Condiciones y Cookies ya no hablan de descargar fotos.
