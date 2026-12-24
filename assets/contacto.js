@@ -37,7 +37,8 @@
   };
   const globo = (de) => { const e = document.createElement("div"); e.className = `bo ${de}`; e.innerHTML = `${de === "yo" ? '<img class="ch__o" src="/assets/icono-claro.png" alt="" width="100" height="100">' : ""}<div></div>`; return e; };
   /* el globo se ciñe al texto: sin hueco a la derecha cuando ocupa varias líneas */
-  const cine = (p) => { const g = document.createRange(); g.selectNodeContents(p); const w = Math.max(...[...g.getClientRects()].map((q) => q.right)) - p.getBoundingClientRect().left; p.style.width = Math.ceil(w + parseFloat(getComputedStyle(p).paddingRight)) + 1 + "px"; };
+  const cine = (p) => { p.style.width = p.style.maxWidth = ""; const g = document.createRange(); g.selectNodeContents(p); const w = Math.max(...[...g.getClientRects()].map((q) => q.right)) - p.getBoundingClientRect().left; p.style.width = Math.ceil(w + parseFloat(getComputedStyle(p).paddingRight)) + 1 + "px"; p.style.maxWidth = "none"; };
+  addEventListener("resize", () => lista.classList.contains("vivo") && lista.querySelectorAll("p").forEach(cine));
   const sale = (e) => { const d = e.lastChild; d.animate({ transform: ["scale(.3)", "none"], opacity: [0, 1, 1] }, { duration: 560, easing: MUELLE }); };
   const manda = async ([de, que, foto], t) => {
     const e = globo(de), d = e.lastChild; let dentro;
