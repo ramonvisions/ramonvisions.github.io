@@ -67,6 +67,7 @@
 
   /* ---- firma que se dibuja ---- */
   const TR = ["M0 940Q34 849 52 807.5Q70 766 117 672.5Q164 579 186.5 541.5Q209 504 234.5 466.5Q260 429 317 353.5Q374 278 403 242Q432 206 460 175.5Q488 145 537 100Q586 55 618.5 29.5Q651 4 659 2Q667 0 670 3Q673 6 671.5 15.5Q670 25 650.5 67Q631 109 615.5 136Q600 163 515.5 290Q431 417 380 501Q329 585 327.5 591.5Q326 598 337 590Q348 582 362 569.5Q376 557 470.5 453Q565 349 604 313.5Q643 278 640 286.5Q637 295 627.5 309.5Q618 324 578 377Q538 430 526.5 448Q515 466 497.5 499Q480 532 483.5 533Q487 534 497.5 527.5Q508 521 521 510.5Q534 500 625.5 410Q717 320 697.5 332.5Q678 345 585.5 425Q493 505 466.5 530Q440 555 427.5 571Q415 587 404 603Q393 619 377.5 650Q362 681 357.5 692.5Q353 704 353 711.5Q353 719 356 723.5Q359 728 365 731Q371 734 381 732.5Q391 731 407 721Q423 711 444 694.5Q465 678 492 653Q519 628 579 564Q639 500 728 400Q817 300 873.5 234.5Q930 169 935 161Q940 153 932.5 156Q925 159 881.5 193Q838 227 742.5 324.5Q647 422 580 501.5Q513 581 457.5 658Q402 735 382.5 767Q363 799 340.5 844.5Q318 890 318 897.5Q318 905 324 904Q330 903 345 894.5Q360 886 380 868Q400 850 560.5 675Q721 500 780.5 440.5Q840 381 861 361Q882 341 900 329Q918 317 904 339.5Q890 362 804.5 471Q719 580 668 651Q617 722 608.5 737Q600 752 608.5 745L617 738", "M784 597Q722 750 761 674Q800 598 812.5 580Q825 562 826 566Q827 570 824 580Q821 590 802.5 633.5Q784 677 790 671Q796 665 822.5 627.5Q849 590 847.5 596.5Q846 603 819.5 657Q793 711 795.5 712Q798 713 806.5 703.5L815 694", "M856 622Q897 568 899 566.5Q901 565 897.5 579.5Q894 594 881 621.5Q868 649 841.5 689Q815 729 822.5 710.5Q830 692 839 677.5Q848 663 882 621.5Q916 580 925 570.5Q934 561 944 554Q954 547 956 552Q958 557 954 570Q950 583 932 628Q914 673 911 683.5Q908 694 908.5 703.5Q909 713 911.5 715Q914 717 921.5 715Q929 713 964.5 694L1000 675"];
+  window.rvFirma = TR;
   const TIM = [[0, 1222], [1350, 441], [1798, 334]];
   $$(".signature").forEach((s) => {
     const label = s.textContent.trim();
@@ -129,17 +130,8 @@
   /* ---- scroll: portada, línea de tiempo, pie ---- */
   const hero = $(".hero"), big = $(".ftr__big"), ftr = $(".ftr");
 
-  /* ---- intro (como landonorris.com): portadas que se encogen desde el centro, firma que se dibuja,
-         textos en marquesina por detrás y bloque de texto centrado que se ilumina al leerlo ---- */
-  const intro = $(".intro"), sig = intro && $(".intro__sig", intro), mqs = $$(".mq", intro || document);
-  const SIGW = [0, .61, .83, 1], sigP = [];
-  if (sig && !reduce) {
-    sig.innerHTML = `<svg viewBox="-20 -20 1040 980" aria-hidden="true">${TR.map((d) => `<path d="${d}" pathLength="1" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>`).join("")}</svg>`;
-    sigP.push(...$$("path", sig));
-  }
-  const measureMq = () => mqs.forEach((m) => { m._w = $(".mq__t", m).scrollWidth / 3; });
-  measureMq(); addEventListener("resize", measureMq);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measureMq(); req(); });
+  /* ---- texto de la portada que se ilumina al leerlo (la entrada está en portada.js) ---- */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => req());
   const aboutT = $(".about--c .big"), aboutW = [];
   const uls = [];
   document.querySelectorAll(".about--c .big").forEach((p) => {
@@ -163,31 +155,16 @@
     walk(aboutT);
   }
   const prog = document.createElement("div"); prog.className = "rv-prog"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
-  let tick = false, mx = 0, piT = 0, piH = 1, inT = 0, inH = 0, abT = 0, abH = 0, ulT = [];
+  let tick = false, mx = 0, piT = 0, piH = 1, abT = 0, abH = 0, ulT = [];
   /* posiciones medidas una vez (y al cambiar el tamaño), no en cada fotograma */
   const mide = () => {
     const caja = (el) => { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.offsetTop; return [t, el.offsetHeight]; };
-    mx = root.scrollHeight - innerHeight; if (ftr) [piT, piH] = caja(ftr); if (intro) [inT, inH] = caja(intro); if (aboutT) [abT, abH] = caja(aboutT); ulT = uls.map((u) => caja(u)[0]);
+    mx = root.scrollHeight - innerHeight; if (ftr) [piT, piH] = caja(ftr); if (aboutT) [abT, abH] = caja(aboutT); ulT = uls.map((u) => caja(u)[0]);
   };
   const pon = (el, k, v) => { const c = el._v || (el._v = {}); if (c[k] === v) return; c[k] = v; k[0] === "-" ? el.style.setProperty(k, v) : (el.style[k] = v); };
   const onScroll = () => {
     tick = false; const vh = innerHeight, y = scrollY;
     { prog.style.transform = "scaleX(" + (mx > 0 ? clamp(y / mx) : 0).toFixed(4) + ")"; }
-    if (intro && !reduce && y < inT + inH + 50 && root.classList.contains("js")) {
-      const top = inT - y, range = Math.max(1, inH - vh);
-      const sc = clamp(-top / range), dx = Math.max(0, -top), k = 1 - Math.pow(1 - clamp(sc / .42), 3);
-      const to = innerWidth < 810 ? .62 : .5, f = 1 - (1 - to) * k;
-      pon(intro, "--sc", f.toFixed(4));
-      pon(intro, "--rad", (18 * k / f).toFixed(1) + "px");
-      pon(intro, "--ui", clamp(1 - k * 3.2).toFixed(3));
-      pon(intro, "--mq", clamp((sc - .06) / .22).toFixed(3));
-      intro.classList.toggle("is-small", k > .35);
-      intro.classList.toggle("is-frozen", dx > 4);
-      pon(intro, "--bw", k.toFixed(3));
-      mqs.forEach((m) => m.style.setProperty("--mx", (+m.dataset.mq < 0 ? -dx * .5 : -m._w + dx * .5).toFixed(1) + "px"));
-      const q = clamp((sc - .12) / .38);
-      sigP.forEach((pa, i) => { const a = SIGW[i], b = SIGW[i + 1], v = clamp((q - a) / (b - a)); pon(pa, "strokeDashoffset", (1 - v).toFixed(4)); pon(pa, "opacity", v > 0 ? 1 : 0); });
-    }
     if (aboutW.length && abT - y < vh * 1.2 && abT + abH - y > -vh * .6) {
       const pr = clamp((vh * .82 - abT + y) / (abH + vh * .3)), n = aboutW.length;
       aboutW.forEach((w, i) => pon(w, "opacity", (.2 + .8 * clamp(pr / .6 * (n + 3) - i)).toFixed(2)));
