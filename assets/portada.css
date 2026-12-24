@@ -36,7 +36,7 @@
 .hero .yo{height:calc(100% - 104px - min(12.4vw,14.4svh));-webkit-mask-image:linear-gradient(transparent 0,#000 9%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 9%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .tajo{font-size:min(14.6vw,17svh);padding-top:min(120px,calc(18.4svh - min(12.35vw,14.4svh)))}}}
 @media(prefers-reduced-motion:no-preference){
-html.js .intro{height:270vh;height:270svh}@media(max-width:809px){html.js .intro{height:230vh;height:230svh}}html.js .intro__pin{position:sticky;top:0;height:100vh;height:100svh}
+html.js .intro{height:250vh;height:250svh}@media(min-aspect-ratio:23/20){html.js .intro{height:330vh;height:330svh}}html.js .intro__pin{position:sticky;top:0;height:100vh;height:100svh}
 html.js .hero{transform:scale(var(--sc,1));border-radius:var(--rad,0);will-change:transform}
 /* hasta que portada.js coloca las letras no se ven; si no llegara a cargar, aparecen solas */
 html.js .tajo:not(.vivo){opacity:0;animation:tajo .01s 3s forwards}@keyframes tajo{to{opacity:1}}
