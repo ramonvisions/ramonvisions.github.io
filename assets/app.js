@@ -2,10 +2,18 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // menú móvil
   const burger = $(".burger");
-  burger?.addEventListener("click", () => { const o = document.body.classList.toggle("nav-open"); burger.setAttribute("aria-expanded", o); });
+  const abreMenu = (o) => { if (!burger) return; document.body.classList.toggle("nav-open", o); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Cerrar menú" : "Menú"); $$("main, .ftr, .skip, .ck").forEach((e) => { e.inert = o; }); };
+  const menuAbierto = () => document.body.classList.contains("nav-open");
+  burger?.addEventListener("click", () => abreMenu(!menuAbierto()));
   /* al volver atrás, el navegador puede restaurar la página con el menú abierto */
-  addEventListener("pageshow", (e) => { if (e.persisted && burger) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); } });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && burger && document.body.classList.contains("nav-open")) { document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded", "false"); burger.focus(); } });
+  addEventListener("pageshow", (e) => { if (e.persisted) abreMenu(false); });
+  addEventListener("resize", () => { if (menuAbierto() && !burger.offsetParent) abreMenu(false); });
+  addEventListener("keydown", (e) => {
+    if (!burger || !menuAbierto()) return;
+    if (e.key === "Escape") { abreMenu(false); burger.focus(); }
+    /* con el menú abierto, el tabulador da la vuelta: botón, páginas, logotipo y otra vez el botón */
+    if (e.key === "Tab") { const l = [burger, ...$$(".hdr .nav a"), $(".hdr .logo")], i = l.indexOf(document.activeElement); e.preventDefault(); l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus(); }
+  });
   /* barra superior en ordenador: vuelve al subir, sin tener que llegar arriba del todo */
   const raiz = document.documentElement, ancha = matchMedia("(min-width:810px) and (min-height:500.02px),(min-width:1000.02px)");
   let ya = scrollY, sube = 0, pend = false;

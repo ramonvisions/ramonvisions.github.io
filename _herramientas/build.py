@@ -11,7 +11,8 @@ Qué hace en cada página (salvo /redes/, que es independiente):
   5. Pone en cada página su imagen para compartir (assets/og/, se crean con og.py).
   6. Google Analytics: si _partials/analitica.json tiene un ID ("ga4": "G-XXXXXXXXXX"), añade el aviso de cookies
      (assets/consentimiento.js) y los textos legales que le corresponden. Con el ID vacío no pone nada.
-  7. Escribe sitemap.xml con las fotos de cada página y la fecha de su último cambio (_herramientas/sitemap.json).
+  7. Al final de cada álbum pone el siguiente (SIGUE, abajo) y lleva «Vamos a trabajar» al servicio que corresponde.
+  8. Escribe sitemap.xml con las fotos de cada página y la fecha de su último cambio (_herramientas/sitemap.json).
 
 Uso:  python3 _herramientas/imagenes.py   (solo si hay fotos nuevas)
       python3 _herramientas/build.py
@@ -25,6 +26,20 @@ os.chdir(ROOT)
 ACTUAL = {"index.html": "/", "works/index.html": "/works", "sobre-mi/index.html": "/sobre-mi",
           "mi-equipo/index.html": "/mi-equipo", "contacto/index.html": "/contacto"}
 EXCLUIR = {"redes/index.html"}
+
+# álbumes en el orden de Trabajos: página, nombre (con | si va en dos líneas en el móvil), foto, --k (ancho del nombre en em), servicio de Contacto
+SIGUE = [
+    ("fotografia-deportiva/cd-tuilla-vs-tineo", "Fútbol", "a2wOhOc6RPDz1ayjRJpuqkkRV4.jpg", "3.25", "foto-deportiva"),
+    ("fotografia-deportiva/hurbax", "Hurbax", "j79FsTzvHANSher65KRTtRF2Ayw.jpg", "3.7", "foto-deportiva"),
+    ("fotografia-de-eventos/conciertos", "Conciertos", "4VQ9weTyOGZoA6oK48LG5vX8Ck.jpg", "5.15", "foto-en-conciertos"),
+    ("fotografia-de-eventos/rodajes", "Rodajes", "rodajes/01.jpg", "4.05", "foto-en-eventos"),
+    ("fotos-en-estudio", "Estudio", "xdHfuZL2N7lIc3ChjkPYcMFA0.jpg", "3.75", ""),
+    ("diseno-grafico/posters-deportivos", "Pósters", "qEcdehY52a5rBY7ckJnTrWN70B8.jpg", "3.85", "diseno-grafico"),
+    ("diseno-grafico/conciertos", "Vornix", "gJ9THEdAZ0wAuatiUl8EQ78NkRo.jpg", "3.4", "diseno-grafico"),
+    ("diseno-grafico/rayo-majadahonda", "Rayo |Majadahonda", "j3GK4jYBPHExJXD6QgMIRQct3O4.jpg", "8.7;--k2:6.1", "diseno-grafico"),
+    ("diseno-grafico/spainformulaone", "F1", "SYIKORl4u9bje6P9IrPWhta1hdw.jpg", "1.3", "diseno-grafico"),
+    ("herida-ferrea", "Herida |Férrea", "AiZ9f7SFUd8Qqp2IpdFApenAYJg.jpg", "6;--k2:2.95", ""),
+]
 
 cab = open("_partials/cabecera.html").read().strip()
 pie = open("_partials/pie.html").read().strip()
@@ -112,6 +127,19 @@ def huella(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
 
 
+def siguiente(n):
+    """Bloque final de un álbum: el nombre del siguiente, enorme, detrás de su foto."""
+    p, w, k, kk, _ = SIGUE[(n + 1) % len(SIGUE)]
+    b = os.path.splitext(k)[0]
+    c = ("" if not re.search("[gjpqy]", w) else " ba") + (" w2" if "|" in w else "")
+    t = "Siguiente álbum" if p.startswith("foto") else "Siguiente proyecto"
+    pal = "".join(f"<span>{x}</span>" for x in w.split("|"))
+    ancha = man[k][0] > man[k][1]
+    return (f'<a class="sg{" sg--a" if ancha else ""}" href="/{p}" style="--k:{kk}"><i class="sg__am" aria-hidden="true" style="background-image:url(/img/amb/{b}.webp)"></i>'
+            f'<span class="sg__c"><small>{t}</small> <strong class="sg__w{c}">{pal}</strong></span>'
+            f'<img loading="lazy" src="/img/{k}" alt="" width="{man[k][0]}" height="{man[k][1]}" sizes="(max-width: 809px) 78vw, 40vw"></a>')
+
+
 def compartir(s, f):
     """Imagen que sale al compartir la página en WhatsApp, Instagram, X… (assets/og/, og.py)."""
     k = "inicio" if f == "index.html" else os.path.dirname(f).replace("/", "-")
@@ -168,8 +196,15 @@ def pagina(f):
         h = h.replace(f'<a href="{ACTUAL[f]}">', f'<a href="{ACTUAL[f]}" aria-current="page">', 1)
     elif f.split("/")[0] in ("works", "fotografia-deportiva", "fotografia-de-eventos", "fotos-en-estudio", "diseno-grafico", "proyectos-audiovisuales", "herida-ferrea"):
         h = h.replace('<a href="/works">', '<a href="/works" aria-current="true">', 1)  # categorías y álbumes cuelgan de Trabajos
+    n = next((i for i, x in enumerate(SIGUE) if x[0] == os.path.dirname(f)), None)
+    p = pie
+    if n is not None:
+        s = re.sub(r'<section class="es-ci">.*?</section>|<a class="sg\b.*?</a>', lambda m: siguiente(n), s, count=1, flags=re.S)
+        if SIGUE[n][4]:
+            u = f'href="/contacto#{SIGUE[n][4]}"'
+            h, p = h.replace('hdr__cta" href="/contacto"', f'hdr__cta" {u}'), p.replace('<h2><a href="/contacto"', f"<h2><a {u}")
     s = re.sub(r'<header class="hdr">.*?</header>', lambda m: h, s, count=1, flags=re.S)
-    s = re.sub(r'<footer class="ftr">.*?</footer>', lambda m: pie, s, count=1, flags=re.S)
+    s = re.sub(r'<footer class="ftr">.*?</footer>', lambda m: p, s, count=1, flags=re.S)
     # 2. scripts por página
     necesita = {"portada.js": bool(re.search(r'class="intro-wrap', s)),
                 "galeria.js": bool(re.search(r'class="[^"]*\b(masonry|strip)\b', s))}

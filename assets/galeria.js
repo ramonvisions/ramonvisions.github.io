@@ -142,14 +142,22 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
   };
   const marca = () => { try { sessionStorage.setItem("rv-sw", "1"); } catch (e) {} hint.classList.remove("on"); clearTimeout(hT); };
   const ir = (d) => { if (fotos.length < 2) return; marca(); pon(cur + d, d); };
+  /* el visor ocupa una entrada del historial: «atrás» en el móvil lo cierra en vez de salir del álbum */
+  let puse = false, vuelvo = false;
+  const entra = () => { history.scrollRestoration = "manual"; history.pushState({ visor: 1 }, ""); puse = true; };
+  addEventListener("popstate", () => {
+    if (vuelvo) { vuelvo = false; if (open) return entra(); } else if (puse) { puse = false; if (open) cerrar(); } else return;
+    requestAnimationFrame(() => { history.scrollRestoration = "auto"; });
+  });
   const abrir = (i) => {
+    if (!open && !puse && !vuelvo) entra();
     const r = $("img", fotos[i]).getBoundingClientRect(); prev = document.activeElement; open = true; v.inert = false; cu.scrollTop = 0; root.style.overflow = "hidden"; v.classList.add("on"); capa?.remove(); capa = null; ver = null; pon(i, 0, r); $(".x", v).focus({ preventScroll: true });
     if (F) mapa === 2 ? (zoom(0), setTimeout(() => zoom(1), reduce ? 0 : 1000)) : cargaMapa();
     let visto = false; try { visto = !!sessionStorage.getItem("rv-sw"); } catch (e) {}
     if (!visto && !fine && fotos.length > 1) { clearTimeout(hT); hT = setTimeout(() => { if (!open) return; hint.classList.add("on"); hT = setTimeout(() => hint.classList.remove("on"), 3200); }, 900); }
   };
   const cerrar = () => {
-    if (!open) return; open = false; v.inert = true; v.classList.remove("on"); root.style.overflow = ""; hint.classList.remove("on"); thx.classList.remove("on"); clearTimeout(hT); clearTimeout(tT);
+    if (!open) return; open = false; if (puse) { puse = false; vuelvo = true; history.back(); } v.inert = true; v.classList.remove("on"); root.style.overflow = ""; hint.classList.remove("on"); thx.classList.remove("on"); clearTimeout(hT); clearTimeout(tT);
     const im = $("img", fotos[cur]), r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) fotos[cur].scrollIntoView({ block: "center", behavior: "instant" });
     (prev && fotos.some((f) => f.contains(prev)) ? im : prev)?.focus?.({ preventScroll: true });
   };

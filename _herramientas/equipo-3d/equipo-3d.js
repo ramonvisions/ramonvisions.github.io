@@ -1,4 +1,4 @@
-/* Apartado 3D de «Mi equipo». Fuente: se empaqueta con esbuild en assets/equipo-3d.js (ver LEEME.md de esta carpeta).
+/* Apartado 3D de «Mi equipo». Fuente: se empaqueta con esbuild en assets/equipo-3d.js con construir.sh.
    Usa los clips del modelo (INTRO, IDLE, ATTACH_*) a través de camera-experience.js: aquí no se rehace ninguna animación,
    solo se decide en qué momento de cada clip está el objetivo según el scroll o el botón pulsado. */
 import * as THREE from 'three';
@@ -111,26 +111,28 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
   const camara = new THREE.PerspectiveCamera(FOV, 1, .02, 12);
   const luz = [0, 1, 2].map(() => { const l = new THREE.DirectionalLight(0xffffff, 1); scene.add(l, l.target); return l; });
 
-  const xp = await CameraExperience.load(glb);
-  xp.instant = reducido; scene.add(xp.scene);
-  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  xp.scene.traverse((o) => { if (!o.isMesh) return; const m = o.material; if (!m.map) return; m.side = THREE.FrontSide; [m.map, m.normalMap, m.roughnessMap].forEach((t) => t && (t.anisotropy = aniso)); });
-  cristal(xp.lensRoots['18_135'], .0186, .0826, .0021, .93, [[18.9, 81.2], [19.5, 83.6], [20.4, 84.4], [21, 84.9], [25.2, 85], [25.6, 84.5], [26.4, 84.6]]);
-  cristal(xp.lensRoots['70_200'], .0256, .1968, .0016, .62, [[25.9, 196.2], [26.6, 197.2], [27.5, 197.5], [31.8, 197.5]]);
+  const carga = CameraExperience.load(glb), obj = {}; let xp, raizC;
 
-  /* cada objetivo: m = 0 fuera de plano · VUELO = donde empieza su clip ATTACH · 1 = montado */
-  const obj = {};
-  for (const k of Object.keys(MONTAJE)) {
-    const raiz = xp.lensRoots[k], vuelo = new THREE.Group(); vuelo.add(...raiz.children); raiz.add(vuelo);
-    const clip = xp.actions[`ATTACH_${k}`]; clip.reset().play(); clip.paused = true;
-    obj[k] = { raiz, vuelo, clip, dur: clip.getClip().duration, m: 0, q: new THREE.Quaternion() };
-  }
+  /* al encenderse, la cámara gira hasta quedarse de tres cuartos (2,8 s) y después se mece muy despacio */
+  let giro = new THREE.Quaternion(), giroE = new THREE.Vector3(), giroT = 0;
+  const gira = (dt) => {
+    giroT += dt; const u = clamp(giroT / 2.8), k = 1 - Math.pow(1 - u, 4), s = tramo(giroT, 1.1, 6), w = giroT - 1.1, cerca = 1 - .55 * tramo(avance, .1, .2) * (1 - tramo(avance, .275, .36));
+    giroE.set(0, .6632 - (1 - k) * .44 + .075 * s * cerca * Math.sin(w * .62), 0); giro.setFromAxisAngle(ejeY, giroE.y); raizC.quaternion.copy(giro); raizC.rotateX(.016 * s * cerca * Math.sin(w * .41));
+  }, ejeY = new THREE.Vector3(0, 1, 0);
 
   let W = 1, H = 1, avance = 0, entrada = 1, escena = -1, pr = 1, visible = false, corre = 0, antes = 0, listo = false, manual = 0, sucio = true;
-  const prMax = Math.min(devicePixelRatio || 1, tactil ? 1.75 : 2);
+  const prMax = Math.min(devicePixelRatio || 1, tactil ? 1.6 : 2);
   const v = {}, vf = {}, l = {}, raton = { x: 0, y: 0, tx: 0, ty: 0 };
   const cA = new THREE.Color(), cB = new THREE.Color(), dcha = new THREE.Vector3(), arriba = new THREE.Vector3(), des = new THREE.Vector3(), mira = new THREE.Vector3();
-  let brillo = 0;
+  let brillo = 1;
+
+  /* imagen de espera: la misma cámara, ya dibujada, colocada donde va a salir el 3D. D0 = distancia a la que se hizo (cartel.py) */
+  const po = sec.querySelector('.e3__po');
+  const cartel = () => {
+    if (!po || listo) return; vista(); const alto = matchMedia(APILADO).matches, px = H * (alto ? 1.45 : .8) / vf.d;
+    po.firstElementChild.style.cssText = `width:${px.toFixed(1)}px;height:${px.toFixed(1)}px;transform:translate(${((.5 + vf.ox) * W - px / 2).toFixed(1)}px,${((.5 - vf.oy) * H - px / 2).toFixed(1)}px)`;
+    po.classList.toggle('on', !reducido && avance < .12);
+  };
 
   const medir = () => { W = st.clientWidth; H = st.clientHeight; renderer.setPixelRatio(pr); renderer.setSize(W, H, false); camara.aspect = W / H; sucio = true; leer(); pide(); };
   const leer = () => {
@@ -139,7 +141,6 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
     avance = reducido ? PARADAS[manual] : clamp(-r.top / Math.max(1, r.height - H));
     /* la ventana se abre hasta ocupar la pantalla y se vuelve a cerrar al final */
     const c = reducido ? 1 : Math.max(tramo(r.top / vh, 0, .42), tramo(avance, .965, 1));
-    st.style.setProperty('--c', c.toFixed(4));
     st.style.setProperty('--ent', entrada.toFixed(4));
     const p = avance, f = [];
     const s = p < .30 ? 0 : p < .655 ? 1 : 2;
@@ -154,11 +155,10 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
       letras[0].style.setProperty('--b', (1 - tramo(p, .015, .07) * .9).toFixed(3));
       letras[1].style.setProperty('--b', (1 - tramo(p, .43, .5) * .9).toFixed(3));
       letras[2].style.setProperty('--b', (1 - tramo(p, .79, .86) * .86).toFixed(3));
-      sec.style.setProperty('--av', p.toFixed(4));
     }
     LUZ_P.forEach((q, i) => { const a = LUZ_P[i - 1] ?? -1, b = LUZ_P[i + 1] ?? 2; f[i] = p < q ? (i ? tramo(p, a, q) : 1) : (i < 4 ? 1 - tramo(p, q, b) : 1); });
-    fondos.forEach((e, i) => { e.style.opacity = f[i].toFixed(3); });
-    l.f = f;
+    fondos.forEach((e, i) => { e.style.opacity = f[i].toFixed(3); e.style.visibility = f[i] < .003 ? 'hidden' : ''; });
+    l.f = f; cartel();
   };
 
   const vista = () => {
@@ -169,7 +169,7 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
       vf.d *= g + (f - g) * clamp((vf.d - .6) / .6); vf.oy += clamp((a - .47) * .6, 0, .06) * (1 - clamp((a - .75) / .2));
     }
     /* antes de fijarse, la cámara se centra en el trozo de ventana que se ve */
-    const e = entrada; vf.oy = vf.oy * (1 - e) + e * .5; vf.d *= 1 + e * (alto ? .12 + .6 * clamp((W / H - .6) / .4) : .85);
+    const e = entrada; vf.oy = vf.oy * (1 - e) + e * (alto ? .5 - .13 * clamp((W / H - .55) / .4) : .34); vf.d *= 1 + e * (alto ? .12 + .6 * clamp((W / H - .6) / .4) : .85);
   };
 
   const pintar = (dt) => {
@@ -195,7 +195,7 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
       o.clip.time = clamp((o.m - VUELO) / (1 - VUELO)) * o.dur * .99999;
       o.raiz.visible = o.m > .002;
     }
-    xp.mixer.update(reducido ? 0 : dt);
+    xp.mixer.update(reducido ? 0 : dt); gira(reducido ? 0 : dt);
     xp.scene.updateMatrixWorld(true);
     const hh = ALTO * v.d / 2, hw = hh * W / H; dcha.setFromMatrixColumn(camara.matrixWorld, 0); arriba.setFromMatrixColumn(camara.matrixWorld, 1);
     for (const k in obj) {
@@ -215,25 +215,23 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
     });
     l.e = corte ? num('e') : acerca(l.e, num('e'), 4, dt); l.r = corte ? num('r') : acerca(l.r, num('r'), 3, dt);
     scene.environmentIntensity = l.e * brillo; scene.environmentRotation.set(0, az + l.r * .55 + raton.x * .25, 0);
-    brillo = reducido ? 1 : acerca(brillo, 1, 1.5, dt);
+    brillo = reducido ? 1 : acerca(brillo, 1, 3.2, dt);
     renderer.render(scene, camara);
   };
 
   /* resolución que se adapta: si el equipo no llega, baja la nitidez antes que la fluidez */
-  let suma = 0, cuenta = 0, salta = 0;
+  let suma = 0, cuenta = 0;
   const medirRitmo = (dt) => {
     if (dt > .25) return; suma += dt; if (++cuenta < 45) return;
     const m = suma / cuenta; suma = cuenta = 0;
     if (m > .024 && pr > .8) { pr = Math.max(.8, pr * .82); medir(); }
   };
-  const quieto = () => tactil && Math.abs(v.d - vf.d) < .0005 && Math.abs(v.az - vf.az) < .05 && Object.values(obj).every((o) => o.m === 0 || o.m === 1) && brillo > .99;
   const bucle = (t) => {
     corre = 0; if (!visible || document.hidden) { antes = 0; return; }
     if (reducido) { if (sucio) { pintar(0); sucio = false; } return; }
     corre = requestAnimationFrame(bucle);
-    if (quieto() && (salta ^= 1)) return;                // en reposo, el móvil dibuja a la mitad para no gastar batería
     const dt = antes ? Math.min(.25, (t - antes) / 1000) : .016; antes = t;
-    if (!quieto()) medirRitmo(dt);
+    medirRitmo(dt);
     pintar(Math.min(dt, .05));
   };
   const pide = () => { if (!corre && visible && listo) corre = requestAnimationFrame(bucle); };
@@ -259,20 +257,34 @@ export async function iniciar(sec, { glb, reducido = false, tactil = false } = {
   cv.addEventListener('webglcontextrestored', () => { listo = true; pide(); });
 
   pr = prMax; medir();
+
+  xp = await carga;
+  xp.instant = reducido; scene.add(xp.scene);
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  xp.scene.traverse((o) => { if (!o.isMesh) return; const m = o.material; if (!m.map) return; m.side = THREE.FrontSide; [m.map, m.normalMap, m.roughnessMap].forEach((t) => t && (t.anisotropy = aniso)); });
+  cristal(xp.lensRoots['18_135'], .0186, .0826, .0021, .93, [[18.9, 81.2], [19.5, 83.6], [20.4, 84.4], [21, 84.9], [25.2, 85], [25.6, 84.5], [26.4, 84.6]]);
+  cristal(xp.lensRoots['70_200'], .0256, .1968, .0016, .62, [[25.9, 196.2], [26.6, 197.2], [27.5, 197.5], [31.8, 197.5]]);
+
+  /* cada objetivo: m = 0 fuera de plano · VUELO = donde empieza su clip ATTACH · 1 = montado */
+  for (const k of Object.keys(MONTAJE)) {
+    const raiz = xp.lensRoots[k], vuelo = new THREE.Group(); vuelo.add(...raiz.children); raiz.add(vuelo);
+    const clip = xp.actions[`ATTACH_${k}`]; clip.reset().play(); clip.paused = true;
+    obj[k] = { raiz, vuelo, clip, dur: clip.getClip().duration, m: 0, q: new THREE.Quaternion() };
+  }
+  raizC = xp.scene.getObjectByName('CAMERA_ROOT');
+
   Object.values(obj).forEach((o) => { o.raiz.visible = true; });
   await renderer.compileAsync(scene, camara);
   Object.values(obj).forEach((o) => { o.raiz.visible = false; });
 
-  /* arranque: INTRO la primera vez que se ve; si el visitante ya ha bajado más allá, directamente en reposo */
+  /* arranque: gira la primera vez que se ve; si el visitante ya ha bajado más allá, directamente en reposo */
   const empezar = () => {
-    if (listo) return; listo = true; sec.classList.add('vivo');
-    if (reducido || avance > .12) { xp.instant = true; xp.play('INTRO', ['IDLE']); xp.instant = reducido; if (!reducido) xp.play('IDLE', ['INTRO']); }
-    else xp.intro();
+    if (listo) return; listo = true; sec.classList.add('vivo'); giroT = reducido || avance > .12 ? 2.8 : -.4;   // espera un poco a que la imagen se funda con el 3D
     pide();
   };
   if (reducido) empezar();
   else { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); empezar(); } }, { rootMargin: '0px 0px -12% 0px' }); io.observe(st); }
 
   /* para las pruebas: avanzar el reloj a mano */
-  sec.e3 = { paso: (s, n = 1) => { cancelAnimationFrame(corre); corre = 1; leer(); for (let i = 0; i < n; i++) { if (i < n - 1) { const r = renderer.render; renderer.render = () => {}; pintar(s); renderer.render = r; } else pintar(s); } return { avance, entrada, m: [obj['18_135'].m, obj['70_200'].m], pr, tri: renderer.info.render.triangles }; } };
+  sec.e3 = { vista: () => ({ ...v, W, H }), gira: (t) => { giroT = t; }, paso: (s, n = 1) => { cancelAnimationFrame(corre); corre = 1; leer(); for (let i = 0; i < n; i++) { if (i < n - 1) { const r = renderer.render; renderer.render = () => {}; pintar(s); renderer.render = r; } else pintar(s); } return { avance, entrada, m: [obj['18_135'].m, obj['70_200'].m], pr, tri: renderer.info.render.triangles }; } };
 }

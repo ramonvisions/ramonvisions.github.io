@@ -413,6 +413,10 @@ html:has(body.nav-open){overflow:hidden}
 /* al bajar, cada letra se esconde detrás de la cabeza: primero las más cercanas (--n = distancia a la cara) */
 .tajo b{display:inline-block;font-weight:inherit;--p:clamp(0,calc((var(--bw,0) - .015 - var(--n)*.035)/.3),1);--q:calc(var(--p)*var(--p));opacity:calc((1 - var(--p))*12);will-change:transform}
 .hero .yo{position:absolute;max-width:none;height:auto;will-change:transform;z-index:0}
+/* qué hago y dónde: se ve al entrar y se apaga al empezar a bajar */
+.hero__q{position:absolute;z-index:2;right:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));bottom:clamp(24px,4.4svh,44px);margin:0;text-align:right;color:#ededed;font-size:clamp(17px,1.35vw,22px);line-height:1.3;letter-spacing:-.018em;font-weight:400;opacity:calc(1 - var(--bw,0)*9);pointer-events:none}
+.hero__q b{display:block;font:600 clamp(26px,2.5vw,42px)/1.06 "Space Grotesk",Inter,sans-serif;letter-spacing:-.045em;margin-bottom:6px}
+@media not all and (min-aspect-ratio:23/20){.hero__q{left:var(--pad);right:var(--pad);text-align:left;bottom:max(26px,calc(100lvh - 100svh + 26px))}.hero__q b{font-size:clamp(30px,8.6vw,54px)}.hero__shade{background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 25%,transparent 58%,rgba(0,0,0,.78))}}
 /* la cinta de texto sale de detrás de la ventana, del centro hacia fuera */
 .intro__mq{opacity:1;clip-path:inset(0 calc(50% - var(--mq,0)*50%))}
 /* firma centrada sobre la ventana */

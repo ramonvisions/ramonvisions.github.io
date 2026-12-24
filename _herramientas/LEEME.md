@@ -95,3 +95,10 @@ Rendimiento (importante para el móvil):
 - **Sitemap**: lo escribe `build.py`; la fecha de cada página cambia solo si cambia su contenido.
 - **Formulario** (`assets/app.js`): errores en español junto a cada campo, trampa para robots, 3 segundos mínimo, 3 mensajes cada 10 minutos y 3 enlaces como mucho.
 - **Retrato de la portada**: en AVIF (`img/w/…-corte-*.avif`), con el WebP de reserva.
+
+## 24-12-2026
+- **Mi equipo**: la cámara se ve al momento como imagen (`img/3d/a6700-*.webp`, se dibuja con `equipo-3d/cartel.py`) y se funde con el 3D cuando llega el modelo. Si cambia la vista inicial o el modelo, vuelve a lanzar `cartel.py` y copia los porcentajes en `assets/equipo-3d.css`. Modelo de móvil: `equipo-3d/movil.mjs`. La fuente `equipo-3d/equipo-3d.js` vuelve a ser la misma que la publicada: cambia siempre la fuente y lanza `construir.sh`.
+- **Siguiente álbum**: orden, nombres y fotos en `SIGUE` (`build.py`).
+- **Visor**: abre una entrada en el historial, así «atrás» cierra la foto.
+- **Aviso de cookies**: sale al bajar o a los 6 segundos.
+- El lima queda para lo que se pulsa y para etiquetas de texto; nada de pastillas lima que no sean botones.

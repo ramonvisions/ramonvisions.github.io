@@ -17,8 +17,10 @@
 .e3-on .e3__big b{font-weight:inherit;transform:translateY(90vh);transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity .5s;opacity:0}
 .e3-on .e3__big .on b{transform:none;opacity:1}.e3-on .e3:not(.vivo) .e3__big .on b{animation:e3Le 1.1s cubic-bezier(.16,1,.3,1) backwards}@keyframes e3Le{from{transform:translateY(70%);opacity:0}}
 .e3-on .e3__big b:nth-child(2){transition-delay:.05s}.e3-on .e3__big b:nth-child(3){transition-delay:.1s}.e3-on .e3__big b:nth-child(4){transition-delay:.15s}.e3-on .e3__big b:nth-child(5){transition-delay:.2s}.e3-on .e3__big b:nth-child(6){transition-delay:.25s}
-/* imagen de espera: se apaga cuando el 3D enciende sus luces */
-.e3-on .e3 canvas{opacity:0;transform:translateY(9vh);transition:opacity .7s,transform 1.6s cubic-bezier(.16,1,.3,1)}.e3-on .vivo canvas{opacity:1;transform:none}
+/* imagen de espera: la cámara ya dibujada, justo donde sale el 3D (la coloca equipo-3d.js; los porcentajes los imprime cartel.py) */
+.e3-on .e3 canvas{opacity:0;transition:opacity .4s}.e3-on .vivo canvas{opacity:1}
+.e3-on .e3__po{display:block;position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s;pointer-events:none}.e3-on .e3__po.on{opacity:1}.e3-on .vivo .e3__po{opacity:0;transition:opacity .3s .35s}
+.e3__po picture{position:absolute;left:0;top:0}.e3__po img{position:absolute;left:22.746%;top:33.782%;width:53.068%;height:auto;aspect-ratio:958/617}@media(max-aspect-ratio:5/4){.e3__po img{left:35.01%;top:40.81%;width:29.533%;aspect-ratio:989/636}}
 /* textos: los mismos de las tarjetas */
 .e3-on .e3__in,.e3-on .e3 .eq{position:absolute;inset:0;display:block}.e3-on .e3__in{pointer-events:none}.e3-on .e3 .eq{margin:0 var(--lado)}
 .e3-on .e3 .eqc__p{display:none}

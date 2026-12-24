@@ -82,3 +82,16 @@ html:not(.js) .ca__w:not(.on){display:none}
 .al:has(.w2){--k:6.1}.es-w.w2{display:grid;grid-template-columns:auto 1fr;gap:0;width:max-content;max-width:100%;margin-inline:auto}.es-w.w2>span+span{grid-area:2/1/3/3;margin-top:-.4em}.es-w.w2 .es-s{grid-area:1/2;margin:.32em 0 0 .3em}
 }
 @media(prefers-reduced-motion:reduce){.es-w b,.es-w .es-s{animation:none}.ca *,.es-am i{transition:none!important}}
+/* ---- siguiente álbum (build.py): su nombre enorme detrás de su foto, sobre su propia luz ---- */
+.sg{position:relative;display:block;overflow:hidden;z-index:1;margin-top:clamp(56px,7vw,120px);height:clamp(520px,88svh,860px);--ph:min(56%,46vw);color:#e4e4e4}
+.sg__am{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 28%);mask-image:linear-gradient(transparent,#000 28%);transform-origin:50% 0;background:#08090b center/cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.sg::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(rgba(8,9,11,0),#08090b 92%);pointer-events:none}
+.sg img{position:absolute;left:50%;top:calc(100% - var(--ph));width:min(calc(88svh*.5),36vw);height:auto;transform:translateX(-50%);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);transition:transform .9s cubic-bezier(.16,1,.3,1)}.sg--a img{width:min(calc(88svh*.84),62vw)}
+.sg__c{position:absolute;left:0;right:0;bottom:var(--ph);display:flex;flex-direction:column;align-items:center;font:600 min(calc(var(--R)/var(--k)),30svh)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.06em}
+.sg__w{font-weight:inherit;white-space:pre;margin-bottom:-.284em}.sg__w.ba{margin-bottom:-.014em}
+.sg__c small{font:500 clamp(17px,1.45vw,24px)/1.2 Inter,sans-serif;letter-spacing:-.018em;color:#d2ff02}
+.sg:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+@media(hover:hover){.sg:hover img{transform:translate(-50%,-4%)}.sg:hover .sg__am{transform:scale(1.06)}}
+.sg+.es-fin{display:none}body:has(.sg) .ftr{margin-top:0}
+@media(max-width:809.98px){.sg{height:clamp(460px,78svh,680px);--ph:58%}.sg img{width:min(64vw,40svh)}.sg--a img{width:88vw}.sg--a{--ph:44%}.sg__w.w2{display:flex;flex-direction:column;line-height:.86}.sg__c:has(.w2){font-size:min(calc(var(--R)/var(--k2)),13svh)}}
+@media(prefers-reduced-motion:reduce){.sg img,.sg__am{transition:none}}

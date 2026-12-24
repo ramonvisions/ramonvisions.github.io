@@ -34,6 +34,10 @@
     D.body.append(caja); return caja;
   };
   const v = lee();
-  if (v === true) carga(); else if (v === null) abre();
+  if (v === true) carga();
+  else if (v === null) {   // deja ver la primera pantalla: sale al bajar o a los 6 segundos (hasta que se responde no se carga nada)
+    const mira = () => { if (scrollY > innerHeight * .4) sale(); }, t = setTimeout(() => sale(), 6000), sale = () => { clearTimeout(t); removeEventListener("scroll", mira); if (lee() === null) abre(); };
+    addEventListener("scroll", mira, { passive: true });
+  }
   D.querySelectorAll("[data-cookies]").forEach((b) => b.addEventListener("click", () => { abre().querySelector("button").focus(); }));
 })();
