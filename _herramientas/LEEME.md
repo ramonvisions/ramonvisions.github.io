@@ -105,3 +105,4 @@ Rendimiento (importante para el móvil):
 - **Visor sin descarga**: quitado el botón de descargar fotos (24-12-2026), porque el permiso de quienes salen es solo verbal. Condiciones y Cookies ya no hablan de descargar fotos.
 
 - Portada, texto de presentación y Estelas en Flor: van dentro de `.pu`, con la malla de puntos detrás (`.pu__d`, estilos en `portada.css`). La reacción al ratón y al dedo está en `efectos.js`; en táctil el lienzo es solo un cuadrado alrededor del dedo.
+- Regla del lateral (`assets/regla.css` y `assets/regla.js`): sale sola en las páginas que tengan secciones con `data-rg="Nombre"` (portada y Sobre mí), solo en ordenador y con 1280 px o más de ancho; ahí sustituye a la línea de avance de arriba. Va de 18 a 135 mm, como el objetivo. «Inicio» y «Contacto» se añaden solos.

@@ -207,7 +207,8 @@ def pagina(f):
     s = re.sub(r'<footer class="ftr">.*?</footer>', lambda m: p, s, count=1, flags=re.S)
     # 2. scripts por página
     necesita = {"portada.js": bool(re.search(r'class="intro-wrap', s)),
-                "galeria.js": bool(re.search(r'class="[^"]*\b(masonry|strip)\b', s))}
+                "galeria.js": bool(re.search(r'class="[^"]*\b(masonry|strip)\b', s)),
+                "regla.js": "data-rg=" in s}
     for js, si in necesita.items():
         tag = f'<script src="/assets/{js}" defer></script>'
         s = re.sub(rf'<script src="/assets/{re.escape(js)}(\?v=\w+)?" defer></script>', "", s)
@@ -216,6 +217,8 @@ def pagina(f):
     # 2a. visor de fotos: su CSS solo en las galerías, y las fichas de cada álbum
     if necesita["galeria.js"] and 'data-src="/assets/visor.css"' not in s:
         s = s.replace("</head>", '<style data-src="/assets/visor.css"></style></head>', 1)
+    if necesita["regla.js"] and 'data-src="/assets/regla.css"' not in s:
+        s = s.replace("</head>", '<style data-src="/assets/regla.css"></style></head>', 1)
     if f in FICHAS:
         s = fichas(s, f)
     if re.search(r'<main[^>]*class="[^"]*\bal\b', s) and 'class="wrap masonry"' in s:

@@ -1,0 +1,18 @@
+/* regla del lateral (portada y Sobre mí, en ordenador): la barra de avance es el zoom del 18-135, y los nombres de cada parte van a su altura (regla.js) */
+.rg{display:none}
+@media(min-width:1280px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+html.con-rg .rv-prog{display:none}
+.rg{display:block;position:fixed;z-index:30;right:0;top:0;bottom:0;width:54px;pointer-events:none;user-select:none;-webkit-user-select:none;font:500 12px/1 "Space Grotesk",Inter,sans-serif;color:#ededed;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.66) 45%,rgba(8,9,11,.82));animation:rgEn 1.2s .9s backwards}@keyframes rgEn{from{opacity:0}}
+.rg__c,.rg__p{position:absolute;right:0;top:0;width:100%;will-change:transform}
+.rg__c i{position:absolute;right:0;width:5px;height:1px;background:rgba(255,255,255,.36)}.rg__c i.m{width:11px;background:rgba(255,255,255,.8)}
+.rg__c b{position:absolute;right:14px;transform:translateY(-50%);font-weight:500;color:rgba(255,255,255,.68);font-variant-numeric:tabular-nums}
+.rg__c a{position:absolute;right:29px;width:24px;display:flex;align-items:center;pointer-events:auto;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 0;font-size:15px;font-weight:600;letter-spacing:-.03em;color:rgba(255,255,255,.62);white-space:nowrap;transition:color .35s}
+.rg__c a:hover,.rg__c a[aria-current]{color:#fff}.rg__c a:hover{text-decoration:underline;text-decoration-color:#d2ff02;text-decoration-thickness:2px;text-underline-offset:3px}
+.rg__c a:focus-visible{outline:2px solid #d2ff02;outline-offset:-2px;border-radius:4px}
+/* la franja de las rayas se arrastra, como el anillo del zoom */
+.rg__z{position:absolute;right:0;top:0;bottom:0;width:22px;pointer-events:auto;cursor:ns-resize;touch-action:none}
+.rg__p span{position:absolute;right:0;top:0;transform:translateY(-50%);padding:5px 4px 5px 6px;border-radius:5px 0 0 5px;background:#d2ff02;color:#131313;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+@media(min-width:1600px){.rg{width:72px;font-size:14px}.rg__c i{width:7px}.rg__c i.m{width:15px}.rg__c b{right:19px}.rg__c a{right:41px;width:28px;font-size:18px}.rg__z{width:32px}.rg__p span{padding:6px 7px 6px 8px;border-radius:6px 0 0 6px}}
+}
+@media(prefers-reduced-motion:reduce){.rg{animation:none}}
+@media print{.rg{display:none!important}}
