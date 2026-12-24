@@ -1,12 +1,14 @@
 """Currículum en PDF. Uso: python3 cv.py [actual|web] salida.pdf
 El que enlaza Sobre mí es files/zhYvJEOTLeoQndvHxRXtVa8QVs.pdf (no cambiar el nombre).
-(Playwright con Chrome, segno, Pillow y numpy; fuentes: npm i @expo-google-fonts/inter @expo-google-fonts/space-grotesk)"""
+(Playwright con Chrome, segno, Pillow, numpy y OpenCV; fuentes: npm i @expo-google-fonts/inter @expo-google-fonts/space-grotesk)"""
 import base64, io, os, sys, segno
+import cv2
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ESTILO, SALIDA = sys.argv[1], os.path.abspath(sys.argv[2])
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
+LUZ = [[0x3a, 0x3f, 0x4a], [0x22, 0x26, 0x2e], [0x10, 0x12, 0x16], [0x08, 0x09, 0x0b]]
 WEB = "https://ramonvisions.github.io/"
 b64 = lambda b, m: f"data:{m};base64," + base64.b64encode(b).decode()
 fich = lambda f, m: b64(open(f, "rb").read(), m)
@@ -25,9 +27,9 @@ def sec(n, c):
 a = lambda u, t: f'<a href="{u}">{t}</a>'
 
 CUERPO = sec("Perfil", '<p class="lead">Fotógrafo con formación en iluminación, edición de vídeo y motion graphics. Con experiencia en posproducción fotográfica, conciertos y eventos, y en la imagen de un club de fútbol en redes, me muevo con soltura en equipo y detrás de la cámara.</p>') + sec("Experiencia",
-    fila("Técnico de iluminación (prácticas)", "SIAPRO", "2026", "Montaje y mantenimiento de equipos de iluminación para conciertos y eventos corporativos.") +
     fila("Ayudante de fotografía (prácticas)", "Interfilm, La Felguera", "2025", "Posproducción digital de archivos fotográficos.") +
-    fila("Gráficas para redes sociales", "C.F. Rayo Majadahonda", "2021 – 2024", "Gestión de la identidad visual del club y creación de gráficas para redes: entrenamientos, día de partido, alineaciones y marcadores.")) + sec("Proyectos",
+    fila("Gráficas para redes sociales", "C.F. Rayo Majadahonda", "2021 – 2024", "Gestión de la identidad visual del club y creación de gráficas para redes: entrenamientos, día de partido, alineaciones y marcadores.") +
+    fila("Técnico de iluminación (prácticas)", "SIAPRO", "2026", "Montaje y mantenimiento de equipos de iluminación para conciertos y eventos corporativos.")) + sec("Proyectos",
     fila("Herida Férrea", "Reportaje en equipo, CIFP Cislan", "", "Investigación y contactos, grabación, edición de vídeo y audio, y motion graphics en un reportaje sobre el barrio de El Puente (Langreo).") +
     fila("Estelas en Flor", "Exposición fotográfica", "", "Fotografía botánica que experimenta con la luz, el color y el movimiento.") +
     fila("spainformulaone", "Página propia de Fórmula 1", "", "Diseño y publicación de pósters, estadísticas y noticias, con colaboraciones con ElReyGuiri, en su momento la mayor cuenta de F1 en español.")) + sec("Formación",
@@ -49,14 +51,29 @@ footer{background:#131313;color:#fff;height:27mm;padding:0 13mm;display:flex;ali
     CAB = f'<header><div class="id"><img class="logo" src="{png(f"{RAIZ}/assets/logo-negro.png", 900)}" alt="ramonvisions"><h1>Ramón<br>Menéndez</h1><div class="role">Fotografía y creación audiovisual</div>{CONTACTO}</div><img class="photo" src="{fich(f"{AQUI}/foto.jpg", "image/jpeg")}" alt="Retrato de Ramón Menéndez"></header>'
     PIE = f'<footer><div><strong>Vamos a trabajar.</strong><span>Mira mis fotos, vídeos y diseños en mi portfolio.</span></div><a href="{WEB}"><img src="{QR}" alt="Código QR del portfolio"></a></footer>'
 else:
-    # cabecera: retrato recortado sobre la luz de la web, en una sola imagen (así el PDF pesa poco)
-    W, H, ALTO = 2100, 970, 97
+    # Cabecera en una sola imagen. No se recorta el pelo: fuera de la silueta se cambia solo el fondo de estudio de la foto
+    # por el de la cabecera y se conserva lo que la foto añade o quita sobre él, así que no se pierde ningún mechón.
+    W, H, ALTO = 2480, 1146, 97
+    foto = cv2.imread(f"{RAIZ}/img/n9jc0VO4B4hvn7rXDMTeAYSJr8.jpg", 0).astype(np.float32); fh, fw = foto.shape
+    m = np.asarray(Image.open(f"{RAIZ}/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-corte-1250.webp").split()[3]).astype(np.float32) / 255
+    fuera = (cv2.dilate(m, np.ones((61, 61))) < .02).astype(np.float32)          # estudio limpio, lejos del pelo
+    kb = lambda a, k: cv2.GaussianBlur(a, (0, 0), k)
+    est = kb(foto * fuera, 90) / np.maximum(kb(fuera, 90), 1e-3)                   # luz del estudio, también detrás de la cabeza
+    dentro = cv2.erode((m > .6).astype(np.float32), np.ones((9, 9))); dentro = kb(dentro, 7)
+    limpia = cv2.fastNlMeansDenoising(foto.astype("uint8"), None, 9, 5, 21).astype(np.float32)
+    junto = np.clip(kb(cv2.dilate(m, np.ones((5, 5))), 5), 0, 1); mezcla = limpia * (1 - junto) + foto * junto   # sin grano alrededor, mechones intactos
+    cerca = np.clip(kb(cv2.dilate(m, np.ones((61, 61))), 14), 0, 1)
+    e = 1.19 * H / fh; tam = (round(fw * e), round(fh * e)); re = lambda a: cv2.resize(a, tam, interpolation=cv2.INTER_AREA)
     y, x = np.mgrid[0:H, 0:W]; d = np.clip(np.hypot((x / W - .72) / .62, (y / H - .62) / .95), 0, 1)
-    ps, cs = [0, .4, .76, 1], np.array([[0x3a, 0x3f, 0x4a], [0x22, 0x26, 0x2e], [0x10, 0x12, 0x16], [0x08, 0x09, 0x0b]])
-    fondo = np.stack([np.interp(d, ps, cs[:, k]) for k in range(3)], -1) + np.random.default_rng(1).normal(0, 1.1, (H, W, 1))
-    im = Image.fromarray(np.clip(fondo, 0, 255).astype("uint8"))
-    r = Image.open(f"{RAIZ}/img/w/n9jc0VO4B4hvn7rXDMTeAYSJr8-corte-1250.webp").convert("RGBA"); e = 1.19 * H / r.height; r = r.resize((round(r.width * e), round(r.height * e)), Image.LANCZOS); im.paste(r, (W - r.width + 40, round(H * .02)), r)
-    b = io.BytesIO(); im.save(b, "JPEG", quality=90); FONDO = b64(b.getvalue(), "image/jpeg")
+    ps, cs = [0, .4, .76, 1], np.array(LUZ, float)
+    lienzo = np.stack([np.interp(d, ps, cs[:, k]) for k in range(3)], -1)
+    x0, y0 = W - tam[0] + round(W * .019), round(H * .02); x1, h1 = W - x0, H - y0
+    f_, g_, e_, i_, c_ = (re(a)[:h1, :x1, None] for a in (foto, mezcla, est, dentro, cerca)); z = lienzo[y0:, x0:]
+    dif = g_ - e_; dif = np.sign(dif) * np.maximum(np.abs(dif) - 1.5, 0) * c_; estudio = z + np.where(dif > 0, dif, dif * z / np.maximum(e_, 1))
+    ruido = np.random.default_rng(1).normal(0, 1.1, (H, W, 1)); lienzo += ruido
+    lienzo[y0:, x0:] = estudio * (1 - i_) + f_ * i_ + ruido[y0:, x0:] * (1 - c_)
+    im = Image.fromarray(np.clip(lienzo, 0, 255).astype("uint8"))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=92); FONDO = b64(b.getvalue(), "image/jpeg")
     CSS = BASE + f"""header{{height:{ALTO}mm;padding:11mm 13mm 8.5mm;color:#ededed;background:#08090b url({FONDO}) center/100% 100%;display:flex;flex-direction:column}}.logo{{width:27mm}}
 h1{{font:600 58pt/.87 SG;letter-spacing:-.065em;color:#e9e9e9;margin:5mm 0 0 -1.1mm}}.role{{font-size:12.5pt;font-weight:500;letter-spacing:-.02em;margin-top:4mm}}.contact{{width:118mm;color:#d9d9d9}}.contact b{{color:#d2ff02}}
 section{{border-color:#cfcfcf}}h2{{font:600 14pt/1 SG;letter-spacing:-.045em}}h3{{font-family:IN}}section:first-child{{border-top:0}}
