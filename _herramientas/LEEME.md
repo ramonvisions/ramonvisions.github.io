@@ -111,3 +111,7 @@ Rendimiento (importante para el móvil):
 
 Google Search Console:
 - La etiqueta `google-site-verification` de `index.html` demuestra a Google que la web es de Ramón. No quitarla: se perdería el acceso a Search Console.
+
+Icono de la web (círculo negro con el ojo verde):
+- `favicon-192.png` y `favicon.ico` son los que enlazan las páginas; `assets/apple-touch-icon.png` es el del móvil. Google no admite iconos SVG en sus resultados:
+  no volver a enlazar solo `favicon.svg`. Tampoco cambiarles el nombre a menudo: Google tarda días o semanas en actualizarlos.
