@@ -25,7 +25,7 @@ os.chdir(ROOT)
 # página -> enlace del menú que se marca como actual
 ACTUAL = {"index.html": "/", "works/index.html": "/works", "sobre-mi/index.html": "/sobre-mi",
           "mi-equipo/index.html": "/mi-equipo", "contacto/index.html": "/contacto"}
-EXCLUIR = {"redes/index.html"}
+EXCLUIR = {"redes/index.html", "surco/privacidad/index.html"}
 
 # álbumes en el orden de Trabajos: página, nombre (con | si va en dos líneas en el móvil), foto, --k (ancho del nombre en em), servicio de Contacto
 SIGUE = [
