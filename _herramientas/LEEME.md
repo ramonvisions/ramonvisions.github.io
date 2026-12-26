@@ -64,7 +64,7 @@ Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
   y actualiza los contadores de Trabajos, las categorías y la portada. `--ar` en `<main>` es la proporción de las fotos.
 - Categoría: cada álbum es un `<a class="ca__m">` con 1 a 3 fotos (`.a` delante, `.b` y `.c` detrás) y su palabra es el `<p class="ca__w" data-w="N">` con el mismo orden.
 - Los botones «Escríbeme» abren Contacto con la opción ya marcada: `/contacto#foto-deportiva` (el nombre de la opción en minúsculas, sin tildes y con guiones).
-- `surco/privacidad/index.html` es la política de privacidad de la app Surco. Es independiente, como Redes: lleva dentro su CSS y sus fuentes, y `build.py` no la toca. Google Play y la app enlazan a esa dirección: no cambiarla.
+- `surco/privacidad/index.html` es la política de privacidad de la app Surco. Es independiente, como Redes: lleva dentro su CSS y sus fuentes, y `build.py` no la toca. No está enlazada desde el resto de la web ni sale en Google (`noindex`): solo se llega con la dirección. Google Play y la app enlazan a esa dirección: no cambiarla.
 - `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca. Es la página de enlaces de la bio de Instagram (no la indexa Google y no lleva Analytics).
   Solo el logo y cinco botones. El efecto es el ojo del logo: se abre en grande, pasa a su sitio, parpadea, mira alrededor y sigue al dedo o al ratón. El logo va en dos imágenes sin el ojo (`assets/logo-ramon.webp` y `assets/logo-visi-ns.webp`) y el ojo está dibujado en SVG dentro de la página. Por el fondo se mueven despacio dos manchas suaves del color de acento (`.ac`). Con «reducir movimiento» todo se queda quieto.
 
