@@ -31,6 +31,9 @@
     caja = D.createElement("section"); caja.className = "ck"; caja.setAttribute("aria-label", "Aviso de cookies");
     caja.innerHTML = '<p>¿Me dejas usar cookies de Google Analytics? Solo para saber cuánta gente visita la web y qué trabajos se ven más. <a href="/cookies">Política de cookies</a></p><div><button class="btn" type="button" data-ck="0">Rechazar</button><button class="btn" type="button" data-ck="1">Aceptar</button></div>';
     caja.addEventListener("click", (e) => { const b = e.target.closest("[data-ck]"); if (b) decide(b.dataset.ck === "1"); });
+    /* en las escenas fijas (Trabajos y, en el móvil, Mi equipo) taparía los botones: espera a que la escena termine */
+    const es = D.querySelector(matchMedia("(max-width:1099.98px)").matches ? ".tr, .e3" : ".tr");
+    if (es) { caja.classList.add("esp"); const c = caja; new IntersectionObserver(([e]) => c.classList.toggle("esp", e.isIntersecting), { rootMargin: "-40% 0px -40% 0px" }).observe(es); }
     D.body.append(caja); return caja;
   };
   const v = lee();

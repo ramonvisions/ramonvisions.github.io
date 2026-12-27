@@ -433,3 +433,4 @@ html:has(body.nav-open){overflow:hidden}
 @media(min-width:810px) and (max-width:1099.98px){.ftr__bot{position:relative;padding-right:64px;min-height:48px;align-items:center}.ftr .ftr__bot .chip{position:absolute;right:0;top:0;width:48px;height:48px;min-height:0;margin:0;padding:0;font-size:0;gap:0;justify-content:center;border-radius:12px}.ftr__bot .chip svg{width:18px;height:18px;margin:0}}
 @media(max-width:809px) and (max-height:700px) and (orientation:portrait){.nav{padding-top:84px}.nav-open .nav>a{font-size:clamp(34px,min(15.2vw,10.4svh),76px)!important}.nav-open .nav__x{padding-top:14px}.nav-open .nav .nav__x a{min-height:46px}}
 body.nav-open .ck{visibility:hidden}
+.ck.esp{visibility:hidden;animation:none}

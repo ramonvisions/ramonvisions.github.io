@@ -122,3 +122,4 @@ Icono de la web (círculo negro con el ojo verde):
 - Redes (Instagram, TikTok, YouTube): están en `_partials/pie.html`, `_partials/cabecera.html` (menú del móvil) y en la lista de «Mis redes» de `efectos.js`. `/redes` lleva las suyas aparte.
 - Estelas en Flor: barrido con WebGL en `portada.js`. Solo dibuja mientras hay movimiento; sin WebGL queda la foto quieta.
 - `sizes` en el móvil: se pide 2/3 del ancho real (62vw para una foto a todo el ancho) para que en pantallas 3x no se descarguen fotos del doble de peso.
+- Aviso de cookies: en las escenas fijas (Trabajos y Mi equipo en el móvil) espera a que termine la escena, porque tapaba «Ver álbum» y el selector. Al comprobar páginas, no ocultar `.ck`: es lo que ve un visitante nuevo.
