@@ -1,0 +1,13 @@
+{
+ "name": "panel-ramonvisions",
+ "productName": "Panel ramonvisions",
+ "version": "1.0.0",
+ "description": "Lleva la web ramonvisions desde el escritorio",
+ "author": "ramonvisions",
+ "main": "main.js",
+ "private": true,
+ "devDependencies": {
+  "electron": "45.8.2",
+  "@electron/packager": "20.3.1"
+ }
+}
