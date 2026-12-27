@@ -71,3 +71,5 @@
 }
 @media(prefers-reduced-motion:reduce){.js .tr *,.js .tr__na::before{transition:none!important}}
 body:has(.tr) .ftr{margin-top:0}
+/* el nombre ya se lee en grande detrás: el pequeño queda para lectores de pantalla */
+.js .tr__p:not([data-g="-1"]) .tr__t h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -115,3 +115,10 @@ Google Search Console:
 Icono de la web (círculo negro con el ojo verde):
 - `favicon-192.png` y `favicon.ico` son los que enlazan las páginas; `assets/apple-touch-icon.png` es el del móvil. Google no admite iconos SVG en sus resultados:
   no volver a enlazar solo `favicon.svg`. Tampoco cambiarles el nombre a menudo: Google tarda días o semanas en actualizarlos.
+
+## 27-12-2026
+- `assets/marca.js` (todas las páginas con pie): el logo vivo del pie (`data-logo`) y el mapa de Asturias (`data-mapa`, en la portada y en Contacto). Se montan al acercarse; estilos `.mk-*` en `site.css`. Los trazados del logo se regeneran con `_herramientas/marca.py logo.json` y se pegan en `D`. Junto a cada mapa va «© IGN».
+- Pie: `build.py` quita «Vamos a trabajar» en las páginas que ya acaban con la ficha verde (`.es-ci`) y en Contacto. En el móvil el pie no repite el menú.
+- Redes (Instagram, TikTok, YouTube): están en `_partials/pie.html`, `_partials/cabecera.html` (menú del móvil) y en la lista de «Mis redes» de `efectos.js`. `/redes` lleva las suyas aparte.
+- Estelas en Flor: barrido con WebGL en `portada.js`. Solo dibuja mientras hay movimiento; sin WebGL queda la foto quieta.
+- `sizes` en el móvil: se pide 2/3 del ancho real (62vw para una foto a todo el ancho) para que en pantallas 3x no se descarguen fotos del doble de peso.

@@ -4,7 +4,6 @@
 @media(min-width:1280px) and (min-height:560px) and (hover:hover) and (pointer:fine){
 /* más margen a los dos lados, para que el contenido no quede pegado a la regla */
 :root{--pad:clamp(100px,7.4vw,118px)}
-.ftr__big{font-size:min(calc((100vw - 2*var(--pad))*.163),230px)}
 html.con-rg .rv-prog{display:none}
 .rg{--e:15px;display:block;position:fixed;z-index:30;right:0;top:0;bottom:0;width:84px;pointer-events:none;user-select:none;-webkit-user-select:none;font:400 11px/1 "Space Grotesk",Inter,sans-serif;color:#ededed;animation:rgEn 1.2s .9s backwards}@keyframes rgEn{from{opacity:0}}
 .rg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,11,0),rgba(8,9,11,.72) 48%,rgba(8,9,11,.84))}

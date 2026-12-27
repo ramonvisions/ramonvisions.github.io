@@ -117,7 +117,7 @@ def mosaico(s):
     it = iter(cl)
     def fig(m):
         c, x = next(it), re.sub(r' class="g\d"', "", m.group(0))
-        z = "(max-width: 809px) 94vw, 47vw" if c else "(max-width: 809px) 47vw, 24vw"
+        z = "(max-width: 809px) 62vw, 47vw" if c else "(max-width: 809px) 33vw, 24vw"  # en el móvil se pide 2/3 del ancho real: con pantallas 3x sobra nitidez y pesa la mitad
         x = re.sub(r'(<img\b[^>]*?\ssizes=")[^"]*"', lambda k: f'{k.group(1)}{z}"', x)
         return x.replace("<figure", f'<figure class="{c}"', 1) if c else x
     return re.sub(r"<figure.*?</figure>", fig, s, flags=re.S)
@@ -137,7 +137,7 @@ def siguiente(n):
     ancha = man[k][0] > man[k][1]
     return (f'<a class="sg{" sg--a" if ancha else ""}" href="/{p}" style="--k:{kk}"><i class="sg__am" aria-hidden="true" style="background-image:url(/img/amb/{b}.webp)"></i>'
             f'<span class="sg__c"><small>{t}</small> <strong class="sg__w{c}">{pal}</strong></span>'
-            f'<img loading="lazy" src="/img/{k}" alt="" width="{man[k][0]}" height="{man[k][1]}" sizes="(max-width: 809px) 78vw, 40vw"></a>')
+            f'<img loading="lazy" src="/img/{k}" alt="" width="{man[k][0]}" height="{man[k][1]}" sizes="(max-width: 809px) 52vw, 40vw"></a>')
 
 
 def compartir(s, f):
@@ -202,11 +202,16 @@ def pagina(f):
         s = re.sub(r'<section class="es-ci">.*?</section>|<a class="sg\b.*?</a>', lambda m: siguiente(n), s, count=1, flags=re.S)
         if SIGUE[n][4]:
             u = f'href="/contacto#{SIGUE[n][4]}"'
-            h, p = h.replace('hdr__cta" href="/contacto"', f'hdr__cta" {u}'), p.replace('<h2><a href="/contacto"', f"<h2><a {u}")
+            h, p = h.replace('hdr__cta" href="/contacto"', f'hdr__cta" {u}').replace('nav__ha" href="/contacto"', f'nav__ha" {u}'), p.replace('<h2><a href="/contacto"', f"<h2><a {u}")
+    if 'class="es-ci"' in s or f.startswith("contacto/"):
+        p = re.sub(r"<h2>.*?</h2>\n?", "", p, count=1, flags=re.S)  # ya hay una llamada justo encima (o es la propia página de contacto)
+    if f.startswith("contacto/"):
+        h = re.sub(r'<a class="nav__ha".*?</a>', "", h, count=1)
     s = re.sub(r'<header class="hdr">.*?</header>', lambda m: h, s, count=1, flags=re.S)
     s = re.sub(r'<footer class="ftr">.*?</footer>', lambda m: p, s, count=1, flags=re.S)
     # 2. scripts por página
-    necesita = {"portada.js": bool(re.search(r'class="intro-wrap', s)),
+    necesita = {"marca.js": 'class="ftr"' in s,
+                "portada.js": bool(re.search(r'class="intro-wrap', s)),
                 "galeria.js": bool(re.search(r'class="[^"]*\b(masonry|strip)\b', s)),
                 "regla.js": "data-rg=" in s}
     for js, si in necesita.items():

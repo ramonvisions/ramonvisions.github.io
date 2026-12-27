@@ -8,10 +8,10 @@
   /* ---- categorías y tira de la portada ---- */
   $$(".ca").forEach((ca) => {
     const ti = ca.querySelector(".ca__ti"), ms = $$(".ca__m", ca), ws = $$(".ca__w", ca), am = fondo(ca.querySelector(".es-am")); let cur = -2;
-    const pon = (i) => {
+    const pon = (i, sinPalabra) => {
       if (i === cur) return; cur = i;
       ms.forEach((m, k) => m.classList.toggle("on", k === i));
-      const hay = ws.some((w) => +w.dataset.w === i); ws.forEach((w) => w.classList.toggle("on", hay ? +w.dataset.w === i : !w.dataset.w));
+      const hay = !sinPalabra && ws.some((w) => +w.dataset.w === i); ws.forEach((w) => w.classList.toggle("on", hay ? +w.dataset.w === i : !w.dataset.w));
       am(i < 0 ? "" : mini(ms[i].querySelector(".a")));
     };
     const tira = () => ti.scrollWidth > ti.clientWidth + 4;
@@ -33,8 +33,8 @@
     addEventListener("click", (e) => { if (ti.dataset.no && ti.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     $$("[data-ir]", ca).forEach((b) => b.addEventListener("click", () => { dentro = false; ti.scrollBy({ left: +b.dataset.ir * (ms[1] ? ms[1].offsetLeft - ms[0].offsetLeft : ti.clientWidth) * (innerWidth > 1099 ? 2 : 1), behavior: "smooth" }); }));
     pon(-1);
-    /* en el móvil, la palabra general se lee primero y luego pasa a la del álbum centrado */
-    if (tira() && matchMedia("(max-width:809.98px)").matches) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (cur < 0) pon(centro()); }, 1700); }, { threshold: .5 }).observe(ti);
+    /* en el móvil, el álbum centrado se abre y tiñe el fondo; el título de la página no cambia hasta que se desliza la tira */
+    if (tira() && matchMedia("(max-width:809.98px)").matches) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (cur < 0) pon(centro(), true); }, 900); }, { threshold: .5 }).observe(ti);
   });
 
   /* ---- álbumes ---- */

@@ -148,7 +148,7 @@
   const tls = $$(".items").map((it) => { it.classList.add("tl"); return { el: it, its: $$(".it", it) }; });
 
   /* ---- scroll: portada, línea de tiempo, pie ---- */
-  const hero = $(".hero"), big = $(".ftr__big"), ftr = $(".ftr");
+  const hero = $(".hero");
 
   /* ---- texto de la portada que se ilumina al leerlo (la entrada está en portada.js) ---- */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => req());
@@ -175,11 +175,11 @@
     walk(aboutT);
   }
   const prog = document.createElement("div"); prog.className = "rv-prog"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
-  let tick = false, mx = 0, piT = 0, piH = 1, abT = 0, abH = 0, ulT = [];
+  let tick = false, mx = 0, abT = 0, abH = 0, ulT = [];
   /* posiciones medidas una vez (y al cambiar el tamaño), no en cada fotograma */
   const mide = () => {
     const caja = (el) => { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.offsetTop; return [t, el.offsetHeight]; };
-    mx = root.scrollHeight - innerHeight; if (ftr) [piT, piH] = caja(ftr); if (aboutT) [abT, abH] = caja(aboutT); ulT = uls.map((u) => caja(u)[0]);
+    mx = root.scrollHeight - innerHeight; if (aboutT) [abT, abH] = caja(aboutT); ulT = uls.map((u) => caja(u)[0]);
   };
   const pon = (el, k, v) => { const c = el._v || (el._v = {}); if (c[k] === v) return; c[k] = v; k[0] === "-" ? el.style.setProperty(k, v) : (el.style[k] = v); };
   const onScroll = () => {
@@ -195,14 +195,13 @@
       el.style.setProperty("--tl", clamp((mark - r.top) / r.height).toFixed(3));
       its.forEach((i) => i.classList.toggle("on", i.getBoundingClientRect().top < mark));
     });
-    if (big && ftr && !reduce && y + vh > piT) pon(big, "--pie", clamp((vh - piT + y) / (piH * .9)).toFixed(3));
   };
   const req = () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } };
   const mideYpinta = () => { mide(); req(); };
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", mideYpinta); addEventListener("load", mideYpinta); new ResizeObserver(mideYpinta).observe(document.body); mide(); onScroll();
 
   /* ---- texto en rodillo en la barra superior (como los Nav link de Framer) ---- */
-  $$(".hdr .nav a, .hdr .chip--ig").forEach((a) => {
+  $$(".hdr .nav > a, .hdr .chip--ig").forEach((a) => {
     if (a.querySelector(".roll")) return;
     const t = a.textContent.trim(); if (!t) return;
     a.textContent = "";
@@ -310,13 +309,14 @@ void main(){
   } catch (e) {}
 })();
 
-/* ---- botón "Mis redes": al pulsar se despliegan Instagram y TikTok ---- */
+/* ---- botón "Mis redes": al pulsar se despliegan Instagram, TikTok y YouTube ---- */
 (() => {
   const chip = document.querySelector(".hdr .chip--ig");
   if (!chip) return;
   const LINKS = [
     { t: "Instagram", u: "https://www.instagram.com/ramonvisions/", i: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>' },
     { t: "TikTok", u: "https://www.tiktok.com/@ramonvisions", i: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.4 5 4.7"/>' },
+    { t: "YouTube", u: "https://www.youtube.com/@ramonvisions", i: '<rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="m10.300 9.300 4.700 2.700-4.700 2.700z" fill="currentColor"/>' },
   ];
   const menu = document.createElement("div");
   menu.className = "rs-menu"; menu.id = "rs-menu"; menu.setAttribute("role", "menu"); menu.hidden = true;

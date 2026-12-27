@@ -74,7 +74,7 @@ html:not(.js) .ca__w:not(.on){display:none}
 .ca__ti{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:34px;padding:22px calc((100vw - var(--mw))/2) 6px;margin-top:-30px;scrollbar-width:none}.ca__ti::-webkit-scrollbar{display:none}
 .ca__m{scroll-snap-align:center}.ca--1{--ph:min(40svh,58vw)}.ca--4{--ph:min(48svh,90vw)}.ca--4 .ca__t{flex-direction:row;align-items:baseline;gap:14px}.ca__f .b,.ca--4 .ca__f .b{transform:translate(-5%,3%) rotate(-3deg) scale(.9)}.ca__f .c,.ca--4 .ca__f .c{transform:translate(5%,3%) rotate(3deg) scale(.9)}.ca__m.on .b{transform:translate(-13%,4%) rotate(-7deg) scale(.88)}.ca__m.on .c{transform:translate(13%,4%) rotate(7deg) scale(.88)}
 .es-tx{grid-template-columns:1fr}.es-ci{grid-template-columns:1fr;gap:36px}.es-ci .btn{width:100%;margin-top:-14px}
-.al .masonry{grid-template-columns:repeat(2,minmax(0,1fr))}.al .masonry :is(.g1,.g2,.g3){grid-column:1/-1;grid-row:auto;aspect-ratio:var(--ar,3/4)}
+.al .masonry{grid-template-columns:repeat(2,minmax(0,1fr))}.al .masonry figure:is(.g1,.g2,.g3){grid-column:1/-1;grid-row:auto;aspect-ratio:var(--ar,3/4)}
 .fi-r{grid-template-columns:1fr}
 }
 @media(max-width:809.98px) and (orientation:portrait){

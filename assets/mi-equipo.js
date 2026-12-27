@@ -1,5 +1,7 @@
 /* mi equipo: anillo de focales. Cada foto está hecha a la focal que indica data-fotos; entre una y otra se acerca la imagen hasta la siguiente.
    El dedo mueve el anillo (o la foto) uno a uno y al soltar sigue con inercia. En cada fotograma solo cambian dos transform; los textos, cuando cambia el número. */
+/* la frase de la portada se retira al empezar a bajar */
+(() => { const l = document.querySelector(".me__le"); if (!l) return; let ya = null; const lee = () => { const n = scrollY > 40; if (n !== ya) { ya = n; l.classList.toggle("ya", n); } }; addEventListener("scroll", lee, { passive: true }); lee(); })();
 (() => {
   const fo = document.querySelector(".fo"); if (!fo) return;
   const $ = (s) => fo.querySelector(s), MIN = 18, MAX = 200, L = Math.log(MAX / MIN), t2f = (t) => MIN * Math.exp(L * t), f2t = (f) => Math.log(f / MIN) / L;

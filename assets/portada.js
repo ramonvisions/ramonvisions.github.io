@@ -6,16 +6,17 @@
   let ims = [...co.querySelectorAll(".co__fs img")];
   /* [momento en que pasa por el centro (0-1), velocidad, arriba (svh), alto (svh)]; las de velocidad > 1 van por delante de la frase */
   const P = [[-.04, .72, 9, 27], [.03, 1.32, 58, 38], [.11, .8, 66, 25], [.17, 1.45, -3, 42], [.25, .7, 12, 24], [.31, 1.28, 60, 36], [.4, .82, 5, 30], [.46, 1.5, 56, 47], [.53, .74, 13, 23], [.6, 1.34, -4, 40], [.67, .78, 67, 26], [.75, 1.42, 57, 42], [.82, .72, 8, 28], [.9, 1.3, 0, 37], [.99, .8, 64, 28], [1.05, 1.4, 55, 41]];
+  /* en el móvil, dos filas: la de arriba por detrás de la frase y la de abajo por delante, con las alturas un poco descolocadas */
+  const M = ims.map((_, i) => { const k = i >> 1, y = [0, 3, -2, 2][k % 4]; return i % 2 ? [.035 + k * .132, 1.3, 59 + y, [36, 31, 38, 33][k % 4]] : [-.04 + k * .145, .78, 13 + y, [27, 23, 25, 29][k % 4]]; });
+  const Q = ims.map((_, i) => (movil ? M : P)[i % P.length]);
   co.classList.add("vivo");
-  ims.forEach((im, i) => { const p = P[i % P.length]; im.style.setProperty("--y", p[2]); im.style.setProperty("--h", p[3]); im.style.setProperty("--ar", (im.getAttribute("width") / im.getAttribute("height")).toFixed(3)); im.classList.toggle("d", p[1] > 1); });
-  /* en el móvil, menos fotos a la vez: cada una es una capa que hay que mover */
-  const Q = ims.map((_, i) => P[i % P.length]); if (movil) { [2, 6, 8, 12, 14].forEach((i) => ims[i]?.classList.add("so")); }
-  ims = ims.map((im, i) => ({ im, p: Q[i], v: null })).filter((o) => !o.im.classList.contains("so"));
+  ims.forEach((im, i) => { const p = Q[i]; im.style.setProperty("--y", p[2]); im.style.setProperty("--h", p[3]); im.style.setProperty("--ar", (im.getAttribute("width") / im.getAttribute("height")).toFixed(3)); im.classList.toggle("d", p[1] > 1); });
+  ims = ims.map((im, i) => ({ im, p: Q[i], v: null }));
   let W = 0, vw = 0, H = 0, alto = 0, y0 = 0, raf = 0;
   const mide = () => { vw = document.documentElement.clientWidth; W = h2.offsetWidth; H = st.offsetHeight; const r = co.getBoundingClientRect(); alto = r.height; y0 = r.top + scrollY; ims.forEach((o) => { o.w = o.im.offsetWidth; }); lee(); };
   const lee = () => {
     raf = 0; const top = y0 - scrollY; if (top + alto < -50 || top > H + 50) return;
-    const t = -top / Math.max(1, alto - H), va = W - vw * .42;
+    const u = -top / Math.max(1, alto - H), t = u < 0 ? u * .14 : u > 1 ? 1 + (u - 1) * .14 : u /* al entrar y al salir la escena casi se para: así nunca se ve vacía */, va = W - vw * .42;
     h2.style.transform = `translate3d(${(vw * .24 - va * t).toFixed(1)}px,0,0)`;
     ims.forEach((o) => { const x = vw / 2 + va * o.p[1] * (o.p[0] - t) - o.w / 2, v = x < vw + 80 && x > -o.w - 80; if (v) o.im.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; if (v !== o.v) { o.v = v; o.im.style.visibility = v ? "" : "hidden"; } });
   };
@@ -23,16 +24,47 @@
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", mide); mide(); document.fonts?.ready.then(mide); addEventListener("load", mide); new ResizeObserver(mide).observe(document.body);
 })();
 
-/* ---- Estelas en Flor: copias de la foto que siguen al ratón con retraso, como un barrido de cámara ---- */
+/* ---- Estelas en Flor: la foto se arrastra como un barrido de cámara. El ratón (o el dedo) deja estelas en la dirección en que se mueve y se borran solas; bajar por la página también la barre un poco ---- */
 (() => {
-  const ef = document.querySelector(".ef"); if (!ef || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const f = ef.querySelector(".ef__f"); let cs = null, tx = 0, ty = 0, raf = 0;
-  const paso = () => { let q = false; cs.forEach((c, k) => { const e = .14 / (1 + k * 1.1); c.x += (tx - c.x) * e; c.y += (ty - c.y) * e; if (Math.abs(tx - c.x) + Math.abs(ty - c.y) > .02) q = true; c.i.style.transform = `translate3d(${c.x.toFixed(2)}%,${c.y.toFixed(2)}%,0)`; }); raf = q ? requestAnimationFrame(paso) : 0; };
-  const mueve = (e) => {
-    if (!cs) { cs = [{ i: f, x: 0, y: 0 }]; for (let k = 0; k < 3; k++) { const c = f.cloneNode(); c.alt = ""; c.setAttribute("aria-hidden", "true"); (cs[k].i).after(c); cs.push({ i: c, x: 0, y: 0 }); } }
-    const r = ef.getBoundingClientRect(); tx = (.5 - (e.clientX - r.left) / r.width) * 13; ty = (.5 - (e.clientY - r.top) / r.height) * 13; if (!raf) raf = requestAnimationFrame(paso);
+  const ef = document.querySelector(".ef"); if (!ef || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const f = ef.querySelector(".ef__f"), NX = 56, NY = 40, U = new Float32Array(NX * NY), V = new Float32Array(NX * NY), px = new Uint8Array(NX * NY * 4);
+  let gl = null, cv = null, uz = null, raf = 0, ant = 0, ver = false, py = scrollY, barr = 0, ult = null;
+  const VS = "attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}",
+    FS = "precision mediump float;varying vec2 u;uniform sampler2D I,F;uniform vec2 z;uniform float b;float r(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 v=(texture2D(F,vec2(u.x,1.-u.y)).xy-.5020)*.8;v.y+=b;vec2 c=vec2(u.x-.5,.5-u.y)*z+.5;vec3 s=vec3(0.),m=vec3(0.);float j=r(gl_FragCoord.xy)-.5;for(int i=0;i<22;i++){vec3 t=texture2D(I,c-v*z*(float(i)+j)/21.).rgb;s+=t;m=max(m,t);}float k=min(1.,length(v)*5.);gl_FragColor=vec4(mix(s/22.,m,k*.32),1.);}";
+  const crea = () => {
+    if (cv || !f.complete || !f.naturalWidth) return; cv = document.createElement("canvas"); cv.className = "ef__f ef__c"; cv.setAttribute("aria-hidden", "true");
+    gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); if (!gl) return;
+    const P = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([t, c]) => { const h = gl.createShader(t); gl.shaderSource(h, c); gl.compileShader(h); gl.attachShader(P, h); }); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { gl = null; return; } gl.useProgram(P);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, "p"); const a = gl.getAttribLocation(P, "p"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const tex = (n) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); };
+    tex(0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, f); tex(1);
+    gl.uniform1i(gl.getUniformLocation(P, "I"), 0); gl.uniform1i(gl.getUniformLocation(P, "F"), 1); uz = [gl.getUniformLocation(P, "z"), gl.getUniformLocation(P, "b")];
+    cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); gl = null; cv.remove(); }); mide(); f.after(cv);
   };
-  ef.addEventListener("pointermove", mueve); ef.addEventListener("pointerleave", () => { tx = ty = 0; if (cs && !raf) raf = requestAnimationFrame(paso); });
+  /* mismo encuadre que la foto (object-fit:cover) */
+  const mide = () => { if (!gl) return; const w = f.offsetWidth, h = f.offsetHeight, e = Math.min(1, 1100 / w); cv.width = Math.round(w * e); cv.height = Math.round(h * e); gl.viewport(0, 0, cv.width, cv.height); const q = (w / h) / (f.naturalWidth / f.naturalHeight); gl.uniform2f(uz[0], q > 1 ? 1 : q, q > 1 ? 1 / q : 1); pinta(); };
+  const pinta = () => {
+    for (let i = 0; i < U.length; i++) { px[i * 4] = Math.max(0, Math.min(255, 128 + U[i] * 127)); px[i * 4 + 1] = Math.max(0, Math.min(255, 128 + V[i] * 127)); px[i * 4 + 3] = 255; }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, NX, NY, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.uniform1f(uz[1], barr); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const paso = (t) => {
+    raf = 0; if (!gl) return; const dt = Math.min(.05, (t - (ant || t - 16)) / 1000); ant = t; const d = Math.exp(-dt * 1.15); let mx = 0;
+    /* se borra y se extiende un poco, como tinta */
+    for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = y * NX + x, l = x ? i - 1 : i, r = x < NX - 1 ? i + 1 : i, a = y ? i - NX : i, b = y < NY - 1 ? i + NX : i; U[i] = (U[i] * .88 + (U[l] + U[r] + U[a] + U[b]) * .03) * d; V[i] = (V[i] * .88 + (V[l] + V[r] + V[a] + V[b]) * .03) * d; const m = Math.abs(U[i]) + Math.abs(V[i]); if (m > mx) mx = m; }
+    const y = scrollY, vel = (y - py) / innerHeight; py = y; barr += (Math.max(-.16, Math.min(.16, vel * 1.7)) - barr) * (1 - Math.exp(-dt * (Math.abs(vel) > .001 ? 9 : 4)));
+    pinta(); if (ver && (mx > .006 || Math.abs(barr) > .0006)) pide(); else { ant = 0; barr = 0; U.fill(0); V.fill(0); pinta(); }
+  };
+  const pide = () => { if (!raf && gl) raf = requestAnimationFrame(paso); };
+  const pinza = (cx, cy) => {
+    if (!gl) return; const r = cv.getBoundingClientRect(), x = (cx - r.left) / r.width, y = (cy - r.top) / r.height, a = ult; ult = { x, y, t: performance.now() }; if (!a || ult.t - a.t > 160) return;
+    const dx = x - a.x, dy = y - a.y, k = 7, as = r.width / r.height, R2 = .15 * .15, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / .04)), gu = Math.max(-1, Math.min(1, dx * k)), gv = Math.max(-1, Math.min(1, dy * k)); if (!gu && !gv) return;
+    for (let s = 1; s <= n; s++) { const qx = a.x + dx * s / n, qy = a.y + dy * s / n; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const ex = ((i + .5) / NX - qx) * Math.min(1.3, as), ey = (j + .5) / NY - qy, w = Math.exp(-(ex * ex + ey * ey) / R2) * .34; if (w < .004) continue; const c = j * NX + i; U[c] += (gu - U[c]) * w * Math.abs(gu || .2) * 1.6 / Math.max(1, n * .5); V[c] += (gv - V[c]) * w * Math.abs(gv || .2) * 1.6 / Math.max(1, n * .5); } }
+    pide();
+  };
+  ef.addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") pinza(e.clientX, e.clientY); }, { passive: true });
+  ef.addEventListener("touchmove", (e) => pinza(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  addEventListener("scroll", () => { if (ver) pide(); else py = scrollY; }, { passive: true }); addEventListener("resize", mide);
+  new IntersectionObserver(([e]) => { ver = e.isIntersecting; py = scrollY; if (ver) { if (f.complete && f.naturalWidth) crea(); else f.addEventListener("load", crea, { once: true }); } }, { rootMargin: "25% 0px" }).observe(ef);
 })();
 
 /* ---- entrada: al bajar, la foto se mete en la caja; «OTRA MIRADA» se queda a los lados, crece y cruza por detrás con el resto de textos; al final se firma ---- */
