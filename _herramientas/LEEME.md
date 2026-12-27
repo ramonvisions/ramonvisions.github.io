@@ -132,9 +132,9 @@ Trabajos → `/fotografia-deportiva/futbol/` (las fichas) → la página de cada
 
 Para añadir un partido:
 1. Copiar `fotografia-deportiva/cd-tuilla-vs-tineo/` a otra carpeta (por ejemplo `cd-tuilla-vs-lealtad`), poner sus fotos en la galería y cambiar `<title>`, descripción, `canonical`, `og:url` y las migas (JSON-LD).
-2. Escudos en `assets/escudos/<clave>.webp` (fondo transparente, unos 220 px de ancho) y el equipo en `equipos`. Sin archivo sale un escudo neutro con las letras de `corto`.
+2. Escudos en `assets/escudos/<clave>.webp` (fondo transparente, recortado al borde, 220 px de ancho o más; todos salen en la misma caja de 5:6) y el equipo en `equipos`. Sin archivo sale un escudo neutro con las letras de `corto`.
 3. El partido en `partidos`, del más nuevo al más antiguo: `pagina`, `local`, `visitante`, `goles` [local, visitante], `fecha` (AAAA-MM-DD), `campo`, `competicion`, `foto` (la de la ficha; se recorta en horizontal, `encuadre` la mueve: "50% 40%"), `k` y `k2` (ancho del título en em, en ordenador y en móvil: subirlos si no cabe).
 4. Su ficha del visor en `_herramientas/visor/fichas.json` (campo, mapa y cámara), y su imagen para compartir en `og.py`.
 5. `imagenes.py`, `og.py <página>` y `build.py`.
 
-Con un número impar de partidos la primera ficha ocupa todo el ancho; el resto van de dos en dos. Datos del 4-1 al Tineo: futbolasturiano.es (6-12-2026, jornada 13). Falta el escudo del CD Tineo.
+Con un número impar de partidos la primera ficha ocupa todo el ancho; el resto van de dos en dos. Datos del 4-1 al Tineo: futbolasturiano.es (6-12-2026, jornada 13). Al escudo del Tineo se le ha rellenado de blanco el arco sobre el león, como en su camiseta.

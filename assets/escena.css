@@ -67,7 +67,7 @@ html:not(.js) .ca__w:not(.on){display:none}
 .pt__d{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,2vw,34px);padding:clamp(18px,1.9vw,32px);font-size:clamp(15px,1.15vw,18px);line-height:1.35;letter-spacing:-.012em;color:var(--muted)}
 .pt__m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:clamp(8px,1.4vw,28px);color:var(--ink)}
 .pt__e{display:grid;justify-items:center;gap:14px;text-align:center}.pt__e strong{font:600 clamp(18px,1.75vw,31px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.04em}
-.pt__s{width:clamp(62px,6.4vw,112px)}.pt__s :is(img,svg){display:block;width:100%;height:auto}.es :is(.pt__s,.pt-d) path{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.42);stroke-width:2}.es :is(.pt__s,.pt-d) text{fill:#ededed;font:600 25px "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.pt__s{width:clamp(62px,6.4vw,112px)}.pt__s :is(img,svg),.pt-d :is(img,svg){display:block;aspect-ratio:5/6;object-fit:contain;background:none;border-radius:0}.pt__s :is(img,svg){width:100%;height:auto}.es :is(.pt__s,.pt-d) path{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.42);stroke-width:2}.es :is(.pt__s,.pt-d) text{fill:#ededed;font:600 25px "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
 .pt__r{display:flex;align-items:center;gap:.1em;font:600 clamp(68px,8vw,144px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.pt__r>span{font-size:.5em;color:rgba(255,255,255,.42)}
 .pt__r b{display:block;height:.92em;overflow:hidden;font-weight:inherit}.pt__r u{display:block;height:1em;text-decoration:none}.pt__r u:first-child{margin-top:-.04em}
 .pt__r i{display:block;font-style:normal;transform:translateY(calc(var(--g)*-1em));transition:transform calc(.5s + var(--g)*.2s) cubic-bezier(.45,0,.12,1) .35s}.js .pt:not(.ve) .pt__r i{transform:none}
@@ -76,7 +76,7 @@ html:not(.js) .ca__w:not(.on){display:none}
 @media(hover:hover){.pt:hover .pt__f img{transform:scale(1.045)}.pt:hover .btn{background:#e2ff52}}.pt:focus-visible{outline:2px solid var(--li);outline-offset:4px}
 @media(min-width:810px){.pt:first-child:nth-last-child(odd){grid-column:1/-1;grid-template:minmax(clamp(330px,min(32vw,46svh),560px),auto)/minmax(0,1.12fr) minmax(0,1fr)}.pt:first-child:nth-last-child(odd) .pt__f{order:0;aspect-ratio:auto}}
 /* página de un partido: el título es el marcador */
-.es-le.pt-d{display:flex;align-items:center;justify-content:flex-end;gap:18px;width:auto;max-width:none}.pt-d p{margin:0}.pt-d>span{display:flex;gap:10px}.pt-d :is(img,svg){display:block;width:clamp(38px,3.3vw,56px);height:auto}
+.es-le.pt-d{display:flex;align-items:center;justify-content:flex-end;gap:18px;width:auto;max-width:none}.pt-d p{margin:0}.pt-d>span{display:flex;gap:10px}.pt-d :is(img,svg){width:clamp(40px,3.4vw,58px);height:auto}
 .al:has(.es-w--p){--k:var(--k1);--tq:-.33}.es-w--p .go{margin-left:.2em;font-variant-numeric:tabular-nums}.es-w--p span+span .go{margin:0 .2em 0 0}.es-w--p .gu{color:#6f747d;margin:0 .04em}.es-w--p.w2{gap:0}
 @media(prefers-reduced-motion:reduce){.pt__r i,.pt__f img{transition:none}}
 /* ---- filas con título grande (Herida Férrea, Estelas) ---- */

@@ -48,6 +48,8 @@ man = json.load(open("img/w/manifest.json")) if os.path.exists("img/w/manifest.j
 
 FICHAS = json.load(open("_herramientas/visor/fichas.json"))
 PARTIDOS = json.load(open("_herramientas/partidos.json"))
+for _p in PARTIDOS["partidos"]:
+    _p["competicion"] = _p["competicion"].replace("jornada ", "jornada\u00a0")  # el número no se queda solo en otra línea
 FUTBOL = "fotografia-deportiva/futbol"
 PAGPAR = [p["pagina"] for p in PARTIDOS["partidos"]]
 WEB = "https://ramonvisions.github.io/"
@@ -99,7 +101,7 @@ def equipos(p):
 
 def escudo(k):
     if os.path.exists(f"assets/escudos/{k}.webp"):
-        return f'<img src="/assets/escudos/{k}.webp" alt="" width="220" height="242">'
+        return f'<img src="/assets/escudos/{k}.webp" alt="" width="100" height="120">'
     return ('<svg viewBox="0 0 100 110"><path d="M8 11q22 7 42-5 20 12 42 5v46c0 26-20 39-42 48C28 96 8 83 8 57z"/>'
             f'<text x="50" y="62" text-anchor="middle">{PARTIDOS["equipos"][k]["corto"]}</text></svg>')
 
