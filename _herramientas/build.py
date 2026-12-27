@@ -25,7 +25,7 @@ os.chdir(ROOT)
 # página -> enlace del menú que se marca como actual
 ACTUAL = {"index.html": "/", "works/index.html": "/works", "sobre-mi/index.html": "/sobre-mi",
           "mi-equipo/index.html": "/mi-equipo", "contacto/index.html": "/contacto"}
-EXCLUIR = {"redes/index.html", "surco/privacidad/index.html"}
+EXCLUIR = {"redes/index.html", "surco/privacidad/index.html", "diseno-grafico/conciertos/index.html"}  # la última solo redirige a Pósters
 
 # álbumes en el orden de Trabajos: página, nombre (con | si va en dos líneas en el móvil), foto, --k (ancho del nombre en em), servicio de Contacto
 SIGUE = [
@@ -35,7 +35,6 @@ SIGUE = [
     ("fotografia-de-eventos/rodajes", "Rodajes", "rodajes/01.jpg", "4.05", "foto-en-eventos"),
     ("fotos-en-estudio", "Estudio", "xdHfuZL2N7lIc3ChjkPYcMFA0.jpg", "3.75", ""),
     ("diseno-grafico/posters-deportivos", "Pósters", "qEcdehY52a5rBY7ckJnTrWN70B8.jpg", "3.85", "diseno-grafico"),
-    ("diseno-grafico/conciertos", "Vornix", "gJ9THEdAZ0wAuatiUl8EQ78NkRo.jpg", "3.4", "diseno-grafico"),
     ("diseno-grafico/rayo-majadahonda", "Rayo |Majadahonda", "j3GK4jYBPHExJXD6QgMIRQct3O4.jpg", "8.7;--k2:6.1", "diseno-grafico"),
     ("diseno-grafico/spainformulaone", "F1", "SYIKORl4u9bje6P9IrPWhta1hdw.jpg", "1.3", "diseno-grafico"),
     ("herida-ferrea", "Herida |Férrea", "AiZ9f7SFUd8Qqp2IpdFApenAYJg.jpg", "6;--k2:2.95", ""),
