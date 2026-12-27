@@ -24,6 +24,8 @@
      Fichas: data-ficha (álbum) y data-p (parámetros de cada foto) las escribe _herramientas/build.py. */
   if (!fotos.length) return;
   const sec = grids.find((g) => g.dataset.ficha), F = sec ? JSON.parse(sec.dataset.ficha) : null;
+  /* en fútbol cada partido es una galería con su ficha: título, fecha y campo cambian al pasar de una a otra */
+  const FS = new Map(grids.filter((g) => g.dataset.ficha).map((g) => [g, g === sec ? F : JSON.parse(g.dataset.ficha)])); let FL = F;
   const mov = matchMedia("(max-width:1099.98px)"), CURVA = "cubic-bezier(.16,1,.3,1)";
   const P = fotos.map((f) => { const [t, n, iso, mm, h] = (f.dataset.p || "").split("|"); return t ? { t, s: t.includes("/") ? 1 / t.split("/")[1] : +t, f: +n, iso: +iso, mm: +mm, h } : null; });
   const h1 = $("h1"), titulo = (h1?.getAttribute("aria-label") || h1?.textContent || "").trim();
@@ -88,15 +90,15 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
   const trazo = (s) => { const n = (i) => AL.indexOf(s[i]); let d = `M${n(0) * 64 + n(1) - 2048} ${n(2) * 64 + n(3) - 2048}l`; for (let i = 4; i < s.length; i += 2) d += `${n(i) - 31} ${n(i + 1) - 31} `; return d; };
   const zoom = (z) => { const m = $(".mp", v); m.dataset.z = z; const b = $(".mp__b", m); b.textContent = z ? "Asturias" : "Calle"; b.setAttribute("aria-label", z ? "Ver el mapa de Asturias" : "Acercar el mapa hasta la calle"); };
   const cargaMapa = async () => {
-    if (mapa || !F) return; mapa = 1; const m = $(".mp", v), t = $(".fi-map .fi__t", v);
-    $("h2", t).textContent = F.lugar[0];
+    if (mapa || !FL) return; mapa = 1; const m = $(".mp", v), t = $(".fi-map .fi__t", v);
+    $("h2", t).textContent = FL.lugar[0];
     try {
-      const j = await (await fetch(sec.dataset.mapas || "/assets/mapas.json")).json(), S = j.sitios[F.mapa], c = {};
+      const j = await (await fetch(sec.dataset.mapas || "/assets/mapas.json")).json(), S = j.sitios[FL.mapa], c = {};
       S.k.split("|").forEach((x) => { c[x[0]] = x.slice(2).split(" ").filter(Boolean); });
       const L = (k, cl) => c[k] ? `<path class="${cl}" pathLength="1" d="${c[k].map(trazo).join("")}"/>` : "", [px, py] = S.p;
       const zonas = (c.p || []).map((x) => `<path class="${{ "*": "sitio", "!": "playa", ".": "verde" }[x[0]]}" d="${trazo(x.slice(1))}z"/>`).join("");
       m.style.setProperty("--px", px + "px"); m.style.setProperty("--py", py + "px");
-      $("svg", m).setAttribute("aria-label", `Mapa: ${F.lugar.join(", ")}`);
+      $("svg", m).setAttribute("aria-label", `Mapa: ${FL.lugar.join(", ")}`);
       $("svg", m).innerHTML = `<g class="as"><path class="dn" d="${j.dentro}"/><path class="cj" d="${j.concejos[S.c]}"/><path class="bd" pathLength="1" d="${j.borde}"/></g>
 <g class="ca"><g transform="translate(150 100) scale(1.36)">${c.k && S.mar ? `<path class="mar" d="${trazo(c.k[0])}L${S.mar.join(" ")}z"/>` : ""}${zonas}<path class="ed" d="${(c.b || []).map((x) => trazo(x) + "z").join("")}"/>${L("w", "rio")}${L("k", "costa")}${L("t", "tren")}${L("a", "c2")}${L("A", "c1")}</g></g>
 <g class="pin"><circle class="on" r="7"/><circle class="on o2" r="7"/><circle class="pu" r="5"/></g>`;
@@ -118,6 +120,8 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
   const pon = (i, dir = 0, desde = null) => {
     cur = (i + fotos.length) % fotos.length; const n = fotos.length, vieja = capa, a = nueva(cur); capa = a;
     ct.textContent = `${cur + 1} / ${n}`;
+    const G = FS.get(fotos[cur].parentNode) || F; $(".v-alb b", v).textContent = G?.partido || titulo;
+    if (G !== FL) { const otro = G.mapa !== FL.mapa; FL = G; if (otro && mapa === 2) { mapa = 0; cargaMapa(); } }
     $$(".ph", esc).forEach((x) => { if (x !== vieja) x.remove(); }); esc.append(a);
     const dx = parseFloat(vieja?.dataset.dx) || 0, W = esc.clientWidth;
     if (reduce || !vieja) vieja?.remove();
@@ -133,7 +137,7 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
     if (dg) { const s = String(cur + 1).padStart(2, "0"), y = $("span.a", dg); $(".v-num i", v).textContent = "/" + String(n).padStart(2, "0");
       const z = document.createElement("span"); z.className = "a"; z.textContent = s; dg.replaceChildren(...(y && dir && !reduce ? [y, z] : [z]));
       if (y && dir && !reduce) { y.className = "b"; y.animate([{ transform: "none" }, { transform: `translateY(${-dir * 100}%)` }], { duration: 620, easing: CURVA, fill: "forwards" }).onfinish = () => y.remove(); z.animate([{ transform: `translateY(${dir * 100}%)` }, { transform: "none" }], { duration: 620, easing: CURVA }); } }
-    params(cur); const h = P[cur]?.h, pf = $(".fi-map .fi__t p", v); if (pf && F) pf.innerHTML = F.lugar[1] + (F.fecha ? `<span>${F.fecha}${h ? ", " + h : ""}</span>` : "");
+    params(cur); const h = P[cur]?.h, pf = $(".fi-map .fi__t p", v); if (pf && F) pf.innerHTML = FL.lugar[1] + (FL.fecha ? `<span>${FL.fecha}${h ? ", " + h : ""}</span>` : "");
     clearTimeout(pon.t); pon.t = setTimeout(() => { if (!open || n < 2) return; pre(cur + (dir || 1)); pre(cur - (dir || 1)); if (n > 3) pre(cur + 2 * (dir || 1)); }, 250);
   };
   const marca = () => { try { sessionStorage.setItem("rv-sw", "1"); } catch (e) {} hint.classList.remove("on"); clearTimeout(hT); };

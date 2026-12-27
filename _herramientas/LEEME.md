@@ -125,3 +125,15 @@ Icono de la web (círculo negro con el ojo verde):
 - Aviso de cookies: en las escenas fijas (Trabajos y Mi equipo en el móvil) espera a que termine la escena, porque tapaba «Ver álbum» y el selector. Al comprobar páginas, no ocultar `.ck`: es lo que ve un visitante nuevo.
 - Trabajos: la primera pantalla es el índice (`.tr__in`, cinco nombres a cada lado; el número lo pone `build.py` desde el álbum). «Ver álbum» (`.tr__b`) va a caballo de la foto. Los tipos (`.tr__na`) son los cinco de la portada y van en el orden de `data-g` (0 a 4). Se pasa de proyecto bajando, con las flechas de la pantalla (`.tr__fl`) o con las del teclado. Al añadir un proyecto: su `<article>`, su línea en el índice y `--N`.
 - El cartel de Vornix está en Pósters. `/diseno-grafico/conciertos/` se queda solo para redirigir allí (no borrarla: puede haber enlaces antiguos).
+
+### Partidos del álbum de fútbol
+
+El álbum `/fotografia-deportiva/cd-tuilla-vs-tineo/` va dividido por partidos. Los datos están en `_herramientas/partidos.json` y `build.py` escribe el marcador (`.pa`) delante de las fotos de cada uno. No editar los `.pa` a mano: se regeneran.
+
+Para añadir un partido:
+1. Escudos en `assets/escudos/<clave>.webp` (fondo transparente, unos 220 px de ancho) y el equipo en `equipos`. Sin archivo sale un escudo neutro con las letras de `corto`.
+2. El partido en `partidos`, del más nuevo al más antiguo: `id`, `local`, `visitante`, `goles` [local, visitante], `fecha` (AAAA-MM-DD), `campo`, `competicion`. Si no se jugó en El Candín, añadir `"ficha": {"lugar": ["Campo", "Localidad (Asturias)"], "mapa": "clave de assets/mapas.json"}`.
+3. En el HTML, sus fotos en una `<section class="wrap masonry" data-partido="id">` propia, en el mismo orden.
+4. `imagenes.py` y `build.py`. Con dos partidos o más sale solo un índice arriba para saltar a cada uno, y el visor cambia de título, fecha y mapa.
+
+Datos del 4-1 al Tineo: futbolasturiano.es (6-12-2026, jornada 13). Falta el escudo del CD Tineo.

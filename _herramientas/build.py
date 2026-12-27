@@ -46,6 +46,7 @@ man = json.load(open("img/w/manifest.json")) if os.path.exists("img/w/manifest.j
 
 
 FICHAS = json.load(open("_herramientas/visor/fichas.json"))
+PARTIDOS = json.load(open("_herramientas/partidos.json"))
 WEB = "https://ramonvisions.github.io/"
 
 # Google Analytics 4: textos legales sin él y con él. En el HTML van entre <!--ga:clave--> y <!--/ga-->
@@ -81,10 +82,56 @@ def parametros(fig):
         return ""
 
 
+def fecha(iso):
+    """2026-12-06 -> ('Domingo, 6 de diciembre de 2026', '6 de diciembre de 2026', '6 dic')"""
+    d = datetime.date.fromisoformat(iso)
+    m = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()[d.month - 1]
+    c = f"{d.day} de {m} de {d.year}"
+    return "Lunes Martes Miércoles Jueves Viernes Sábado Domingo".split()[d.weekday()] + ", " + c, c, f"{d.day} {m[:3]}"
+
+
+def marcador(p):
+    e = PARTIDOS["equipos"]
+    return f'{e[p["local"]]["nombre"]} {p["goles"][0]}–{p["goles"][1]} {e[p["visitante"]]["nombre"]}'
+
+
+def partidos(s, f):
+    """Álbum de fútbol: marcador delante de las fotos de cada partido y, si hay más de uno, índice para saltar a ellos."""
+    s = re.sub(r'<section class="pa".*?</section>\n?|<nav class="pa-i".*?</nav>\n?', "", s, flags=re.S)
+    ps = PARTIDOS["partidos"][f]
+    def equipo(k, v=""):
+        e = PARTIDOS["equipos"][k]
+        im = (f'<img src="/assets/escudos/{k}.webp" alt="" width="220" height="242">' if os.path.exists(f"assets/escudos/{k}.webp") else
+              f'<svg viewBox="0 0 100 110"><path d="M8 11q22 7 42-5 20 12 42 5v46c0 26-20 39-42 48C28 96 8 83 8 57z"/><text x="50" y="62" text-anchor="middle">{e["corto"]}</text></svg>')
+        return f'<div class="pa__e{v}"><span class="pa__s">{im}</span><strong>{e["nombre"]}</strong></div>'
+    def gol(p, i):
+        g, o = p["goles"][i], p["goles"][1 - i]
+        return f'<b class="{"ga" if g > o else "pe" if g < o else ""}" style="--g:{g}"><i>' + "".join(f"<u>{n}</u>" for n in range(g + 1)) + "</i></b>"
+    for p in ps:
+        n = PARTIDOS["equipos"]
+        t = (f'<section class="pa" id="{p["id"]}"><h2>{n[p["local"]]["nombre"]} {p["goles"][0]}, {n[p["visitante"]]["nombre"]} {p["goles"][1]}</h2><div class="pa__m" aria-hidden="true">'
+             + equipo(p["local"]) + f'<p class="pa__r">{gol(p, 0)}<span>–</span>{gol(p, 1)}</p>' + equipo(p["visitante"], " pa__e--v")
+             + f'</div><p class="pa__d"><time datetime="{p["fecha"]}">{fecha(p["fecha"])[0]}</time><span>{p["campo"]}</span><span>{p["competicion"]}</span></p></section>\n')
+        a = re.search(rf'<section class="wrap masonry"[^>]*data-partido="{p["id"]}"', s)
+        s = s[:a.start()] + t + s[a.start():]
+    if len(ps) > 1:
+        l = "".join(f'<a href="#{p["id"]}"><b>{marcador(p)}</b> <small>{fecha(p["fecha"])[2]}</small></a>' for p in ps)
+        s = s.replace('<section class="pa"', f'<nav class="pa-i" aria-label="Partidos">{l}</nav>\n<section class="pa"', 1)
+    return s
+
+
 def fichas(s, f):
     """Visor: data-ficha en la galería (_herramientas/visor/fichas.json) y data-p con los parámetros en cada foto."""
-    a = html.escape(json.dumps(FICHAS[f], ensure_ascii=False, separators=(",", ":")), quote=True)
-    s = re.sub(r'<section class="(wrap masonry)"[^>]*>', lambda m: f'<section class="{m.group(1)}" data-ficha="{a}">', s, count=1)
+    ps = {p["id"]: p for p in PARTIDOS["partidos"].get(f, [])}
+    def sec(m):
+        i = re.search(r'data-partido="([^"]+)"', m.group(0))
+        d = dict(FICHAS[f])
+        if i:  # cada partido lleva su título, su fecha y, si no es el del álbum, su campo
+            p = ps[i.group(1)]
+            d.update(p.get("ficha", {}), partido=marcador(p), fecha=fecha(p["fecha"])[1])
+        a = html.escape(json.dumps(d, ensure_ascii=False, separators=(",", ":")), quote=True)
+        return '<section class="wrap masonry"' + (f' {i.group(0)}' if i else "") + f' data-ficha="{a}">'
+    s = re.sub(r'<section class="wrap masonry"[^>]*>', sec, s)
     def fig(m):
         p = parametros(m.group(0))
         return re.sub(r"<figure\b[^>]*", lambda t: re.sub(r' data-p="[^"]*"', "", t.group(0)).replace("<figure", f'<figure data-p="{p}"' if p else "<figure", 1), m.group(0), count=1)
@@ -225,14 +272,16 @@ def pagina(f):
         s = s.replace("</head>", '<style data-src="/assets/regla.css"></style></head>', 1)
     if f in FICHAS:
         s = fichas(s, f)
+    if f in PARTIDOS["partidos"]:
+        s = partidos(s, f)
     if re.search(r'<main[^>]*class="[^"]*\bal\b', s) and 'class="wrap masonry"' in s:
-        s = mosaico(s)
+        s = re.sub(r'<section class="wrap masonry".*?</section>', lambda m: mosaico(m.group(0)), s, flags=re.S)  # cada galería cierra por su cuenta
     # 2b. CSS pequeño de una sola página: va dentro del HTML (<style data-src="/assets/x.css">) y no bloquea con otra petición
     s = re.sub(r'<link rel="stylesheet" href="/assets/(sobre-mi\.css)(?:\?v=\w+)?">', lambda m: f'<style data-src="/assets/{m.group(1)}"></style>', s)
     s = re.sub(r'<style data-src="/assets/([\w\-]+\.css)">.*?</style>', lambda m: f'<style data-src="/assets/{m.group(1)}">{open("assets/" + m.group(1)).read().strip()}</style>', s, flags=re.S)
     # 2c. Trabajos: número de fotos de cada álbum
     def cuenta(m):
-        n = len(re.findall(r'<img\b[^>]*\ssrc="/img/', re.search(r'<section class="wrap masonry".*?</section>', open(m.group(1) + "/index.html").read(), re.S).group(0)))
+        n = len(re.findall(r'<img\b[^>]*\ssrc="/img/', "".join(re.findall(r'<section class="wrap masonry".*?</section>', open(m.group(1) + "/index.html").read(), re.S))))
         u = m.group(2)
         t = m.group(3)
         return f'<{t} data-cuenta="{m.group(1)}" data-unidad="{u}">{n} {u if n == 1 else u + ("es" if u == "cartel" else "s")}</{t.split()[0]}>'

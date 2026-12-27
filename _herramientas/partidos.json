@@ -1,0 +1,29 @@
+{
+ "_": "Partidos de cada álbum, del más nuevo al más antiguo. La galería de cada uno es <section class=\"wrap masonry\" data-partido=\"id\">; build.py le pone delante su marcador. Escudos: assets/escudos/<clave>.webp (sin archivo sale un escudo neutro con las letras de «corto»).",
+ "equipos": {
+  "tuilla": {
+   "nombre": "CD Tuilla",
+   "corto": "TUI"
+  },
+  "tineo": {
+   "nombre": "CD Tineo",
+   "corto": "TIN"
+  }
+ },
+ "partidos": {
+  "fotografia-deportiva/cd-tuilla-vs-tineo/index.html": [
+   {
+    "id": "tuilla-tineo-2026-12-06",
+    "local": "tuilla",
+    "visitante": "tineo",
+    "goles": [
+     4,
+     1
+    ],
+    "fecha": "2026-12-06",
+    "campo": "El Candín, Tuilla",
+    "competicion": "Primera Asturfútbol, jornada 13"
+   }
+  ]
+ }
+}

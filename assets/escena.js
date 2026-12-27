@@ -37,6 +37,10 @@
     if (tira() && matchMedia("(max-width:809.98px)").matches) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (cur < 0) pon(centro(), true); }, 900); }, { threshold: .5 }).observe(ti);
   });
 
+  /* marcador de cada partido: los goles suben de 0 al resultado al verlo. El índice salta a su partido */
+  const pas = $$(".pa"); if (pas.length) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("ve"); } }), { threshold: .5 }); pas.forEach((p) => io.observe(p)); }
+  $$(".pa-i a").forEach((a) => a.addEventListener("click", (e) => { const d = document.getElementById(a.hash.slice(1)); if (!d || !window.rvIr) return; e.preventDefault(); window.rvIr(d.getBoundingClientRect().top + scrollY - 28); d.tabIndex = -1; d.focus({ preventScroll: true }); history.replaceState(null, "", a.hash); }));
+
   /* ---- álbumes ---- */
   const al = document.querySelector(".al");
   if (al) {
