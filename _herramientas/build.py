@@ -26,20 +26,12 @@ os.chdir(ROOT)
 # página -> enlace del menú que se marca como actual
 ACTUAL = {"index.html": "/", "works/index.html": "/works", "sobre-mi/index.html": "/sobre-mi",
           "mi-equipo/index.html": "/mi-equipo", "contacto/index.html": "/contacto"}
-EXCLUIR = {"redes/index.html", "surco/privacidad/index.html", "diseno-grafico/conciertos/index.html"}  # la última solo redirige a Pósters
+EXCLUIR = {"redes/index.html", "surco/privacidad/index.html"}
 
 # álbumes en el orden de Trabajos: página, nombre (con | si va en dos líneas en el móvil), foto, --k (ancho del nombre en em), servicio de Contacto
-SIGUE = [
-    ("fotografia-deportiva/futbol", "Fútbol", "a2wOhOc6RPDz1ayjRJpuqkkRV4.jpg", "3.25", "foto-deportiva"),
-    ("fotografia-deportiva/hurbax", "Hurbax", "j79FsTzvHANSher65KRTtRF2Ayw.jpg", "3.7", "foto-deportiva"),
-    ("fotografia-de-eventos/conciertos", "Conciertos", "4VQ9weTyOGZoA6oK48LG5vX8Ck.jpg", "5.15", "foto-en-conciertos"),
-    ("fotografia-de-eventos/rodajes", "Rodajes", "rodajes/01.jpg", "4.05", "foto-en-eventos"),
-    ("fotos-en-estudio", "Estudio", "xdHfuZL2N7lIc3ChjkPYcMFA0.jpg", "3.75", ""),
-    ("diseno-grafico/posters-deportivos", "Pósters", "qEcdehY52a5rBY7ckJnTrWN70B8.jpg", "3.85", "diseno-grafico"),
-    ("diseno-grafico/rayo-majadahonda", "Rayo |Majadahonda", "j3GK4jYBPHExJXD6QgMIRQct3O4.jpg", "8.7;--k2:6.1", "diseno-grafico"),
-    ("diseno-grafico/spainformulaone", "F1", "SYIKORl4u9bje6P9IrPWhta1hdw.jpg", "1.3", "diseno-grafico"),
-    ("herida-ferrea", "Herida |Férrea", "AiZ9f7SFUd8Qqp2IpdFApenAYJg.jpg", "6;--k2:2.95", ""),
-]
+ALBUMES = json.load(open("_herramientas/albumes.json"))
+SIGUE = [(a["pagina"], a["nombre"], a["foto"], a["k"] + (";--k2:" + a["k2"] if "k2" in a else ""), a["servicio"]) for a in ALBUMES["albumes"]]
+EXCLUIR |= set(ALBUMES["redirigidas"])
 
 cab = open("_partials/cabecera.html").read().strip()
 pie = open("_partials/pie.html").read().strip()
@@ -118,7 +110,7 @@ def partidos():
         a, b = equipos(p)
         v = open(p["pagina"] + "/index.html").read()
         fs = re.findall(r'<figure.*?\ssrc="/img/([^"]+)"', v, re.S)
-        k = p.get("foto") or fs[0]
+        k = p.get("foto") or (fs[0] if fs else next(x[2] for x in SIGUE if x[0] == FUTBOL))  # sin fotos todavía: la de Fútbol
         pri = 'loading="lazy"' if n else 'fetchpriority="high"'
         gol = lambda i: f'<b class="{signo(p, i)}" style="--g:{p["goles"][i]}"><i>' + "".join(f"<u>{x}</u>" for x in range(p["goles"][i] + 1)) + "</i></b>"
         eq = lambda c, e: f'<span class="pt__e"><span class="pt__s">{escudo(p[c])}</span><strong>{e["nombre"]}</strong></span>'
@@ -241,8 +233,8 @@ def sitemap(fs):
         n[k] = v[k] if v.get(k, [""])[0] == h else [h, hoy]
         im = list(dict.fromkeys(re.findall(r'<figure.*?\ssrc="/(img/[^"?]+\.(?:jpg|jpeg|png))"', s, re.S)))
         out.append(f"  <url><loc>{WEB}{k}</loc><lastmod>{n[k][1]}</lastmod>" + "".join(f"<image:image><image:loc>{WEB}{i}</image:loc></image:image>" for i in im) + "</url>")
-    open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(out) + "\n</urlset>\n")
-    json.dump(n, open(reg, "w"), indent=0)
+    open("sitemap.xml", "w", newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(out) + "\n</urlset>\n")
+    json.dump(n, open(reg, "w", newline="\n"), indent=0)
     return len(out)
 
 
@@ -330,7 +322,7 @@ def pagina(f):
         return t
     s = re.sub(r"<img\b[^>]*>", img, s)
     if s != o:
-        open(f, "w").write(s)
+        open(f, "w", newline="\n").write(s)
         return True
     return False
 
@@ -340,7 +332,7 @@ if __name__ == "__main__":
         import sys; sys.path.insert(0, "_herramientas"); from ambientes import crea; crea(man)  # fondos desenfocados de las fotos nuevas
     except ImportError:
         pass
-    fs = [f for f in sorted(glob.glob("**/*.html", recursive=True)) if not f.startswith("_") and f not in EXCLUIR]
+    fs = [f for f in sorted(x.replace(os.sep, "/") for x in glob.glob("**/*.html", recursive=True)) if not f.startswith("_") and f not in EXCLUIR]
     cambios = [f for f in fs if pagina(f)]
     for _ in range(2):  # los contadores de Trabajos y la portada dependen de los álbumes: se repasa hasta que nada cambia
         cambios += [f for f in fs if pagina(f) and f not in cambios]

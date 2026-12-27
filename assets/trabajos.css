@@ -48,11 +48,10 @@
 .tr__nu{min-width:118px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 /* el botón va a caballo del borde de la foto: se ve que es para abrirla */
 .js .tr .tr__b{position:absolute;left:50%;top:calc(var(--al) - var(--pb));margin:0;z-index:3;transform:translate(-50%,calc(-50% + 60px));opacity:0;box-shadow:0 10px 30px -6px rgba(0,0,0,.55);transition:opacity .2s,transform .4s,background .25s}.js .tr .on .tr__b{pointer-events:auto;opacity:1;transform:translate(-50%,-50%);transition:opacity .5s .4s,transform .8s cubic-bezier(.3,1.4,.5,1) .4s,background .25s}
-/* índice: cinco nombres a cada lado del abanico */
-.js .tr__in{position:absolute;left:var(--la);right:var(--la);bottom:calc(100lvh - var(--al) + var(--pb) - 6px);display:grid;grid-template:repeat(5,auto)/1fr 1fr;grid-auto-flow:column;opacity:0;transform:translateY(26px);transition:opacity .25s,transform .4s}.js .on .tr__in{opacity:1;transform:none;transition:opacity .7s .3s,transform .9s cubic-bezier(.16,1,.3,1) .3s}.js .on .tr__in a{pointer-events:auto;width:max-content}
-.tr__in li:nth-child(n+6) a{margin-left:auto;flex-direction:row-reverse}
-/* cinco a la izquierda y cuatro a la derecha, alineados abajo */
-@media(min-width:1100px),(orientation:landscape){.tr__in li:nth-child(6){grid-area:2/2}.tr__in li:nth-child(7){grid-area:3/2}.tr__in li:nth-child(8){grid-area:4/2}.tr__in li:nth-child(9){grid-area:5/2}}
+/* índice: la mitad de los nombres a cada lado del abanico (--fi: filas; .d: columna derecha, alineada abajo; los pone panel.py) */
+.js .tr__in{position:absolute;left:var(--la);right:var(--la);bottom:calc(100lvh - var(--al) + var(--pb) - 6px);display:grid;grid-template:repeat(var(--fi,5),auto)/1fr 1fr;grid-auto-flow:column;opacity:0;transform:translateY(26px);transition:opacity .25s,transform .4s}.js .on .tr__in{opacity:1;transform:none;transition:opacity .7s .3s,transform .9s cubic-bezier(.16,1,.3,1) .3s}.js .on .tr__in a{pointer-events:auto;width:max-content}
+.tr__in .d a{margin-left:auto;flex-direction:row-reverse}
+@media(min-width:1100px),(orientation:landscape){.tr__in .d{grid-area:var(--f)/2}}
 @media(hover:hover){.tr__in:hover a{color:rgba(255,255,255,.5)}.tr__in a:hover{color:var(--li)!important}}
 .js .tr__f img.pv{transform:none!important;opacity:0;transition:opacity .35s!important;box-shadow:none}.tr__f img.pv.ve{opacity:1!important}
 @media(min-width:1100px) and (max-height:820px){.tr__w{font-size:min(calc(var(--R)/var(--k)),25svh)}.js .tr{--ph:min(46svh,34vw)}}
@@ -68,12 +67,12 @@
 .tr[data-i="0"] .tr__fl{visibility:hidden}
 }
 @media(max-width:1099.98px) and (orientation:portrait){
-.js .tr__p[data-g="-1"]{--lh:225px;--pb:calc(var(--lh) + 134px);--ph:min(42svh,86vw,var(--al) - var(--pb) - 178px)}
+.js .tr__p[data-g="-1"]{--lh:calc(45px*var(--fi,5));--pb:calc(var(--lh) + 134px);--ph:min(42svh,86vw,var(--al) - var(--pb) - 178px)}
 .js .tr__p[data-g="-1"] .tr__t{bottom:calc(100lvh - var(--al) + var(--lh) + 88px)}.tr__i{max-width:none;font-size:16px;color:var(--muted);letter-spacing:-.012em}
 .js .tr__in{bottom:calc(100lvh - var(--al) + 80px);height:var(--lh);column-gap:16px;align-content:space-between}
-.js .on .tr__in a{width:auto}.tr__in a,.tr__in li:nth-child(n+6) a{flex-direction:column;gap:1px;margin:0;padding:2px 0}.tr__in span{font-size:clamp(18px,4.9vw,30px);line-height:1.1}.tr__in small{font-size:13px;line-height:1.3}
+.js .on .tr__in a{width:auto}.tr__in a,.tr__in .d a{flex-direction:column;gap:1px;margin:0;padding:2px 0}.tr__in span{font-size:clamp(18px,4.9vw,30px);line-height:1.1}.tr__in small{font-size:13px;line-height:1.3}
 }
-@media(max-width:1099.98px) and (max-height:719px) and (orientation:portrait){.js .tr__p[data-g="-1"]{--lh:172px}.tr__in small{display:none}.tr__in a{padding:7px 0!important}}
+@media(max-width:1099.98px) and (max-height:719px) and (orientation:portrait){.js .tr__p[data-g="-1"]{--lh:calc(34.4px*var(--fi,5))}.tr__in small{display:none}.tr__in a{padding:7px 0!important}}
 /* móvil: «Diseño» a secas para que quepan los cinco tipos; los nombres dobles, en dos líneas */
 @media(max-width:809.98px) and (orientation:portrait){
 .tr__na button{font-size:clamp(12.5px,3.55vw,15px);letter-spacing:-.02em}.tr__na button span{display:none}
@@ -95,6 +94,6 @@ body:has(.tr) .ftr{margin-top:0}
 /* el nombre ya se lee en grande detrás: el pequeño queda para lectores de pantalla */
 .js .tr__p:not([data-g="-1"]) .tr__t h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:389.98px) and (orientation:portrait){.tr__fl button{width:44px;height:44px}.tr__nu{min-width:52px;font-size:15px}.tr__t .tr__c,.tr__n{font-size:14px!important;letter-spacing:-.02em}}
-@media(min-width:600px) and (max-width:1099.98px) and (orientation:portrait){.js .tr__p[data-g="-1"]{--lh:300px;--ph:min(38svh,var(--al) - var(--pb) - var(--R)/4.15 - 90px)}}
+@media(min-width:600px) and (max-width:1099.98px) and (orientation:portrait){.js .tr__p[data-g="-1"]{--lh:calc(60px*var(--fi,5));--ph:min(38svh,var(--al) - var(--pb) - var(--R)/4.15 - 90px)}}
 @media(max-width:809.98px) and (orientation:portrait){.js .tr{--al:max(100svh,520px)}.js .tr__st{min-height:520px}}
 @media(max-width:339.98px){.tr__t>*{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr__t .tr__i{max-width:none;white-space:normal}.tr__na button{padding:0 2px;font-size:12px}}

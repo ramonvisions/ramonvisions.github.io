@@ -4,7 +4,6 @@ Hace falta Playwright con Chrome. Solo hay que volver a lanzarlo si cambia el t�
 Uso:  python3 _herramientas/og.py [página …]      build.py pone después cada imagen en su página.
 """
 import http.server, os, sys, threading
-from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRIO = ["a2wOhOc6RPDz1ayjRJpuqkkRV4", "4VQ9weTyOGZoA6oK48LG5vX8Ck", "qEcdehY52a5rBY7ckJnTrWN70B8"]
@@ -30,6 +29,22 @@ P = {
     "diseno-grafico-spainformulaone": ("F1", "Diseños para spainformulaone", []),
     "herida-ferrea": ("Herida Férrea", "Reportaje social en Langreo", ["AiZ9f7SFUd8Qqp2IpdFApenAYJg"]),
 }
+# álbumes y partidos creados con el Panel: su nombre y las tres primeras fotos
+def _nuevas():
+    import json, re
+    lee = lambda f: open(os.path.join(ROOT, *f.split("/")), encoding="utf-8").read()
+    j = json.loads(lee("_herramientas/partidos.json")); e = j["equipos"]
+    for a in json.loads(lee("_herramientas/albumes.json"))["albumes"]:
+        k = a["pagina"].replace("/", "-")
+        if k not in P:
+            t = re.search(r'<p class="es-le[^"]*">(.*?)</p>', lee(a["pagina"] + "/index.html"), re.S)
+            P[k] = (a["nombre"].replace("|", ""), t.group(1) if t and len(t.group(1)) < 60 else "ramonvisions", [])
+    for p in j["partidos"]:
+        k = p["pagina"].replace("/", "-"); y, m, d = p["fecha"].split("-")
+        P.setdefault(k, (f'{e[p["local"]]["titulo"]} {p["goles"][0]}–{p["goles"][1]} {e[p["visitante"]]["titulo"]}', f"{int(d)}/{int(m)}/{y}", []))
+
+
+_nuevas()
 CSS = """*{box-sizing:border-box;margin:0}@font-face{font-family:SG;src:url(/fonts/space-grotesk-latin-wght-normal.woff2);font-weight:300 700}@font-face{font-family:IN;src:url(/fonts/inter-latin-wght-normal.woff2);font-weight:100 900}
 body{width:1200px;height:630px;overflow:hidden;position:relative;background:radial-gradient(ellipse 60% 76% at 50% 62%,#3a3f4a 0,#22262e 42%,#101216 76%,#08090b 100%);color:#ededed}
 .am{position:absolute;inset:-12%;background:center/cover;opacity:.9}.am+i{position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 50% 50%,rgba(8,9,11,0),rgba(8,9,11,.72))}
@@ -44,8 +59,8 @@ def fotos(slug):
     """Las tres primeras fotos del álbum, o la portada de cada álbum en las categorías."""
     import re
     for d, _, fs in os.walk(ROOT):
-        if "index.html" in fs and os.path.relpath(d, ROOT).replace("/", "-") == slug:
-            s = open(d + "/index.html").read()
+        if "index.html" in fs and os.path.relpath(d, ROOT).replace(os.sep, "-") == slug:
+            s = open(d + "/index.html", encoding="utf-8").read()
             r = re.findall(r'<img class="a"[^>]*\ssrc="/img/([^"]+)\.\w+"', s) or re.findall(r'<figure.*?\ssrc="/img/([^"]+)\.\w+"', s, re.S)
             r = r[:3]
             return [r[1], r[0], r[2]] if len(r) == 3 else r
@@ -76,6 +91,7 @@ const w=document.querySelector('.w'),r=document.createRange();r.selectNodeConten
 const y=document.querySelector('.f')?236:document.querySelector('.m')?330:270;const base=ba?y-.2*fs:y+.07*fs;w.style.top=(base-.846*fs)+'px';return [t,Math.round(fs),Math.round(base-.71*fs)]}"""
 
 if __name__ == "__main__":
+    from playwright.sync_api import sync_playwright
     class H(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a, **k): super().__init__(*a, directory=ROOT, **k)
         def log_message(self, *a): pass

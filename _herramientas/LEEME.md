@@ -130,11 +130,18 @@ Icono de la web (círculo negro con el ojo verde):
 
 Trabajos → `/fotografia-deportiva/futbol/` (las fichas) → la página de cada partido con sus fotos. Los datos están en `_herramientas/partidos.json`; `build.py` escribe las fichas (`.pt`), el título y la cabecera de cada partido. No editarlos a mano: se regeneran.
 
-Para añadir un partido:
-1. Copiar `fotografia-deportiva/cd-tuilla-vs-tineo/` a otra carpeta (por ejemplo `cd-tuilla-vs-lealtad`), poner sus fotos en la galería y cambiar `<title>`, descripción, `canonical`, `og:url` y las migas (JSON-LD).
-2. Escudos en `assets/escudos/<clave>.webp` (fondo transparente, recortado al borde, 220 px de ancho o más; todos salen en la misma caja de 5:6) y el equipo en `equipos`. Sin archivo sale un escudo neutro con las letras de `corto`.
-3. El partido en `partidos`, del más nuevo al más antiguo: `pagina`, `local`, `visitante`, `goles` [local, visitante], `fecha` (AAAA-MM-DD), `campo`, `competicion`, `foto` (la de la ficha; se recorta en horizontal, `encuadre` la mueve: "50% 40%"), `k` y `k2` (ancho del título en em, en ordenador y en móvil: subirlos si no cabe).
-4. Su ficha del visor en `_herramientas/visor/fichas.json` (campo, mapa y cámara), y su imagen para compartir en `og.py`.
-5. `imagenes.py`, `og.py <página>` y `build.py`.
+Lo normal es añadirlos con el **Panel** (abajo). A mano: `python3 _herramientas/panel.py equipo '{"nombre": …, "archivo": "escudo.png"}'`, `… partido '{"local": "tuilla", "visitante": …, "goles": [1, 0], "fecha": "AAAA-MM-DD", "campo": …, "localidad": …, "competicion": …}'`, `… anade_fotos '{"pagina": …, "rutas": […]}'`, `og.py <página>` y `build.py`. Escudos en `assets/escudos/<clave>.webp` (sin archivo sale uno neutro). `encuadre` mueve la foto de la ficha: "50% 40%".
 
 Con un número impar de partidos la primera ficha ocupa todo el ancho; el resto van de dos en dos. Datos del 4-1 al Tineo: futbolasturiano.es (6-12-2026, jornada 13). Al escudo del Tineo se le ha rellenado de blanco el arco sobre el león, como en su camiseta.
+
+## Panel ramonvisions (app de Windows)
+
+App para llevar la web sin tocar código: ver álbumes, crear álbumes y partidos, subir, ordenar y quitar fotos, portada, descripciones, vista previa, publicar y deshacer. Guarda una copia de este repositorio en `%LOCALAPPDATA%\\Panel ramonvisions\\web`, trabaja ahí y publica con Git.
+
+- **La app solo es la ventana.** Todo lo que cambia páginas está aquí, en `_herramientas/panel.py`, y la app usa siempre la versión publicada. Si se cambia el diseño de Trabajos, de las categorías, de la portada o de los álbumes, hay que revisar `panel.py` y `_herramientas/plantillas/`.
+- `_herramientas/albumes.json`: álbumes, orden y «Siguiente álbum» (antes estaba en `build.py`). `redirigidas`: páginas quitadas que llevan a otra; no borrarlas.
+- Un álbum creado con el Panel lleva `data-panel` en su `<main>`: su título se puede cambiar y su hueco de foto sigue la forma de la mayoría de sus fotos.
+- Las fotos entran en `img/<álbum>/<huella>.jpg` a 2048 px, en sRGB, sin ubicación ni número de serie; solo quedan cámara, objetivo y parámetros.
+- Comprobación después de tocar `panel.py`: crear un álbum y un partido, montar, quitarlos y montar; Trabajos, categorías y portada tienen que quedar idénticas (`git diff`).
+- `estado()` devuelve `"app": 1`. Subirlo solo si la app instalada deja de servir: avisará de que hace falta una nueva.
+- `build.py`, `imagenes.py`, `og.py` y `panel.py` tienen que funcionar igual en Windows (rutas con `/`, archivos con `\n`, sin depender de nada más que Pillow).

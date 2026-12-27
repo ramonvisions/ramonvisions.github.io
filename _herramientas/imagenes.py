@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W=[400,640,800,1280,1920]
 def job(f):
-  rel=os.path.relpath(f,ROOT+'/img'); base=os.path.splitext(rel)[0]
+  rel=os.path.relpath(f,ROOT+'/img').replace(os.sep,'/'); base=os.path.splitext(rel)[0]
   im=Image.open(f); im=ImageOps.exif_transpose(im)
   icc=im.info.get('icc_profile')
   if icc:  # perfiles que no son sRGB (p. ej. Adobe RGB): convertir a sRGB para que los colores no cambien
@@ -26,8 +26,8 @@ def job(f):
     if tw==w: break
   return rel,w,h,out
 if __name__=='__main__':
-  fs=[f for f in glob.glob(ROOT+'/img/**/*',recursive=True) if os.path.isfile(f) and '/img/w/' not in f and f.lower().endswith(('.jpg','.jpeg','.png'))]
+  fs=[f for f in glob.glob(ROOT+'/img/**/*',recursive=True) if os.path.isfile(f) and '/img/w/' not in f.replace(os.sep,'/') and f.lower().endswith(('.jpg','.jpeg','.png'))]
   with ProcessPoolExecutor(2) as ex:
     res=list(ex.map(job,fs))
-  import json; json.dump({r[0]:[r[1],r[2],r[3]] for r in res},open(ROOT+'/img/w/manifest.json','w'))
+  import json; json.dump({r[0]:[r[1],r[2],r[3]] for r in res},open(ROOT+'/img/w/manifest.json','w',newline='\n'))
   print(len(res))

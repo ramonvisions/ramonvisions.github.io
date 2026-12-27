@@ -1,0 +1,15 @@
+{
+ "_": "Álbumes en el orden de Trabajos («nombre» con | si va en dos líneas en el móvil; «k» y «k2»: su ancho en em; «servicio»: opción de Contacto). Los cambia el Panel (panel.py). «redirigidas»: páginas antiguas que solo llevan a otra; no borrarlas.",
+ "albumes": [
+  {"pagina": "fotografia-deportiva/futbol", "nombre": "Fútbol", "foto": "a2wOhOc6RPDz1ayjRJpuqkkRV4.jpg", "k": "3.25", "servicio": "foto-deportiva"},
+  {"pagina": "fotografia-deportiva/hurbax", "nombre": "Hurbax", "foto": "j79FsTzvHANSher65KRTtRF2Ayw.jpg", "k": "3.7", "servicio": "foto-deportiva"},
+  {"pagina": "fotografia-de-eventos/conciertos", "nombre": "Conciertos", "foto": "4VQ9weTyOGZoA6oK48LG5vX8Ck.jpg", "k": "5.15", "servicio": "foto-en-conciertos"},
+  {"pagina": "fotografia-de-eventos/rodajes", "nombre": "Rodajes", "foto": "rodajes/01.jpg", "k": "4.05", "servicio": "foto-en-eventos"},
+  {"pagina": "fotos-en-estudio", "nombre": "Estudio", "foto": "xdHfuZL2N7lIc3ChjkPYcMFA0.jpg", "k": "3.75", "servicio": ""},
+  {"pagina": "diseno-grafico/posters-deportivos", "nombre": "Pósters", "foto": "qEcdehY52a5rBY7ckJnTrWN70B8.jpg", "k": "3.85", "servicio": "diseno-grafico"},
+  {"pagina": "diseno-grafico/rayo-majadahonda", "nombre": "Rayo |Majadahonda", "foto": "j3GK4jYBPHExJXD6QgMIRQct3O4.jpg", "k": "8.7", "k2": "6.1", "servicio": "diseno-grafico"},
+  {"pagina": "diseno-grafico/spainformulaone", "nombre": "F1", "foto": "SYIKORl4u9bje6P9IrPWhta1hdw.jpg", "k": "1.3", "servicio": "diseno-grafico"},
+  {"pagina": "herida-ferrea", "nombre": "Herida |Férrea", "foto": "AiZ9f7SFUd8Qqp2IpdFApenAYJg.jpg", "k": "6", "k2": "2.95", "servicio": ""}
+ ],
+ "redirigidas": ["diseno-grafico/conciertos/index.html"]
+}
