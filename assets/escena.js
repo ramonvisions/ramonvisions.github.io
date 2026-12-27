@@ -37,14 +37,13 @@
     if (tira() && matchMedia("(max-width:809.98px)").matches) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (cur < 0) pon(centro(), true); }, 900); }, { threshold: .5 }).observe(ti);
   });
 
-  /* marcador de cada partido: los goles suben de 0 al resultado al verlo. El índice salta a su partido */
-  const pas = $$(".pa"); if (pas.length) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("ve"); } }), { threshold: .5 }); pas.forEach((p) => io.observe(p)); }
-  $$(".pa-i a").forEach((a) => a.addEventListener("click", (e) => { const d = document.getElementById(a.hash.slice(1)); if (!d || !window.rvIr) return; e.preventDefault(); window.rvIr(d.getBoundingClientRect().top + scrollY - 28); d.tabIndex = -1; d.focus({ preventScroll: true }); history.replaceState(null, "", a.hash); }));
+  /* fichas de los partidos: los goles suben de 0 al resultado al verlas */
+  const pts = $$(".pt"); if (pts.length) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("ve"); } }), { threshold: .4 }); pts.forEach((p) => io.observe(p)); }
 
   /* ---- álbumes ---- */
   const al = document.querySelector(".al");
   if (al) {
-    const caja = al.querySelector(".al__fo .es-am"), am = caja && fondo(caja), figs = $$(".masonry figure, .expo figure, .strip figure, .strip img", al); let t = 0;
+    const caja = al.querySelector(".al__fo .es-am"), am = caja && fondo(caja), figs = $$(".masonry figure, .expo figure, .strip figure, .strip img, .pt__f", al); let t = 0;
     if (am && figs.length) {
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const im = e.target.matches("img") ? e.target : e.target.querySelector("img"); if (!im) return; clearTimeout(t); t = setTimeout(() => am(mini(im)), 120); }), { rootMargin: "-48% 0px -48% 0px" });
       figs.forEach((f) => io.observe(f)); const p = figs[0].matches("img") ? figs[0] : figs[0].querySelector("img"); if (p) am(mini(p));

@@ -12,7 +12,8 @@ Qué hace en cada página (salvo /redes/, que es independiente):
   6. Google Analytics: si _partials/analitica.json tiene un ID ("ga4": "G-XXXXXXXXXX"), añade el aviso de cookies
      (assets/consentimiento.js) y los textos legales que le corresponden. Con el ID vacío no pone nada.
   7. Al final de cada álbum pone el siguiente (SIGUE, abajo) y lleva «Vamos a trabajar» al servicio que corresponde.
-  8. Escribe sitemap.xml con las fotos de cada página y la fecha de su último cambio (_herramientas/sitemap.json).
+  8. Fútbol: escribe las fichas de los partidos y el título de cada uno (_herramientas/partidos.json).
+  9. Escribe sitemap.xml con las fotos de cada página y la fecha de su último cambio (_herramientas/sitemap.json).
 
 Uso:  python3 _herramientas/imagenes.py   (solo si hay fotos nuevas)
       python3 _herramientas/build.py
@@ -29,7 +30,7 @@ EXCLUIR = {"redes/index.html", "surco/privacidad/index.html", "diseno-grafico/co
 
 # álbumes en el orden de Trabajos: página, nombre (con | si va en dos líneas en el móvil), foto, --k (ancho del nombre en em), servicio de Contacto
 SIGUE = [
-    ("fotografia-deportiva/cd-tuilla-vs-tineo", "Fútbol", "a2wOhOc6RPDz1ayjRJpuqkkRV4.jpg", "3.25", "foto-deportiva"),
+    ("fotografia-deportiva/futbol", "Fútbol", "a2wOhOc6RPDz1ayjRJpuqkkRV4.jpg", "3.25", "foto-deportiva"),
     ("fotografia-deportiva/hurbax", "Hurbax", "j79FsTzvHANSher65KRTtRF2Ayw.jpg", "3.7", "foto-deportiva"),
     ("fotografia-de-eventos/conciertos", "Conciertos", "4VQ9weTyOGZoA6oK48LG5vX8Ck.jpg", "5.15", "foto-en-conciertos"),
     ("fotografia-de-eventos/rodajes", "Rodajes", "rodajes/01.jpg", "4.05", "foto-en-eventos"),
@@ -47,6 +48,8 @@ man = json.load(open("img/w/manifest.json")) if os.path.exists("img/w/manifest.j
 
 FICHAS = json.load(open("_herramientas/visor/fichas.json"))
 PARTIDOS = json.load(open("_herramientas/partidos.json"))
+FUTBOL = "fotografia-deportiva/futbol"
+PAGPAR = [p["pagina"] for p in PARTIDOS["partidos"]]
 WEB = "https://ramonvisions.github.io/"
 
 # Google Analytics 4: textos legales sin él y con él. En el HTML van entre <!--ga:clave--> y <!--/ga-->
@@ -83,55 +86,68 @@ def parametros(fig):
 
 
 def fecha(iso):
-    """2026-12-06 -> ('Domingo, 6 de diciembre de 2026', '6 de diciembre de 2026', '6 dic')"""
+    """2026-12-06 -> ('Domingo, 6 de diciembre de 2026', '6 de diciembre de 2026')"""
     d = datetime.date.fromisoformat(iso)
     m = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()[d.month - 1]
     c = f"{d.day} de {m} de {d.year}"
-    return "Lunes Martes Miércoles Jueves Viernes Sábado Domingo".split()[d.weekday()] + ", " + c, c, f"{d.day} {m[:3]}"
+    return "Lunes Martes Miércoles Jueves Viernes Sábado Domingo".split()[d.weekday()] + ", " + c, c
 
 
-def marcador(p):
-    e = PARTIDOS["equipos"]
-    return f'{e[p["local"]]["nombre"]} {p["goles"][0]}–{p["goles"][1]} {e[p["visitante"]]["nombre"]}'
+def equipos(p):
+    return [PARTIDOS["equipos"][p[k]] for k in ("local", "visitante")]
 
 
-def partidos(s, f):
-    """Álbum de fútbol: marcador delante de las fotos de cada partido y, si hay más de uno, índice para saltar a ellos."""
-    s = re.sub(r'<section class="pa".*?</section>\n?|<nav class="pa-i".*?</nav>\n?', "", s, flags=re.S)
-    ps = PARTIDOS["partidos"][f]
-    def equipo(k, v=""):
-        e = PARTIDOS["equipos"][k]
-        im = (f'<img src="/assets/escudos/{k}.webp" alt="" width="220" height="242">' if os.path.exists(f"assets/escudos/{k}.webp") else
-              f'<svg viewBox="0 0 100 110"><path d="M8 11q22 7 42-5 20 12 42 5v46c0 26-20 39-42 48C28 96 8 83 8 57z"/><text x="50" y="62" text-anchor="middle">{e["corto"]}</text></svg>')
-        return f'<div class="pa__e{v}"><span class="pa__s">{im}</span><strong>{e["nombre"]}</strong></div>'
-    def gol(p, i):
-        g, o = p["goles"][i], p["goles"][1 - i]
-        return f'<b class="{"ga" if g > o else "pe" if g < o else ""}" style="--g:{g}"><i>' + "".join(f"<u>{n}</u>" for n in range(g + 1)) + "</i></b>"
-    for p in ps:
-        n = PARTIDOS["equipos"]
-        t = (f'<section class="pa" id="{p["id"]}"><h2>{n[p["local"]]["nombre"]} {p["goles"][0]}, {n[p["visitante"]]["nombre"]} {p["goles"][1]}</h2><div class="pa__m" aria-hidden="true">'
-             + equipo(p["local"]) + f'<p class="pa__r">{gol(p, 0)}<span>–</span>{gol(p, 1)}</p>' + equipo(p["visitante"], " pa__e--v")
-             + f'</div><p class="pa__d"><time datetime="{p["fecha"]}">{fecha(p["fecha"])[0]}</time><span>{p["campo"]}</span><span>{p["competicion"]}</span></p></section>\n')
-        a = re.search(rf'<section class="wrap masonry"[^>]*data-partido="{p["id"]}"', s)
-        s = s[:a.start()] + t + s[a.start():]
-    if len(ps) > 1:
-        l = "".join(f'<a href="#{p["id"]}"><b>{marcador(p)}</b> <small>{fecha(p["fecha"])[2]}</small></a>' for p in ps)
-        s = s.replace('<section class="pa"', f'<nav class="pa-i" aria-label="Partidos">{l}</nav>\n<section class="pa"', 1)
-    return s
+def escudo(k):
+    if os.path.exists(f"assets/escudos/{k}.webp"):
+        return f'<img src="/assets/escudos/{k}.webp" alt="" width="220" height="242">'
+    return ('<svg viewBox="0 0 100 110"><path d="M8 11q22 7 42-5 20 12 42 5v46c0 26-20 39-42 48C28 96 8 83 8 57z"/>'
+            f'<text x="50" y="62" text-anchor="middle">{PARTIDOS["equipos"][k]["corto"]}</text></svg>')
+
+
+def signo(p, i):
+    g, o = p["goles"][i], p["goles"][1 - i]
+    return "ga" if g > o else "pe" if g < o else "em"
+
+
+def partidos():
+    """/fotografia-deportiva/futbol/: una ficha rectangular por partido; al pulsarla se abren sus fotos."""
+    out = []
+    for n, p in enumerate(PARTIDOS["partidos"]):
+        a, b = equipos(p)
+        v = open(p["pagina"] + "/index.html").read()
+        fs = re.findall(r'<figure.*?\ssrc="/img/([^"]+)"', v, re.S)
+        k = p.get("foto") or fs[0]
+        pri = 'loading="lazy"' if n else 'fetchpriority="high"'
+        gol = lambda i: f'<b class="{signo(p, i)}" style="--g:{p["goles"][i]}"><i>' + "".join(f"<u>{x}</u>" for x in range(p["goles"][i] + 1)) + "</i></b>"
+        eq = lambda c, e: f'<span class="pt__e"><span class="pt__s">{escudo(p[c])}</span><strong>{e["nombre"]}</strong></span>'
+        out.append(f'<a class="pt" href="/{p["pagina"]}">'
+                   f'<span class="pt__d"><time datetime="{p["fecha"]}">{fecha(p["fecha"])[0]}</time>'
+                   f'<span class="pt__m">{eq("local", a)}<span class="sr-only">{p["goles"][0]}–{p["goles"][1]}</span><span class="pt__r" aria-hidden="true">{gol(0)}<span>–</span>{gol(1)}</span>{eq("visitante", b)}</span>'
+                   f'<span class="pt__p"><span>{p["campo"]}<br>{p["competicion"]}</span><span class="btn">Ver {len(fs)} fotos</span></span></span>'
+                   f'<span class="pt__f"><img {pri} src="/img/{k}" alt="" width="{man[k][0]}" height="{man[k][1]}" style="object-position:{p.get("encuadre", "50% 40%")}" sizes="(max-width: 809px) 66vw, 48vw"></span></a>')
+    return "\n".join(out)
+
+
+def partido(s, f):
+    """Página de un partido: el título enorme es el propio marcador, y arriba van los escudos, la fecha y el campo."""
+    p = next(x for x in PARTIDOS["partidos"] if x["pagina"] == os.path.dirname(f))
+    a, b = equipos(p)
+    n = iter(range(99))
+    let = lambda t, c="": "".join(f'<b aria-hidden="true"{f" class={chr(34)}{c}{chr(34)}" if c else ""} style="--n:{next(n)}">{x}</b>' for x in t)
+    h = (f'<h1 class="es-w w2 es-w--p" aria-label="{a["nombre"]} {p["goles"][0]}–{p["goles"][1]} {b["nombre"]}"><span>{let(a["titulo"])}{let([p["goles"][0]], "go " + signo(p, 0))}{let("–", "gu")}</span>'
+         f'<span>{let([p["goles"][1]], "go " + signo(p, 1))}{let(b["titulo"])}</span><small class="es-s"><i data-n></i></small></h1>')
+    s = re.sub(r'<h1 class="es-w.*?</h1>', lambda m: h, s, count=1, flags=re.S)
+    d = (f'<div class="es-le pt-d"><span aria-hidden="true">{escudo(p["local"])}{escudo(p["visitante"])}</span><p><time datetime="{p["fecha"]}">{fecha(p["fecha"])[1]}</time><br>{p["campo"]}<br>{p["competicion"]}</p></div>')
+    s = re.sub(r'<p class="es-le">.*?</p>|<div class="es-le pt-d">.*?</div>', lambda m: d, s, count=1, flags=re.S)
+    return re.sub(r'(<main[^>]*style=")[^"]*', lambda m: f'{m.group(1)}--ar:3/4;--k1:{p["k"]};--k2:{p["k2"]}', s, count=1)
 
 
 def fichas(s, f):
     """Visor: data-ficha en la galería (_herramientas/visor/fichas.json) y data-p con los parámetros en cada foto."""
-    ps = {p["id"]: p for p in PARTIDOS["partidos"].get(f, [])}
-    def sec(m):
-        i = re.search(r'data-partido="([^"]+)"', m.group(0))
-        d = dict(FICHAS[f])
-        if i:  # cada partido lleva su título, su fecha y, si no es el del álbum, su campo
-            p = ps[i.group(1)]
-            d.update(p.get("ficha", {}), partido=marcador(p), fecha=fecha(p["fecha"])[1])
-        a = html.escape(json.dumps(d, ensure_ascii=False, separators=(",", ":")), quote=True)
-        return '<section class="wrap masonry"' + (f' {i.group(0)}' if i else "") + f' data-ficha="{a}">'
-    s = re.sub(r'<section class="wrap masonry"[^>]*>', sec, s)
+    d = dict(FICHAS[f])
+    d.update({"fecha": fecha(p["fecha"])[1] for p in PARTIDOS["partidos"] if p["pagina"] == os.path.dirname(f)})
+    a = html.escape(json.dumps(d, ensure_ascii=False, separators=(",", ":")), quote=True)
+    s = re.sub(r'<section class="(wrap masonry)"[^>]*>', lambda m: f'<section class="{m.group(1)}" data-ficha="{a}">', s, count=1)
     def fig(m):
         p = parametros(m.group(0))
         return re.sub(r"<figure\b[^>]*", lambda t: re.sub(r' data-p="[^"]*"', "", t.group(0)).replace("<figure", f'<figure data-p="{p}"' if p else "<figure", 1), m.group(0), count=1)
@@ -175,7 +191,7 @@ def huella(path):
 
 def siguiente(n):
     """Bloque final de un álbum: el nombre del siguiente, enorme, detrás de su foto."""
-    p, w, k, kk, _ = SIGUE[(n + 1) % len(SIGUE)]
+    p, w, k, kk, _ = SIGUE[(n + 1) % len(SIGUE)]  # el último partido lleva al álbum que sigue a Fútbol
     b = os.path.splitext(k)[0]
     c = ("" if not re.search("[gjpqy]", w) else " ba") + (" w2" if "|" in w else "")
     t = "Siguiente álbum" if p.startswith("foto") else "Siguiente proyecto"
@@ -242,7 +258,7 @@ def pagina(f):
         h = h.replace(f'<a href="{ACTUAL[f]}">', f'<a href="{ACTUAL[f]}" aria-current="page">', 1)
     elif f.split("/")[0] in ("works", "fotografia-deportiva", "fotografia-de-eventos", "fotos-en-estudio", "diseno-grafico", "proyectos-audiovisuales", "herida-ferrea"):
         h = h.replace('<a href="/works">', '<a href="/works" aria-current="true">', 1)  # categorías y álbumes cuelgan de Trabajos
-    n = next((i for i, x in enumerate(SIGUE) if x[0] == os.path.dirname(f)), None)
+    n = next((i for i, x in enumerate(SIGUE) if x[0] == (FUTBOL if os.path.dirname(f) in PAGPAR else os.path.dirname(f))), None)
     p = pie
     if n is not None:
         s = re.sub(r'<section class="es-ci">.*?</section>|<a class="sg\b.*?</a>', lambda m: siguiente(n), s, count=1, flags=re.S)
@@ -272,16 +288,18 @@ def pagina(f):
         s = s.replace("</head>", '<style data-src="/assets/regla.css"></style></head>', 1)
     if f in FICHAS:
         s = fichas(s, f)
-    if f in PARTIDOS["partidos"]:
-        s = partidos(s, f)
+    if os.path.dirname(f) in PAGPAR:
+        s = partido(s, f)
+    if f == FUTBOL + "/index.html":
+        s = re.sub(r'(<section class="pts"[^>]*>).*?(</section>)', lambda m: f"{m.group(1)}\n{partidos()}\n{m.group(2)}", s, count=1, flags=re.S)
     if re.search(r'<main[^>]*class="[^"]*\bal\b', s) and 'class="wrap masonry"' in s:
-        s = re.sub(r'<section class="wrap masonry".*?</section>', lambda m: mosaico(m.group(0)), s, flags=re.S)  # cada galería cierra por su cuenta
+        s = mosaico(s)
     # 2b. CSS pequeño de una sola página: va dentro del HTML (<style data-src="/assets/x.css">) y no bloquea con otra petición
     s = re.sub(r'<link rel="stylesheet" href="/assets/(sobre-mi\.css)(?:\?v=\w+)?">', lambda m: f'<style data-src="/assets/{m.group(1)}"></style>', s)
     s = re.sub(r'<style data-src="/assets/([\w\-]+\.css)">.*?</style>', lambda m: f'<style data-src="/assets/{m.group(1)}">{open("assets/" + m.group(1)).read().strip()}</style>', s, flags=re.S)
     # 2c. Trabajos: número de fotos de cada álbum
     def cuenta(m):
-        n = len(re.findall(r'<img\b[^>]*\ssrc="/img/', "".join(re.findall(r'<section class="wrap masonry".*?</section>', open(m.group(1) + "/index.html").read(), re.S))))
+        n = sum(len(re.findall(r'<img\b[^>]*\ssrc="/img/', re.search(r'<section class="wrap masonry".*?</section>', open(x + "/index.html").read(), re.S).group(0))) for x in (PAGPAR if m.group(1) == FUTBOL else [m.group(1)]))
         u = m.group(2)
         t = m.group(3)
         return f'<{t} data-cuenta="{m.group(1)}" data-unidad="{u}">{n} {u if n == 1 else u + ("es" if u == "cartel" else "s")}</{t.split()[0]}>'

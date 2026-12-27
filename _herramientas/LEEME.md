@@ -126,14 +126,15 @@ Icono de la web (círculo negro con el ojo verde):
 - Trabajos: la primera pantalla es el índice (`.tr__in`, cinco nombres a cada lado; el número lo pone `build.py` desde el álbum). «Ver álbum» (`.tr__b`) va a caballo de la foto. Los tipos (`.tr__na`) son los cinco de la portada y van en el orden de `data-g` (0 a 4). Se pasa de proyecto bajando, con las flechas de la pantalla (`.tr__fl`) o con las del teclado. Al añadir un proyecto: su `<article>`, su línea en el índice y `--N`.
 - El cartel de Vornix está en Pósters. `/diseno-grafico/conciertos/` se queda solo para redirigir allí (no borrarla: puede haber enlaces antiguos).
 
-### Partidos del álbum de fútbol
+### Fútbol: una ficha por partido
 
-El álbum `/fotografia-deportiva/cd-tuilla-vs-tineo/` va dividido por partidos. Los datos están en `_herramientas/partidos.json` y `build.py` escribe el marcador (`.pa`) delante de las fotos de cada uno. No editar los `.pa` a mano: se regeneran.
+Trabajos → `/fotografia-deportiva/futbol/` (las fichas) → la página de cada partido con sus fotos. Los datos están en `_herramientas/partidos.json`; `build.py` escribe las fichas (`.pt`), el título y la cabecera de cada partido. No editarlos a mano: se regeneran.
 
 Para añadir un partido:
-1. Escudos en `assets/escudos/<clave>.webp` (fondo transparente, unos 220 px de ancho) y el equipo en `equipos`. Sin archivo sale un escudo neutro con las letras de `corto`.
-2. El partido en `partidos`, del más nuevo al más antiguo: `id`, `local`, `visitante`, `goles` [local, visitante], `fecha` (AAAA-MM-DD), `campo`, `competicion`. Si no se jugó en El Candín, añadir `"ficha": {"lugar": ["Campo", "Localidad (Asturias)"], "mapa": "clave de assets/mapas.json"}`.
-3. En el HTML, sus fotos en una `<section class="wrap masonry" data-partido="id">` propia, en el mismo orden.
-4. `imagenes.py` y `build.py`. Con dos partidos o más sale solo un índice arriba para saltar a cada uno, y el visor cambia de título, fecha y mapa.
+1. Copiar `fotografia-deportiva/cd-tuilla-vs-tineo/` a otra carpeta (por ejemplo `cd-tuilla-vs-lealtad`), poner sus fotos en la galería y cambiar `<title>`, descripción, `canonical`, `og:url` y las migas (JSON-LD).
+2. Escudos en `assets/escudos/<clave>.webp` (fondo transparente, unos 220 px de ancho) y el equipo en `equipos`. Sin archivo sale un escudo neutro con las letras de `corto`.
+3. El partido en `partidos`, del más nuevo al más antiguo: `pagina`, `local`, `visitante`, `goles` [local, visitante], `fecha` (AAAA-MM-DD), `campo`, `competicion`, `foto` (la de la ficha; se recorta en horizontal, `encuadre` la mueve: "50% 40%"), `k` y `k2` (ancho del título en em, en ordenador y en móvil: subirlos si no cabe).
+4. Su ficha del visor en `_herramientas/visor/fichas.json` (campo, mapa y cámara), y su imagen para compartir en `og.py`.
+5. `imagenes.py`, `og.py <página>` y `build.py`.
 
-Datos del 4-1 al Tineo: futbolasturiano.es (6-12-2026, jornada 13). Falta el escudo del CD Tineo.
+Con un número impar de partidos la primera ficha ocupa todo el ancho; el resto van de dos en dos. Datos del 4-1 al Tineo: futbolasturiano.es (6-12-2026, jornada 13). Falta el escudo del CD Tineo.
