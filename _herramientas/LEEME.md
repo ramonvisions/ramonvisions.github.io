@@ -24,6 +24,8 @@ Rendimiento:
 Portada: el retrato es un recorte con transparencia (`img/w/*-corte-*.webp`, hecho a mano aparte: `imagenes.py` no lo genera).
 El texto partido está en `index.html` (`.tajo`); `--n` es el orden de salida de cada letra y `--fd`/`--fm` el tamaño en ordenador/móvil.
 
+El apartado «Mi equipo» se llama «Mi cámara» desde el 30-12-2026 (menú, pie, página y Sobre mí), porque se podía leer como «mi club». La dirección sigue siendo `/mi-equipo`: no cambiarla. El software está solo ahí; en Sobre mí se quitó por repetido.
+
 Mi equipo (apartado 3D):
 - Los textos son los de las tarjetas (`.eqc`) de `mi-equipo/index.html`: se editan ahí. Si el navegador no puede con el 3D, no carga
   o el visitante ahorra datos, se ven las tarjetas normales.

@@ -1,4 +1,4 @@
-/* sobre mí: las tres fotos del principio se turnan, las curvas de los programas se dibujan al llegar a ellas y las fotos del premio también se turnan */
+/* sobre mí: las tres fotos del principio y las del premio se turnan */
 (() => {
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* premio: las dos fotos se turnan mientras la ficha está a la vista; al elegir una con las barras se queda fija */
@@ -32,9 +32,4 @@
     const linea = () => { pide = 0; const r = fm.getBoundingClientRect(), y = innerHeight * .62; if (r.top > innerHeight + 80 || r.bottom < -80) { if (r.bottom >= 0) return; } const p = Math.max(0, Math.min(1, (y - r.top) / r.height)).toFixed(3); if (p !== a0) { a0 = p; fm.style.setProperty("--p", p); et.forEach((e) => e.classList.toggle("ya", e.getBoundingClientRect().top + 8 < y)); } };
     const pl = () => { if (!pide) pide = requestAnimationFrame(linea); }; addEventListener("scroll", pl, { passive: true }); addEventListener("resize", pl); linea();
   }
-  const so = [...document.querySelectorAll(".so")]; let tick = 0, ver = false;
-  const lee = () => { tick = 0; so.forEach((s) => { const r = s.getBoundingClientRect(), t = Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .55))).toFixed(2); if (s._t !== t) { s._t = t; s.style.setProperty("--t", t); } }); };
-  const req = () => { if (ver && !tick) tick = requestAnimationFrame(lee); };
-  if (so[0]) new IntersectionObserver((es) => { ver = es.some((e) => e.isIntersecting) || so.some((s) => { const r = s.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); lee(); }).observe(so[0]);
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req);
 })();

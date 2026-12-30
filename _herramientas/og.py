@@ -12,7 +12,7 @@ P = {
     "inicio": ("Otra mirada", "Fotografía y vídeo en Asturias", TRIO),
     "sobre-mi": ("Ramón", "Fotógrafo en Langreo, Asturias", ["8MU43L3hVoSPl9hfiPu9yuovL7Y", "7oP2cOtoWBjtFlo4AUkEf0ssDU", "rodajes/01"]),
     "works": ("Trabajos", "Fotografía, diseño gráfico y vídeo", TRIO),
-    "mi-equipo": ("Mi equipo", "Sony A6700, 18-135 y 70-200 mm", "/img/a6700-18-135.webp"),
+    "mi-equipo": ("Mi cámara", "Sony A6700, 18-135 y 70-200 mm", "/img/a6700-18-135.webp"),
     "contacto": ("Hola", "¿Necesitas fotos, vídeo o diseño? Escríbeme", "chat"),
     "fotografia-deportiva": ("Deportiva", "Fotografía deportiva en Asturias", []),
     "fotografia-de-eventos": ("Eventos", "Fotografía de eventos en Asturias", []),
