@@ -1,0 +1,21 @@
+/* «Mi cámara»: tres fichas con las piezas flotando en 3D (piezas-3d.js). Sin 3D se ven las imágenes, que tienen la misma pose.
+   --a: alto del hueco respecto a su ancho; --z: lado del cuadrado en que se dibuja la pieza, respecto al alto del hueco (se sale de la ficha) */
+.tri{position:relative;z-index:1;padding:0 var(--la);overflow-x:clip}.tri .nb{display:inline-block;white-space:nowrap}
+.tri__g{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px)}
+.tri__c{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#131417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:box-shadow .4s}
+.tri__c::before{content:"";position:absolute;inset:0 0 auto;height:72%;border-radius:inherit;background:radial-gradient(ellipse 78% 54% at 50% 46%,#414855 0,#2a2e37 40%,rgba(19,20,23,0) 100%);pointer-events:none}
+.tri__e{--a:.94;--z:1.5;position:relative;aspect-ratio:1/var(--a);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:18px 18px 0 0}
+.tri__e img{position:absolute;left:50%;top:50%;width:calc(100%*var(--a)*var(--z));max-width:none;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .35s .25s}
+.tri canvas{position:absolute;left:calc(var(--la)*-1);top:-150px;width:calc(100% + 2*var(--la));height:calc(100% + 150px);pointer-events:none;opacity:0;transition:opacity .3s;z-index:2}
+.tri__s{position:absolute;left:20%;right:20%;bottom:5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
+.tri__i{position:absolute;right:clamp(14px,1.3vw,22px);bottom:6px;display:none;padding:7px 11px;border-radius:9px;background:rgba(8,9,11,.5);color:#ededed;font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;transition:opacity .4s;z-index:3}
+.vivo canvas{opacity:1}.vivo .tri__e img{opacity:0}.vivo .tri__e{cursor:grab}.vivo .tri__e.gira{cursor:grabbing}.vivo .tri__i{display:block}.vivo .tocada .tri__i{opacity:0}
+.tri__e:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.tri__t{position:relative;padding:0 clamp(16px,1.7vw,28px) clamp(18px,1.9vw,30px);display:flex;flex-direction:column;flex:1}
+.tri__t p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.42;font-weight:400;letter-spacing:-.012em;color:var(--muted);text-wrap:pretty}.tri__t .tri__q{color:var(--li);line-height:1.2}
+.tri h2{margin:6px 0 4px;font-size:clamp(23px,2.05vw,36px);line-height:1.08;letter-spacing:-.045em;color:var(--ink)}.tri__t .tri__p{margin-bottom:12px;color:var(--ink)}
+.tri__d{display:flex;flex-wrap:wrap;gap:12px clamp(16px,1.8vw,32px);margin:auto 0 0;padding-top:20px}.tri__d dt{font-size:14px;color:var(--muted)}.tri__d dd{margin:3px 0 0;font-size:clamp(16px,1.2vw,19px);line-height:1.2;letter-spacing:-.012em;white-space:nowrap}
+@media(hover:hover){.tri__c:hover{box-shadow:inset 0 0 0 1px rgba(210,255,2,.45)}}
+@media(max-width:899.98px){.tri__g{grid-template-columns:minmax(0,1fr)}.tri__c{flex-direction:row;align-items:center}.tri__c::before{height:100%;width:62%;background:radial-gradient(ellipse 50% 58% at 42% 50%,#414855 0,#2a2e37 40%,rgba(19,20,23,0) 100%)}.tri__e{flex:0 0 50%;--a:1;--z:1.2}.tri__t{padding:24px 24px 24px 8px}.tri__d{margin-top:0}}
+@media(max-width:599.98px){.tri__g{gap:10px}.tri__c{flex-direction:column;align-items:stretch}.tri__c::before{width:auto;height:66%;background:radial-gradient(ellipse 78% 52% at 50% 46%,#414855 0,#2a2e37 40%,rgba(19,20,23,0) 100%)}.tri__e{flex:none;--a:.84;--z:1.5}.tri__t{padding:0 18px 22px}.tri h2{font-size:clamp(25px,7vw,32px)}}
+@media(prefers-reduced-motion:reduce){.tri *{transition:none!important}}

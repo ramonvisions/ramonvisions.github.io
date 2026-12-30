@@ -26,13 +26,12 @@ El texto partido está en `index.html` (`.tajo`); `--n` es el orden de salida de
 
 El apartado «Mi equipo» se llama «Mi cámara» desde el 30-12-2026 (menú, pie, página y Sobre mí), porque se podía leer como «mi club». La dirección sigue siendo `/mi-equipo`: no cambiarla. El software está solo ahí; en Sobre mí se quitó por repetido.
 
-Mi equipo (apartado 3D):
-- Los textos son los de las tarjetas (`.eqc`) de `mi-equipo/index.html`: se editan ahí. Si el navegador no puede con el 3D, no carga
-  o el visitante ahorra datos, se ven las tarjetas normales.
-- Código fuente en `_herramientas/equipo-3d/` (`equipo-3d.js`: guion de cámara, luces y objetivos; `camera-experience.js`: controlador original).
-  Tras cambiarlo: `bash _herramientas/equipo-3d/construir.sh` y después `build.py`. Estilos en `assets/equipo-3d.css` (`build.py` los mete en la página).
-- Modelos en `models/`: el completo y el ligero para móvil (`movil.mjs`). Si cambias un modelo, ponle otro número de versión en el nombre
-  y en `data-glb` / `data-glb-movil`.
+Mi cámara (`/mi-equipo`, fichas en 3D, 30-12-2026):
+- Tres fichas (`.tri__c`) con la cámara y los dos objetivos flotando; se giran con el ratón, el dedo o las flechas. Los textos se editan en `mi-equipo/index.html`.
+- Código: `_herramientas/equipo-3d/piezas-3d.js` (pose, tamaño y luces de cada pieza en `PIEZAS`) → `bash _herramientas/equipo-3d/construir.sh` → `assets/piezas-3d.js`. Estilos en `assets/piezas-3d.css`. Lo arranca `assets/mi-equipo.js`.
+- Mientras carga, sin WebGL 2 o con ahorro de datos se ven `img/3d/pieza-*.webp`, en la misma pose. Si cambian la pose, las luces o el modelo: `python3 _herramientas/equipo-3d/fichas.py` y `build.py`.
+- La trasera del modelo es lisa: la pantalla y los botones se añaden en `trasera()`. La foto de la pantalla es `img/3d/pantalla.webp` (3:2).
+- **Volver a la escena 3D guiada por el scroll**: es la versión del commit `3974892`. `git checkout 3974892 -- mi-equipo/index.html assets/mi-equipo.css assets/mi-equipo.js` y `build.py`. Sus archivos siguen en el repositorio (`assets/equipo-3d.js`, `assets/equipo-3d.css`, `_herramientas/equipo-3d/equipo-3d.js`, `camera-experience.js`, `cartel.py` e `img/3d/a6700-*`); si Ramón se queda con las fichas, se pueden borrar.
 
 Visor de fotos (galerías):
 - `assets/galeria.js` y `assets/visor.css` (`build.py` mete el CSS solo en las galerías).
@@ -55,7 +54,7 @@ Trabajos (`/works/`), desde el 30-12-2026:
 Sobre mí:
 - Arriba, tres fotos de Ramón (`.ft`: `ramon-calle`, `ramon-visor` y `ramon-rodaje`): una abierta y dos en franja. Se turnan solas; se abre la que se señala, y al tocar una o deslizar se queda fija. `--k` es la parte de la foto que se ve en la franja (para que salga la cara).
 
-Mi equipo (resto de la página, sin el 3D):
+Mi cámara (resto de la página):
 - `assets/mi-equipo.css` y `assets/mi-equipo.js`: portada y Software (`.sof`): una ficha por programa en `mi-equipo/index.html`, con un dibujo propio en SVG de para qué lo usa (no los logos de las marcas).
 - El 30-12-2026 Ramón pidió quitar el anillo de focales («De 18 a 200 mm»), que estaba en ese sitio. Para recuperarlo: `mi-equipo/index.html`, `assets/mi-equipo.css` y `assets/mi-equipo.js` en el commit `5e70114`.
 

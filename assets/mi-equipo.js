@@ -1,6 +1,12 @@
-/* mi equipo: la frase de la portada y los dibujos del software */
-/* la frase de la portada se retira al empezar a bajar */
-(() => { const l = document.querySelector(".me__le"); if (!l) return; let ya = null; const lee = () => { const n = scrollY > 40; if (n !== ya) { ya = n; l.classList.toggle("ya", n); } }; addEventListener("scroll", lee, { passive: true }); lee(); })();
+/* mi cámara: arranque del 3D y dibujos del software */
+/* el 3D (piezas-3d.js) se carga cuando el navegador está libre; sin WebGL 2, con ahorro de datos o si falla, se quedan las imágenes */
+(() => {
+  const s = document.querySelector(".tri"), c = navigator.connection; if (!s || !window.WebGL2RenderingContext || (c && c.saveData)) return;
+  const q = (m) => matchMedia(m).matches, tactil = !q("(hover:hover) and (pointer:fine)");
+  const ve = () => import(s.dataset.mod).then((m) => m.iniciar(s, { glb: tactil || innerWidth < 810 ? s.dataset.glbMovil : s.dataset.glb, reducido: q("(prefers-reduced-motion: reduce)"), tactil })).catch((e) => console.warn("3D:", e));
+  const libre = () => ("requestIdleCallback" in window ? requestIdleCallback(ve, { timeout: 800 }) : setTimeout(ve, 200));
+  document.readyState === "complete" ? libre() : addEventListener("load", libre, { once: true });
+})();
 /* software: el dibujo de cada ficha se traza al verla y otra vez al pasar el ratón. Sin JS o con «reducir movimiento» salen ya hechos */
 (() => {
   const s = document.querySelector(".sof"); if (!s || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
