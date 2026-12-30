@@ -179,6 +179,20 @@ def mosaico(s):
     return re.sub(r"<figure.*?</figure>", fig, s, flags=re.S)
 
 
+
+def enteros(s, f):
+    """Diseño gráfico: un diseño con otra forma que su hueco (los cuadrados de spainformulaone) se enseña entero, con su propio color desenfocado alrededor, para no cortarle el texto."""
+    ar = re.search(r'<main[^>]*--ar:(\d+)/(\d+)', s)
+    def fig(m):
+        x = re.sub(r' data-en style="[^"]*"', "", m.group(0))
+        k = re.search(r'<img\b[^>]*?\ssrc="/img/([^"?]+)\.\w+"[^>]*?\swidth="(\d+)" height="(\d+)"', x)
+        if not k or not ar or not f.startswith("diseno-grafico/"):
+            return x
+        a = int(k.group(2)) / int(k.group(3)) / (int(ar.group(1)) / int(ar.group(2)))
+        return x if min(a, 1 / a) > .92 else x.replace("<img ", f'<img data-en style="--en:url(/img/amb/{k.group(1)}.webp)" ', 1)
+    return re.sub(r"<figure.*?</figure>", fig, s, flags=re.S)
+
+
 def huella(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]
 
@@ -287,7 +301,7 @@ def pagina(f):
     if f == FUTBOL + "/index.html":
         s = re.sub(r'(<section class="pts"[^>]*>).*?(</section>)', lambda m: f"{m.group(1)}\n{partidos()}\n{m.group(2)}", s, count=1, flags=re.S)
     if re.search(r'<main[^>]*class="[^"]*\bal\b', s) and 'class="wrap masonry"' in s:
-        s = mosaico(s)
+        s = enteros(mosaico(s), f)
     # 2b. CSS pequeño de una sola página: va dentro del HTML (<style data-src="/assets/x.css">) y no bloquea con otra petición
     s = re.sub(r'<link rel="stylesheet" href="/assets/(sobre-mi\.css)(?:\?v=\w+)?">', lambda m: f'<style data-src="/assets/{m.group(1)}"></style>', s)
     s = re.sub(r'<style data-src="/assets/([\w\-]+\.css)">.*?</style>', lambda m: f'<style data-src="/assets/{m.group(1)}">{open("assets/" + m.group(1)).read().strip()}</style>', s, flags=re.S)

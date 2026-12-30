@@ -206,6 +206,7 @@ def borra_foto(k):
 # ---------- leer la web ----------
 SEC = re.compile(r'(<section class="wrap masonry"[^>]*>)(.*?)(</section>)', re.S)
 FIG = re.compile(r"<figure.*?</figure>", re.S)
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 SRC = re.compile(r'\ssrc="/img/([^"?]+)"')
 
 
@@ -433,6 +434,12 @@ def fecha_corta(iso):
         raise Aviso("La fecha no es válida.")
 
 
+def fecha_larga(iso):
+    """2026-12-06 -> 6 de diciembre de 2026, como en los partidos."""
+    fecha_corta(iso); f = datetime.date.fromisoformat(iso)
+    return f"{f.day} de {MESES[f.month - 1]} de {f.year}"
+
+
 def nuevo_album(d):
     cat = d["categoria"]; t = limpio(d["titulo"], 28, "Título"); txt = limpio(d.get("texto"), 160, "Descripción")
     lugar, loc = limpio(d.get("lugar"), 60, "Lugar"), limpio(d.get("localidad"), 60, "Localidad")
@@ -446,7 +453,7 @@ def nuevo_album(d):
     donde = ", ".join(x for x in (lugar, loc) if x)
     desc = txt or (f"Fotos de {t}" + (f" en {donde}" if donde else "") if foto else f"{t}: diseños de Ramón Menéndez")
     for a, b in {"PAGINA": p, "CATEGORIA": cat, "TITULO": esc(f"{t}{' en ' + loc.split('(')[0].split(',')[0].strip() if loc else ''} — ramonvisions"), "DESC": esc(desc.rstrip(".") + ". Por Ramón Menéndez (ramonvisions)."),
-                 "TEXTO": esc(txt or " - ".join(x for x in (fecha_corta(d["fecha"]) if d.get("fecha") else "", loc.split(",")[0] if loc else lugar) if x) or nc + "."), "H1": h1(t), "ESTILO": "",
+                 "TEXTO": esc(txt or ", ".join(x for x in (fecha_larga(d["fecha"]) if d.get("fecha") else "", loc.split(",")[0] if loc else lugar) if x) or nc + "."), "H1": h1(t), "ESTILO": "",
                  "MIGAS": migas([("Inicio", ""), ("Trabajos", "works/"), (nc, cat + "/"), (t, p + "/")])}.items():
         s = s.replace("{{" + a + "}}", b)
     l = len(lineas(t)); base = ancho(t.replace(" ", "")) + 1.1
@@ -477,7 +484,7 @@ def nuevo_album(d):
     alb["albumes"].insert(i + 1, {"pagina": p, "nombre": l[0] + (" |" + l[1] if len(l) > 1 else ""), "foto": alb["albumes"][i]["foto"], "k": k, **({"k2": k2} if k2 else {}), "servicio": serv})
     guarda_albumes(alb)
     if foto:
-        fi = datos(J_FIC); fi[p + "/index.html"] = ficha_lugar(lugar, loc, fecha_corta(d["fecha"]) if d.get("fecha") else ""); guarda_fichas(fi)
+        fi = datos(J_FIC); fi[p + "/index.html"] = ficha_lugar(lugar, loc, fecha_larga(d["fecha"]) if d.get("fecha") else ""); guarda_fichas(fi)
     return {"pagina": p}
 
 
@@ -689,8 +696,8 @@ def partido(d):
             s = s.replace("{{" + a + "}}", b)
         guarda(p + "/index.html", s)
     medidas_partido(j, x); guarda_partidos(j)
-    m = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(); f = datetime.date.fromisoformat(d["fecha"])
-    pon_textos(p, {"desc": f"Fotos del {t} en {campo}, el {f.day} de {m[f.month - 1]} de {f.year}, por Ramón Menéndez (ramonvisions): el juego, los gestos y todo lo que ocurre alrededor del campo."})
+    dia = fecha_larga(d["fecha"])
+    pon_textos(p, {"desc": f"Fotos del {t} en {campo}, el {dia}, por Ramón Menéndez (ramonvisions): el juego, los gestos y todo lo que ocurre alrededor del campo."})
     fi = datos(J_FIC); v = next((fi[q["pagina"] + "/index.html"] for q in j["partidos"] if q["campo"] == n["campo"] and q["pagina"] + "/index.html" in fi and q["pagina"] != p), None)
     y = fi.get(p + "/index.html", {"edicion": ["Lightroom", "Photoshop"]}); mapa = {k: v[k] for k in ("lugar", "mapa") if k in v} if v else {"lugar": [campo, loc or "Asturias"]}
     if d.get("pagina") and not v and y.get("lugar") and campo.lower() in y["lugar"][0].lower():

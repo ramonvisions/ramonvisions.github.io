@@ -145,3 +145,9 @@ App para llevar la web sin tocar código: ver álbumes, crear álbumes y partido
 - Comprobación después de tocar `panel.py`: crear un álbum y un partido, montar, quitarlos y montar; Trabajos, categorías y portada tienen que quedar idénticas (`git diff`).
 - `estado()` devuelve `"app": 1`. Subirlo solo si la app instalada deja de servir: avisará de que hace falta una nueva.
 - `build.py`, `imagenes.py`, `og.py` y `panel.py` tienen que funcionar igual en Windows (rutas con `/`, archivos con `\n`, sin depender de nada más que Pillow).
+
+## 30-12-2026
+- Diseño gráfico: los diseños con otra forma que su hueco (los cuadrados de spainformulaone) se enseñan enteros, con su color desenfocado alrededor (`enteros()` en `build.py`, `img[data-en]` en `escena.css`). Sale solo, también con los que se suban con el Panel.
+- Fechas de los álbumes: «11 de diciembre de 2026, Lugones», igual que en los partidos.
+- Herida Férrea usa el vídeo del canal de ramonvisions (`data-yt`).
+- Rayo Majadahonda fue un encargo del club: la página lo dice, porque el Aviso legal da por no oficial lo que no lo indique.

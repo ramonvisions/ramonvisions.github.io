@@ -58,7 +58,7 @@ html:not(.js) .ca__w:not(.on){display:none}
 .al>.es-w{position:sticky;top:clamp(-40px,-3svh,-10px);z-index:-1;padding:clamp(18px,3.4svh,44px) var(--la) 0;opacity:var(--b,1)}
 .al .masonry{position:relative;z-index:1;max-width:none;padding:0 var(--la);margin-top:calc(min(calc(var(--R)/var(--k)),38svh)*var(--tq,-.39));grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.15vw,20px);grid-auto-flow:dense}
 .al .masonry figure{aspect-ratio:var(--ar,3/4)}.al .masonry figure.g1,.al .masonry figure.g2{grid-row:span 2;aspect-ratio:auto}.al .masonry .g1{grid-column:1/span 2}.al .masonry .g2{grid-column:3/span 2}.al .masonry .g3{grid-column:2/span 2;aspect-ratio:var(--ar,3/4)}
-.al .masonry img{aspect-ratio:auto;height:100%;border-radius:12px;background:#1c1d20}.al .masonry figure.rvf{border-radius:12px}
+.al .masonry img{aspect-ratio:auto;height:100%;border-radius:12px;background:#1c1d20}.al .masonry figure.rvf{border-radius:12px}.al .masonry img[data-en]{object-fit:contain;background:#1c1d20 var(--en) center/cover}
 .al .es-fin{position:relative;height:clamp(150px,18vw,260px);margin-top:clamp(-140px,-11vw,-94px);background:linear-gradient(rgba(8,9,11,0),#08090b)}@media(min-width:810px){.al--l>.es-w{padding-top:clamp(64px,8.4svh,90px)}}@media(min-width:810px) and (max-height:560px){.al--l>.es-w{padding-top:88px}}
 /* ---- fútbol: una ficha por partido (las escribe build.py desde _herramientas/partidos.json) ---- */
 .al:has(.pts)>.es-w{--fs:min(calc(var(--R)/var(--k)),25svh)}.pts{position:relative;z-index:1;margin:calc(min(calc(var(--R)/var(--k)),25svh)*-.3) var(--la) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.15vw,20px)}

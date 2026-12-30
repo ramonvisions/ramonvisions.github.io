@@ -24,7 +24,7 @@ P = {
     "fotografia-de-eventos-conciertos": ("Conciertos", "Fotografía de conciertos en Asturias", []),
     "fotografia-de-eventos-rodajes": ("Rodajes", "Fotografía de rodaje y detrás de cámaras", []),
     "fotos-en-estudio": ("Estudio", "Fotografía en estudio en Asturias", []),
-    "diseno-grafico-posters-deportivos": ("Pósters", "Fórmula 1, tenis y música", []),
+    "diseno-grafico-posters-deportivos": ("Pósters", "Fórmula 1, fútbol, tenis y música", []),
     "diseno-grafico-rayo-majadahonda": ("Rayo Majadahonda", "Rebranding 2024-2025", []),
     "diseno-grafico-spainformulaone": ("F1", "Diseños para spainformulaone", []),
     "herida-ferrea": ("Herida Férrea", "Reportaje social en Langreo", ["AiZ9f7SFUd8Qqp2IpdFApenAYJg"]),
