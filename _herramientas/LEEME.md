@@ -42,11 +42,13 @@ Contacto:
 - `assets/contacto.css` y `assets/contacto.js`. Cada opción de «¿Qué necesitas?» lleva en `contacto/index.html` su foto (`data-foto`, nombre en `img/w/`)
   y su texto de ayuda (`data-ayuda`). La palabra enorme es el `<span data-p>` que indica `data-palabra`; `--k` es su ancho en letras (más alto = más pequeña).
 
-Trabajos (`/works/`):
-- `assets/trabajos.css` y `assets/trabajos.js`. Cada proyecto es un `<article class="tr__p">` de `works/index.html`: palabra enorme (`--k` = su ancho en letras),
-  hasta 3 fotos (`.a` la principal, `.b` y `.c` detrás; `--ar` = proporción) y su texto. `data-g` es el tipo: 0 fotografía, 1 diseño gráfico, 2 audiovisual.
-- Al añadir un proyecto: su `<article>`, su miniatura en `.tr__mi` (en el mismo orden) y sumar 1 a `--N`.
+Trabajos (`/works/`), desde el 30-12-2026:
+- Fichas agrupadas por tipo (Fotografía, Diseño gráfico, Audiovisual). Apagadas en gris; al pasar el ratón se encienden, se inclinan y el fondo toma su color. En táctil, siempre a color.
+- `assets/trabajos.css` y `assets/trabajos.js`. Cada proyecto es un `<article class="tr__p">` dentro del `.wk__c` de su tipo. La foto de la ficha es la `.a`. `data-g`: 0 deportiva, 1 eventos, 2 estudio, 3 diseño gráfico, 4 audiovisual.
+- Añadir un proyecto es poner su `<article>`: las filas se reparten solas (CSS) y nunca queda un hueco. Lo hace el Panel.
 - El número de fotos (`data-cuenta`) lo pone `build.py` contando las del álbum.
+- El `<article>` conserva la palabra enorme (`.tr__w`) y las fotos `.b` y `.c`, ocultas: eran de la versión anterior (un proyecto por pantalla, al desplazarse) y las usa el Panel para las categorías.
+  Para volver a ella: `works/index.html`, `assets/trabajos.css` y `assets/trabajos.js` de la versión `a33aa8b`, con los proyectos que haya nuevos.
 
 Sobre mí:
 - Arriba, tres fotos de Ramón (`.ft`: `ramon-calle`, `ramon-visor` y `ramon-rodaje`): una abierta y dos en franja. Se turnan solas; se abre la que se señala, y al tocar una o deslizar se queda fija. `--k` es la parte de la foto que se ve en la franja (para que salga la cara).

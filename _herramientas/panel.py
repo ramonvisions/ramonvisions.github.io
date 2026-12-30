@@ -263,7 +263,7 @@ def estado(_=None):
             s = lee(a["pagina"] + "/index.html"); fs = fotos(s)
             if a["pagina"] == FUTBOL:
                 fs = [f for p in par["partidos"] for f in fotos(lee(p["pagina"] + "/index.html"))]
-            l.append({"pagina": a["pagina"], "nombre": html.unescape(re.search(r"<h2>(.*?)</h2>", m.group(0)).group(1)), "n": len(fs), "portada": portada(a["pagina"]),
+            l.append({"pagina": a["pagina"], "nombre": html.unescape(re.search(r"<h[23]>(.*?)</h[23]>", m.group(0)).group(1)), "n": len(fs), "portada": portada(a["pagina"]),
                       "tipo": "futbol" if a["pagina"] == FUTBOL else "album" if SEC.search(s) else "fijo"})
         cats.append({"pagina": c, "nombre": nombre, "nuevo": c in ("fotografia-deportiva", "fotografia-de-eventos", "diseno-grafico"), "albumes": l})
     ps = []
@@ -349,15 +349,15 @@ def cambia_bloques(p, ks=None, nombre=None):
                 k, k2 = medidas(nombre); l = letras(nombre)
                 n = re.sub(r'<article class="tr__p[^"]*" (data-g="\d") style="(--ar:[\d/]+);[^"]*">', lambda x: f'<article class="tr__p{" tr__p--2" if k2 else ""}" {x.group(1)} style="{x.group(2)};{estilo(k, k2)}">', n)
                 n = re.sub(r'<p class="tr__w.*?</p>', lambda x: f'<p class="tr__w{" w2" if k2 else ""}{cola(nombre)}" aria-hidden="true">' + ("".join(f"<span>{y}</span>" for y in l) if k2 else l[0]) + "</p>", n, flags=re.S)
-                n = re.sub(r"<h2>.*?</h2>", lambda x: f"<h2>{esc(nombre)}</h2>", n); n = re.sub(r'(<a class="btn tr__b"[^>]*aria-label=")([^":]*)[^"]*', lambda x: f"{x.group(1)}{x.group(2)}: {esc(nombre)}", n)
+                n = re.sub(r"<h[23]>.*?</h[23]>", lambda x: f"<h3>{esc(nombre)}</h3>", n); n = re.sub(r'(<a class="btn tr__b"[^>]*aria-label=")([^":]*)[^"]*', lambda x: f"{x.group(1)}{x.group(2)}: {esc(nombre)}", n)
             if nombre and q == "ca":
                 n = re.sub(r"<strong>.*?</strong>", lambda x: f"<strong>{esc(nombre)}</strong>", n)
             s = s[:m.start()] + n + s[m.end():]
             if nombre and q == "ca":
                 i = len(re.findall(r'<a class="ca__m"', s[s.rindex('<div class="ca__ti">', 0, m.start()):m.start()]))
                 s = re.sub(rf'<p class="ca__w[^"]*" data-w="{i}".*?</p>', lambda x: palabra_ca(nombre, i), s, count=1, flags=re.S)
-        if nombre and f == "works/index.html":
-            m = bloque(s, p, "li"); s = s[:m.start()] + re.sub(r"<span>.*?</span>", lambda x: f"<span>{esc(nombre)}</span>", m.group(0)) + s[m.end():]
+        if nombre and f == "works/index.html" and (m := bloque(s, p, "li")):
+            s = s[:m.start()] + re.sub(r"<span>.*?</span>", lambda x: f"<span>{esc(nombre)}</span>", m.group(0)) + s[m.end():]
         guarda(f, s)
     if ks:
         a["foto"] = ks[0]
@@ -381,6 +381,8 @@ def renumera(f):
     """Trabajos: número de proyectos y reparto del índice. Categorías e inicio: orden de las palabras y tamaño de la fila."""
     s = lee(f)
     if f == "works/index.html":
+        if '<ul class="tr__in"' not in s:
+            return  # fichas (30-12-2026): las filas se reparten solas con CSS, no hay nada que numerar
         n = len(re.findall(r'<article class="tr__p[^"]*" data-g="\d"', s)); r = max(5, math.ceil(n / 2))
         s = re.sub(r'<section class="tr" style="[^"]*">', f'<section class="tr" style="--N:{n}' + (f";--fi:{r}" if r > 5 else "") + '">', s)
         i = iter(range(n))
@@ -466,9 +468,10 @@ def nuevo_album(d):
     foto0 = re.search(r'<a class="tr__f".*?</a>', bloque(tr, next(x for x in reversed(her)), "article").group(0), re.S).group(0)
     art = (f'<article class="tr__p{" tr__p--2" if k2 else ""}" data-g="{g}" style="--ar:{"3/4" if foto else "4/5"};{estilo(k, k2)}"><p class="tr__w{" w2" if k2 else ""}{cola(t)}" aria-hidden="true">'
            + ("".join(f"<span>{y}</span>" for y in w) if k2 else w[0]) + "</p>" + foto0.replace(f'"/{her[-1]}"', f'"/{p}"')
-           + f'<div class="tr__t"><a class="tr__c" href="/{cat}">{nc}</a><h2>{esc(t)}</h2><p class="tr__n" data-cuenta="{p}" data-unidad="{uni}">0</p></div><a class="btn tr__b" href="/{p}" aria-label="{boton}: {esc(t)}">{boton}</a></article>\n')
+           + f'<div class="tr__t"><a class="tr__c" href="/{cat}">{nc}</a><h3>{esc(t)}</h3><p class="tr__n" data-cuenta="{p}" data-unidad="{uni}">0</p></div><a class="btn tr__b" href="/{p}" aria-label="{boton}: {esc(t)}">{boton}</a></article>\n')
     tr = tr[:i] + art + tr[i:]
-    m = bloque(tr, her[-1], "li"); tr = tr[:m.end()] + f'<li><a href="/{p}"><span>{esc(t)}</span><small data-cuenta="{p}" data-unidad="{uni}">0</small></a></li>' + tr[m.end():]
+    if m := bloque(tr, her[-1], "li"):
+        tr = tr[:m.end()] + f'<li><a href="/{p}"><span>{esc(t)}</span><small data-cuenta="{p}" data-unidad="{uni}">0</small></a></li>' + tr[m.end():]
     guarda("works/index.html", tr); renumera("works/index.html")
     for f in (cat + "/index.html", "index.html"):
         s = lee(f); m = bloque(s, her[-1], "ca")
@@ -755,7 +758,7 @@ def cambios(_=None):
         for a in datos(J_ALB)["albumes"]:
             x, y = bloque(v, a["pagina"], "article"), bloque(s, a["pagina"], "article"); i = lambda z: re.findall(r'src="/img/([^"]+)"', z.group(0))
             if x and y and i(x) != i(y):
-                out.append({"t": f"Portada nueva en «{html.unescape(re.search('<h2>(.*?)</h2>', y.group(0)).group(1))}»", "p": a["pagina"]})
+                out.append({"t": f"Portada nueva en «{html.unescape(re.search('<h[23]>(.*?)</h[23]>', y.group(0)).group(1))}»", "p": a["pagina"]})
     for e in [x for x in tocados if x.startswith("assets/escudos/")]:
         c = os.path.splitext(os.path.basename(e))[0]; out.append({"t": f"Escudo de {(datos(J_PAR)['equipos'].get(c) or {}).get('nombre', c)}", "p": e})
     if tocados and not out:

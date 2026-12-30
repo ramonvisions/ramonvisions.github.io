@@ -1,99 +1,44 @@
-/* trabajos: escena fija que cambia de proyecto al deslizar (como Mi equipo), con fondo y miniaturas como el visor de fotos.
-   Sin JS se ven los proyectos uno debajo de otro. */
-.tr{--li:#d2ff02;--ink:#ededed;--muted:rgba(255,255,255,.7);--la:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));--R:calc(100vw - 2*var(--la));color:var(--ink);background:#08090b}
-.tr__st{padding:150px var(--la) 80px}
-.tr__p{margin-top:60px}.tr__f{display:flex;gap:12px}.tr__f img{width:30%;height:auto;border-radius:14px}.tr__f .a{order:-1}
-.tr__na,.tr__fl,.tr__am{display:none}.tr__vi{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.tr__in{list-style:none;margin:0;padding:0}.tr__in a{display:flex;align-items:baseline;gap:10px;padding:5px 0;transition:color .25s}.tr__in span{font:600 clamp(20px,1.75vw,32px)/1.15 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap}.tr__in small{font-size:15px;color:var(--muted);white-space:nowrap}
-.tr__w{margin:0;font:600 min(calc(var(--R)/var(--k)),36svh)/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em;color:#e4e4e4;white-space:nowrap}.tr__w b{font-weight:inherit}
-.tr__t p{margin:0}.tr__t h2{font-size:clamp(27px,3vw,50px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
-.tr__t .tr__c{display:inline-block;padding:6px 0;font-size:15px;color:var(--muted)}.tr__c:hover{color:var(--li)}.tr__n{margin-top:8px!important;font-size:17px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.tr__i{font-size:clamp(19px,1.6vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:400;max-width:15em;text-wrap:balance}
-.tr .btn{margin-top:18px;min-height:48px;padding:0 22px;border-radius:10px;background:var(--li);color:#131313;font-size:16px;white-space:nowrap}.tr .btn:hover{background:#e2ff52}
-.tr :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* escena */
-.js .tr{position:relative;height:calc(100lvh + var(--N)*62lvh);--al:max(100svh,600px);--ph:min(50svh,34vw);--ba:clamp(20px,3.4svh,36px);--pb:calc(var(--ba) + 90px)}
-.js .tr__st{position:sticky;top:0;height:100lvh;min-height:600px;padding:0;overflow:hidden;background:radial-gradient(ellipse 58% 70% at 50% 62%,#3a3f4a 0,#22262e 40%,#101216 74%,#08090b 100%)}
-.js .tr__am,.js .tr__am i{display:block;position:absolute;inset:0}.js .tr__am i{inset:-12%;background:center/cover;opacity:0;transition:opacity .8s}.js .tr__am i.on{opacity:.9}.js .tr__am::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(rgba(8,9,11,0),#08090b)}
-.js .tr__p{--mw:min(calc(var(--ph)*var(--ar)),var(--R));position:absolute;inset:0;margin:0;visibility:hidden;transition:visibility 0s .6s;pointer-events:none}.js .tr__p.on{visibility:visible;transition:none;z-index:2}
-.js .tr__p:not(.on):not(.cerca){display:none}
-/* palabra: las letras entran desde abajo y salen por arriba (al revés si se vuelve atrás) */
-/* apoyada en la foto, que solo tapa .07em de las letras; con g, j, p o y (.ba) la foto empieza donde acaban sus colas */
-.js .tr__w{position:absolute;left:50%;top:calc(var(--al) - var(--pb) - var(--ph));transform:translate(-50%,calc(.284em - 100%));display:flex;overflow:hidden;padding:.02em .08em .06em .02em}
-.js .tr__w.ba.w2{transform:translate(-50%,calc(.014em - 100%))}
-@media(max-width:1099.98px) and (orientation:portrait){.js .tr__w.ba{transform:translate(-50%,calc(.014em - 100%))}}
-@media(min-width:1100px),(orientation:landscape){.js .tr__w.ba:not(.w2){z-index:1}}
-@media(min-width:1100px){.js .tr__w{font-size:min(calc(var(--R)/var(--k)),36svh,calc((var(--al) - var(--pb) - var(--ph) - 108px)*1.54))}}
-/* nombres de dos palabras: seguidas en pantalla ancha, una sobre otra en el móvil */
-.js .tr__w.w2{overflow:visible;padding:0;gap:.17em}.w2>span{display:inline-flex;overflow:hidden;padding:.02em .08em .06em .02em}
-.js .tr__w b{transform:translateY(112%);transition:transform .45s cubic-bezier(.6,0,.9,.4)}.js .an .tr__w b{transform:translateY(-112%)}
-.js .on .tr__w b{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) calc(.14s + var(--n)*.04s)}
-/* abanico de fotos */
-.js .tr__f{position:absolute;left:50%;top:calc(var(--al) - var(--pb) - var(--ph));height:var(--ph);width:var(--mw);margin-left:calc(var(--mw)/-2);display:block}.js .on .tr__f{pointer-events:auto}
-.js .tr__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;background:#1c1d20;box-shadow:0 30px 80px -20px rgba(0,0,0,.75);transform:translateY(calc(100% + var(--pb) + 90px)) rotate(var(--ro,4deg));transition:transform .55s cubic-bezier(.6,0,.9,.4)}
-.js .an .tr__f img{transform:translateY(-190%) rotate(calc(var(--ro,4deg)*-1))}
-.js .tr__f .b{--x:-58%;--ro:-8deg}.js .tr__f .c{--x:58%;--ro:8deg}
-.js .on .tr__f img{transform:none;transition:transform 1s cubic-bezier(.16,1,.3,1) .08s}
-.js .on .tr__f :is(.b,.c){transform:translate(var(--x),7%) rotate(var(--ro)) scale(.8);transition-delay:.16s}
-@media(hover:hover){.js .on .tr__f:hover :is(.b,.c){transform:translate(calc(var(--x)*1.2),5%) rotate(calc(var(--ro)*1.35)) scale(.82);transition:transform .7s cubic-bezier(.16,1,.3,1)}}
-/* texto, miniaturas y selector */
-.js .tr__t{position:absolute;left:var(--la);bottom:calc(100lvh - var(--al) + var(--ba));width:min(23vw,360px);display:flex;flex-direction:column;align-items:flex-start}.js .on .tr__t{pointer-events:auto}
-.js .tr__t>*{opacity:0;transform:translateY(26px);transition:opacity .25s,transform .4s}.js .on .tr__t>*{opacity:1;transform:none;transition:opacity .7s .25s,transform .9s cubic-bezier(.16,1,.3,1) .25s}
-.js .tr__na{display:flex;position:absolute;left:50%;bottom:calc(100lvh - var(--al) + var(--ba));transform:translateX(-50%);padding:4px;border-radius:12px;background:rgba(30,31,34,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);z-index:4}
-.tr__na::before{content:"";position:absolute;top:4px;bottom:4px;left:0;width:var(--wd,90px);border-radius:8px;background:var(--li);transform:translateX(var(--x,4px)) scale(var(--e,0));transition:transform .7s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.16,1,.3,1)}
-.tr__na button{position:relative;flex:1 1 auto;min-height:44px;padding:0 17px;border:0;background:none;color:var(--ink);font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.006em;border-radius:8px;cursor:pointer;transition:color .35s;white-space:nowrap}
-.tr__na button[aria-pressed=true]{color:#131313}.tr__na button:not([aria-pressed=true]):hover{color:var(--li)}
-.js .tr__fl{display:flex;align-items:center;position:absolute;right:var(--la);bottom:calc(100lvh - var(--al) + var(--ba));z-index:4}
-.tr__fl button{display:grid;place-items:center;width:50px;height:50px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:var(--ink);cursor:pointer;transition:background .25s,opacity .3s}.tr__fl button:hover{background:rgba(255,255,255,.24)}.tr__fl button[aria-disabled=true]{opacity:.35;cursor:default;background:rgba(255,255,255,.12)}
-.tr__nu{min-width:118px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
-/* el botón va a caballo del borde de la foto: se ve que es para abrirla */
-.js .tr .tr__b{position:absolute;left:50%;top:calc(var(--al) - var(--pb));margin:0;z-index:3;transform:translate(-50%,calc(-50% + 60px));opacity:0;box-shadow:0 10px 30px -6px rgba(0,0,0,.55);transition:opacity .2s,transform .4s,background .25s}.js .tr .on .tr__b{pointer-events:auto;opacity:1;transform:translate(-50%,-50%);transition:opacity .5s .4s,transform .8s cubic-bezier(.3,1.4,.5,1) .4s,background .25s}
-/* índice: la mitad de los nombres a cada lado del abanico (--fi: filas; .d: columna derecha, alineada abajo; los pone panel.py) */
-.js .tr__in{position:absolute;left:var(--la);right:var(--la);bottom:calc(100lvh - var(--al) + var(--pb) - 6px);display:grid;grid-template:repeat(var(--fi,5),auto)/1fr 1fr;grid-auto-flow:column;opacity:0;transform:translateY(26px);transition:opacity .25s,transform .4s}.js .on .tr__in{opacity:1;transform:none;transition:opacity .7s .3s,transform .9s cubic-bezier(.16,1,.3,1) .3s}.js .on .tr__in a{pointer-events:auto;width:max-content}
-.tr__in .d a{margin-left:auto;flex-direction:row-reverse}
-@media(min-width:1100px),(orientation:landscape){.tr__in .d{grid-area:var(--f)/2}}
-@media(hover:hover){.tr__in:hover a{color:rgba(255,255,255,.5)}.tr__in a:hover{color:var(--li)!important}}
-.js .tr__f img.pv{transform:none!important;opacity:0;transition:opacity .35s!important;box-shadow:none}.tr__f img.pv.ve{opacity:1!important}
-@media(min-width:1100px) and (max-height:820px){.tr__w{font-size:min(calc(var(--R)/var(--k)),25svh)}.js .tr{--ph:min(46svh,34vw)}}
-@media(min-width:1100px) and (max-width:1339.98px){.tr__in small{display:none}}
-@media(max-width:1099.98px){
-.js .tr__f img{box-shadow:0 10px 26px -10px rgba(0,0,0,.7)}
-.js .tr{--ba:18px;--ph:min(48svh,86vw,var(--al) - 330px);--pb:176px;height:calc(100lvh + var(--N)*56lvh)}
-.tr__w{font-size:min(calc(var(--R)/var(--k)),21svh)}
-.js .tr__t{right:auto;width:auto;bottom:calc(100lvh - var(--al) + 86px)}.tr__t .tr__c{padding:3px 0}.tr__n{margin-top:0!important;font-size:15px}
-.js .tr__fl{bottom:calc(100lvh - var(--al) + 84px)}.tr__fl button{width:48px;height:48px}.tr__nu{min-width:72px}
-.js .tr__na{width:min(calc(100% - 2*var(--la)),600px)}.tr__na button{padding:0 4px}
-/* en la primera, el índice ocupa el sitio de las flechas */
-.tr[data-i="0"] .tr__fl{visibility:hidden}
+/* trabajos: una ficha por proyecto, agrupadas por tipo. Están apagadas (gris) y al pasar el ratón se encienden; en táctil, siempre a color.
+   Cada ficha es un <article class="tr__p"> que escribe y mueve el Panel (panel.py): lleva también lo que usaba la versión anterior,
+   la del desplazamiento (palabra enorme, fotos .b y .c), que aquí no se enseña. Ver LEEME.md, «Trabajos». */
+.wk__fo{position:sticky;top:0;height:100lvh;margin-bottom:-100lvh;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 40%,#2b2f38 0,#1b1e25 42%,#0f1115 76%,#08090b 100%)}.wk__fo .es-am i.on{opacity:.75}
+.wk__ca{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:104px var(--la) 0}
+.wk .es-w{--fs:min(calc(var(--R)/5.6),30svh);justify-content:flex-start;margin-left:-.05em}
+.wk__le{margin:0 0 calc(min(calc(var(--R)/5.6),30svh)*.27);width:13em;font-size:clamp(17px,1.5vw,25px);line-height:1.25;letter-spacing:-.02em;font-weight:400;text-align:right;text-wrap:balance;color:var(--muted)}
+.wk__g{position:relative;z-index:1;padding:0 var(--la);margin-top:clamp(60px,6.6vw,116px)}.wk__ca+.wk__g{margin-top:clamp(10px,1.4vw,26px)}.wk__g:not(:has(article)){display:none}.wk__fin{position:relative;z-index:1;height:clamp(110px,13vw,210px);background:linear-gradient(rgba(8,9,11,0),#08090b)}
+.wk__h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px}.wk__h h2{font-size:clamp(28px,2.9vw,50px);line-height:1;letter-spacing:-.045em}
+.wk__l{display:flex;flex-wrap:wrap;gap:8px}.wk__l .chip.chip{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink);font-size:15px;transition:background .25s,color .25s}.wk__l .chip.chip:hover{background:var(--li);color:#131313}
+.wk__c{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.15vw,20px);margin-top:clamp(18px,1.7vw,30px)}
+/* la ficha */
+.tr__p{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#101216;box-shadow:0 0 0 1px rgba(255,255,255,.09);clip-path:inset(0 round 16px);transition:transform .45s cubic-bezier(.2,.8,.2,1),clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.tr__w,.tr__c,.tr__f :is(.b,.c){display:none}
+.tr__f{position:absolute;inset:0}.tr__f .a{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:filter .7s cubic-bezier(.2,.7,.2,1),opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.tr__p::before,.tr__p::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.tr__p::before{background:linear-gradient(180deg,rgba(8,9,11,0) 36%,rgba(8,9,11,.5) 68%,rgba(8,9,11,.88) 100%)}
+.tr__p::after{opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.26),transparent 55%)}
+.tr__t{position:absolute;z-index:2;left:clamp(14px,1.5vw,26px);right:clamp(14px,1.5vw,26px);bottom:clamp(13px,1.35vw,23px);pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tr__t h3{margin:0;font:600 clamp(25px,2.25vw,40px)/1.02 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.045em;color:#f4f4f4;text-wrap:balance}.tr__n{margin:7px 0 0;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.78)}
+/* el botón es el enlace de toda la ficha */
+.tr__p .btn.tr__b{position:absolute;z-index:3;right:clamp(12px,1.2vw,20px);top:clamp(12px,1.2vw,20px);margin:0;min-height:44px;padding:0 18px;overflow:visible;font-size:15px}
+.tr__p .btn.tr__b::before{content:"";position:absolute;inset:-100vmax}.tr__p .btn.tr__b::after{display:none}
+@media(hover:hover) and (pointer:fine){
+.tr__f .a{filter:grayscale(1);opacity:.55}
+.tr__p .btn.tr__b{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),background .25s}
+.tr__p:is(:hover,:has(:focus-visible)){z-index:2}.tr__p:is(:hover,:has(:focus-visible)) .tr__f .a{filter:none;opacity:1;transform:scale(1.06)}
+.tr__p:is(:hover,:has(:focus-visible)) .tr__b{opacity:1;transform:none}.tr__p:hover .tr__t{transform:translateY(-3px)}.tr__p.luz::after{opacity:1}
 }
-@media(max-width:1099.98px) and (orientation:portrait){
-.js .tr__p[data-g="-1"]{--lh:calc(45px*var(--fi,5));--pb:calc(var(--lh) + 134px);--ph:min(42svh,86vw,var(--al) - var(--pb) - 178px)}
-.js .tr__p[data-g="-1"] .tr__t{bottom:calc(100lvh - var(--al) + var(--lh) + 88px)}.tr__i{max-width:none;font-size:16px;color:var(--muted);letter-spacing:-.012em}
-.js .tr__in{bottom:calc(100lvh - var(--al) + 80px);height:var(--lh);column-gap:16px;align-content:space-between}
-.js .on .tr__in a{width:auto}.tr__in a,.tr__in .d a{flex-direction:column;gap:1px;margin:0;padding:2px 0}.tr__in span{font-size:clamp(18px,4.9vw,30px);line-height:1.1}.tr__in small{font-size:13px;line-height:1.3}
+.tr__p:has(:focus-visible){box-shadow:0 0 0 3px #fff;clip-path:none}
+@media(hover:none),(pointer:coarse){.tr__p .btn.tr__b{opacity:0}.tr__p:active{transform:scale(.98)}}
+/* las filas siempre se llenan, haya los proyectos que haya */
+@media(min-width:810px){
+.tr__p{grid-column:span 2;aspect-ratio:6/5}.tr__p:only-child{grid-column:1/-1;aspect-ratio:2.5}
+.tr__p:first-child:nth-last-child(3n+2),.tr__p:first-child:nth-last-child(3n+2)+.tr__p,.tr__p:first-child:nth-last-child(3n+4),.tr__p:first-child:nth-last-child(3n+4)+.tr__p,.tr__p:first-child:nth-last-child(3n+4)+.tr__p+.tr__p,.tr__p:first-child:nth-last-child(3n+4)+.tr__p+.tr__p+.tr__p{grid-column:span 3;aspect-ratio:8/5}
 }
-@media(max-width:1099.98px) and (max-height:719px) and (orientation:portrait){.js .tr__p[data-g="-1"]{--lh:calc(34.4px*var(--fi,5))}.tr__in small{display:none}.tr__in a{padding:7px 0!important}}
-/* móvil: «Diseño» a secas para que quepan los cinco tipos; los nombres dobles, en dos líneas */
-@media(max-width:809.98px) and (orientation:portrait){
-.tr__na button{font-size:clamp(12.5px,3.55vw,15px);letter-spacing:-.02em}.tr__na button span{display:none}
-.js .tr__p--2{--ph:min(42svh,86vw,var(--al) - 366px)}
-.js .tr__w.w2{flex-direction:column;align-items:flex-start;gap:0;font-size:min(calc(var(--R)/var(--k2)),max(calc((var(--al) - var(--pb) - var(--ph) - 66px)/1.6),56px))}.tr__w.w2>span+span{margin-top:-.18em}
+@media(max-width:809.98px){
+.wk__ca{display:block}.wk .es-w{--fs:calc(var(--R)/4.25)}.wk__le{margin:0;width:auto;text-align:left}.wk__ca+.wk__g{margin-top:40px}
+.wk__c{grid-template-columns:repeat(2,minmax(0,1fr))}.tr__p{aspect-ratio:4/5;border-radius:14px;clip-path:inset(0 round 14px)}.tr__p:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:4/3}
+.tr__t{left:12px;right:12px;bottom:12px}.tr__t h3{font-size:clamp(14px,4.6vw,30px)}.tr__p:first-child:nth-last-child(odd) h3{font-size:clamp(26px,7.4vw,46px)}.tr__n{margin-top:5px;font-size:15px}.tr__p:first-child:nth-last-child(odd) .tr__t{left:16px;bottom:15px}
 }
-@media(min-width:810px) and (max-width:1099.98px) and (orientation:landscape) and (min-height:560.02px){.js .tr{--ph:min(44svh,var(--al) - 276px - 15svh)}.tr__in small{display:none}.js .tr__in{bottom:calc(100lvh - var(--al) + var(--pb))}}
-/* móvil tumbado: todo cabe en la pantalla */
-@media(max-height:560px) and (min-width:560px) and (max-width:1099.98px){
-.js .tr{--al:max(100svh,300px);--ba:14px;--ph:47svh;--pb:94px}.js .tr__st{min-height:0}
-.tr__w{font-size:min(calc(var(--R)/var(--k)*.7),26svh)}
-.js .tr__t{width:22vw;bottom:calc(100lvh - var(--al) + 14px)}.tr__i{font-size:15px}.js .tr .tr__b{min-height:40px;font-size:15px;padding:0 16px}
-.js .tr__fl{bottom:calc(100lvh - var(--al) + 14px)}.tr__fl button{width:44px;height:44px}.tr__nu{min-width:58px;font-size:15px}
-.js .tr__na{bottom:calc(100lvh - var(--al) + 14px);width:min(46vw,400px)}.tr__na button{font-size:13px;letter-spacing:-.02em}.tr__na button span{display:none}
-.tr__in small{display:none}.tr__in span{font-size:17px}.tr__in a{padding:4px 0}
-}
-@media(prefers-reduced-motion:reduce){.js .tr *,.js .tr__na::before{transition:none!important}}
-body:has(.tr) .ftr{margin-top:0}
-/* el nombre ya se lee en grande detrás: el pequeño queda para lectores de pantalla */
-.js .tr__p:not([data-g="-1"]) .tr__t h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:389.98px) and (orientation:portrait){.tr__fl button{width:44px;height:44px}.tr__nu{min-width:52px;font-size:15px}.tr__t .tr__c,.tr__n{font-size:14px!important;letter-spacing:-.02em}}
-@media(min-width:600px) and (max-width:1099.98px) and (orientation:portrait){.js .tr__p[data-g="-1"]{--lh:calc(60px*var(--fi,5));--ph:min(38svh,var(--al) - var(--pb) - var(--R)/4.15 - 90px)}}
-@media(max-width:809.98px) and (orientation:portrait){.js .tr{--al:max(100svh,520px)}.js .tr__st{min-height:520px}}
-@media(max-width:339.98px){.tr__t>*{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr__t .tr__i{max-width:none;white-space:normal}.tr__na button{padding:0 2px;font-size:12px}}
+/* aparecen al bajar, de abajo arriba */
+.tr__p.ini{clip-path:inset(100% 0 0 0 round 16px)}
+@media(prefers-reduced-motion:reduce){.wk *,.wk *::after{transition:none!important}.tr__p:hover .tr__f .a{transform:none}}
