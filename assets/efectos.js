@@ -40,7 +40,7 @@
       e.preventDefault();
       const c = mkCortina(); void c.offsetWidth; c.classList.add("in");
       try { sessionStorage.setItem("rv-tr", "1"); } catch {}
-      setTimeout(() => { location.href = barra(a.href); }, lite ? 430 : 1000);
+      setTimeout(() => { const h = barra(a.href); if (a.hasAttribute("data-rep")) location.replace(h); else location.href = h; }, lite ? 430 : 1000);
     }, true);
   }
   addEventListener("pageshow", (e) => { if (e.persisted) { cortina?.remove(); cortina = null; root.classList.remove("rv-cov"); } });

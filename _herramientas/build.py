@@ -207,7 +207,7 @@ def siguiente(n):
     ancha = man[k][0] > man[k][1]
     return (f'<a class="sg{" sg--a" if ancha else ""}" href="/{p}" style="--k:{kk}"><i class="sg__am" aria-hidden="true" style="background-image:url(/img/amb/{b}.webp)"></i>'
             f'<span class="sg__c"><small>{t}</small> <strong class="sg__w{c}">{pal}</strong></span>'
-            f'<img loading="lazy" src="/img/{k}" alt="" width="{man[k][0]}" height="{man[k][1]}" sizes="(max-width: 809px) 52vw, 40vw"></a>')
+            f'<img loading="lazy" src="/img/{k}" alt="" width="{man[k][0]}" height="{man[k][1]}" sizes="(max-width: 809px) 52vw, 40vw"></a><a class="sg-t" href="/works">Todos los trabajos</a>')
 
 
 def compartir(s, f):
@@ -269,7 +269,7 @@ def pagina(f):
     n = next((i for i, x in enumerate(SIGUE) if x[0] == (FUTBOL if os.path.dirname(f) in PAGPAR else os.path.dirname(f))), None)
     p = pie
     if n is not None:
-        s = re.sub(r'<section class="es-ci">.*?</section>|<a class="sg\b.*?</a>', lambda m: siguiente(n), s, count=1, flags=re.S)
+        s = re.sub(r'<section class="es-ci">.*?</section>|<a class="sg".*?</a>(?:<a class="sg-t".*?</a>)?|<a class="sg .*?</a>(?:<a class="sg-t".*?</a>)?', lambda m: siguiente(n), s, count=1, flags=re.S)
         if SIGUE[n][4]:
             u = f'href="/contacto#{SIGUE[n][4]}"'
             h, p = h.replace('hdr__cta" href="/contacto"', f'hdr__cta" {u}').replace('nav__ha" href="/contacto"', f'nav__ha" {u}'), p.replace('<h2><a href="/contacto"', f"<h2><a {u}")

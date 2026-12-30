@@ -37,7 +37,7 @@
 .tr__p .btn.tr__b,.ca__f::after{position:absolute;z-index:3;right:clamp(12px,1.2vw,20px);top:clamp(12px,1.2vw,20px);margin:0;min-height:44px;padding:0 18px;overflow:visible;font-size:15px}
 .tr__p .btn.tr__b::before{content:"";position:absolute;inset:-100vmax}.tr__p .btn.tr__b::after{display:none}
 .ca__f::after{content:"Ver álbum";display:flex;align-items:center;border-radius:10px;background:#d2ff02;color:#131313;font-weight:500;letter-spacing:-.006em}
-[href$="/futbol"] .ca__f::after{content:"Ver partidos"}[href^="/diseno-grafico"] .ca__f::after{content:"Ver diseños"}[href$="/posters-deportivos"] .ca__f::after{content:"Ver pósters"}[href$="/rayo-majadahonda"] .ca__f::after{content:"Ver proyecto"}[href="/herida-ferrea"] .ca__f::after{content:"Ver reportaje"}
+[href$="/futbol"] .ca__f::after{content:"Ver partidos"}[href^="/diseno-grafico"] .ca__f::after{content:"Ver diseños"}[href$="/posters-deportivos"] .ca__f::after{content:"Ver pósters"}[href$="/rayo-majadahonda"] .ca__f::after{content:"Ver proyecto"}[href="/herida-ferrea"] .ca__f::after{content:"Ver reportaje"}[href*="/entrevista-"] .ca__f::after{content:"Ver entrevista"}[href$="/trafico-de-apuntes"] .ca__f::after{content:"Ver noticia"}
 @media(hover:hover) and (pointer:fine){
 .tr__f .a,.ca__f .a{filter:grayscale(1);opacity:.55}
 .tr__p .btn.tr__b,.ca__f::after{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),background .25s}

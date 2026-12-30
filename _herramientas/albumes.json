@@ -9,7 +9,9 @@
   {"pagina": "diseno-grafico/posters-deportivos", "nombre": "Pósters", "foto": "qEcdehY52a5rBY7ckJnTrWN70B8.jpg", "k": "3.85", "servicio": "diseno-grafico"},
   {"pagina": "diseno-grafico/rayo-majadahonda", "nombre": "Rayo |Majadahonda", "foto": "j3GK4jYBPHExJXD6QgMIRQct3O4.jpg", "k": "8.7", "k2": "6.1", "servicio": "diseno-grafico"},
   {"pagina": "diseno-grafico/spainformulaone", "nombre": "F1", "foto": "SYIKORl4u9bje6P9IrPWhta1hdw.jpg", "k": "1.3", "servicio": "diseno-grafico"},
-  {"pagina": "herida-ferrea", "nombre": "Herida |Férrea", "foto": "AiZ9f7SFUd8Qqp2IpdFApenAYJg.jpg", "k": "6", "k2": "2.95", "servicio": ""}
+  {"pagina": "herida-ferrea", "nombre": "Herida |Férrea", "foto": "AiZ9f7SFUd8Qqp2IpdFApenAYJg.jpg", "k": "6", "k2": "2.95", "servicio": ""},
+  {"pagina": "proyectos-audiovisuales/entrevista-pelayo-del-dago", "nombre": "El |Polígrafo", "foto": "audiovisual/entrevista-pelayo.jpg", "k": "5.19", "k2": "4.1", "servicio": ""},
+  {"pagina": "proyectos-audiovisuales/trafico-de-apuntes", "nombre": "Tráfico de |apuntes", "foto": "audiovisual/trafico-de-apuntes.jpg", "k": "8.56", "k2": "4.58", "servicio": ""}
  ],
  "redirigidas": ["diseno-grafico/conciertos/index.html"]
 }

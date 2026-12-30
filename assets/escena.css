@@ -114,7 +114,9 @@ html:not(.js) .ca__w:not(.on){display:none}
 .sg__c small{font:500 clamp(17px,1.45vw,24px)/1.2 Inter,sans-serif;letter-spacing:-.018em;color:#d2ff02}
 .sg:focus-visible{outline:2px solid #fff;outline-offset:-6px}
 @media(hover:hover){.sg:hover img{transform:translate(-50%,-4%)}.sg:hover .sg__am{transform:scale(1.06)}}
-.sg+.es-fin{display:none}body:has(.sg) .ftr{margin-top:0}
+.sg~.es-fin{display:none}
+.sg-t{--b:clamp(18px,2.6vw,36px);position:relative;z-index:2;display:flex;align-items:center;width:max-content;min-height:48px;margin:calc(-48px - var(--b)) auto var(--b);padding:0 22px;border-radius:10px;background:rgba(52,55,63,.92);color:#ededed;font-size:16px;font-weight:500;letter-spacing:-.006em;transition:background .25s,color .25s}.sg-t:hover{background:var(--li);color:#131313}.sg-t:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body:has(.sg) .ftr{margin-top:0}
 @media(max-width:809.98px){.sg{height:clamp(460px,78svh,680px);--ph:58%}.sg img{width:min(64vw,40svh)}.sg--a img{width:88vw}.sg--a{--ph:44%}.sg__w.w2{display:flex;flex-direction:column;line-height:.86}.sg__c:has(.w2){font-size:min(calc(var(--R)/var(--k2)),13svh)}}
 @media(prefers-reduced-motion:reduce){.sg img,.sg__am{transition:none}}
 /* fútbol en el móvil: fichas en columna; en la página del partido, un equipo por línea con su gol a la derecha */

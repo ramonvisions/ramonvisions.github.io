@@ -115,10 +115,29 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
     im.src = grande(i, b.w); d.append(im); d.i = i; return d;
   };
   const pre = (i) => { const k = (i + fotos.length) % fotos.length; const im = new Image(); im.decoding = "async"; im.src = grande(k, caja(k).w); };
+  /* después de la última foto: el álbum siguiente (sale del enlace .sg del final de la página) y la salida a Trabajos. Pasar otra vez abre ese álbum */
+  const sg = $("a.sg"), bn = $(".n", v); let fin = 0, yendo = false;
+  const siguiente = sg && { h: sg.getAttribute("href"), t: $("small", sg).textContent, n: $(".sg__w", sg).textContent.trim(), im: $("img", sg) };
+  if (siguiente) { const s = (siguiente.im.getAttribute("srcset") || "").match(/\S+-640\.webp/); siguiente.u = s ? s[0] : siguiente.im.src; }
+  const ponFin = () => {
+    const vieja = capa, a = document.createElement("div"), S = siguiente, W = esc.clientWidth, dx = parseFloat(vieja?.dataset.dx) || 0; a.className = "v-fin"; fin = performance.now(); capa = a;
+    a.innerHTML = `<a class="vf" href="${S.h}" data-rep draggable="false"><img src="${S.u}" alt="" width="${S.im.getAttribute("width")}" height="${S.im.getAttribute("height")}" draggable="false"><span class="vf__t"><small>${S.t}</small> <strong>${S.n}</strong> <span class="vf__b">${/álbum/.test(S.t) ? "Ver álbum" : "Ver proyecto"}</span></span></a><p class="vf__o"><a href="/works" data-rep draggable="false">Todos los trabajos</a><button type="button">Volver al principio</button></p>`;
+    $("button", a).onclick = () => { pon(0, -1); $(".x", v).focus({ preventScroll: true }); };
+    $$(".ph,.v-fin", esc).forEach((x) => { if (x !== vieja) x.remove(); }); esc.append(a); v.classList.add("fin"); cu.scrollTop = 0; ct.textContent = "Fin del álbum"; bn.setAttribute("aria-label", `${S.t}: ${S.n}`);
+    minis.forEach((b) => { b.classList.remove("on"); b.removeAttribute("aria-current"); }); $$(".v-izq,.v-der", v).forEach((x) => { x.inert = true; });
+    amb.style.backgroundImage = $(".sg__am", sg).style.backgroundImage;
+    if (reduce) return vieja?.remove();
+    a.animate([{ opacity: 0, transform: `translateX(${Math.min(180, W * .2)}px)` }, { opacity: 1, transform: "none" }], { duration: 720, easing: CURVA });
+    vieja?.animate([{ transform: `translateX(${dx}px)`, opacity: 1 }, { transform: `translateX(${dx - Math.min(260, W * .3)}px) scale(.94)`, opacity: 0 }], { duration: 480, easing: "cubic-bezier(.3,.6,.3,1)", fill: "forwards" }).addEventListener("finish", () => vieja.remove());
+  };
+  const quitaFin = () => { if (!fin) return; fin = 0; v.classList.remove("fin"); bn.setAttribute("aria-label", "Foto siguiente"); $$(".v-izq,.v-der", v).forEach((x) => { x.inert = false; }); };
+  /* al salir desde aquí la entrada del visor en el historial se cambia por la página nueva: «atrás» vuelve al álbum de una vez (data-rep, en efectos.js) */
+  v.addEventListener("click", (e) => { const a = e.target.closest(".v-fin a"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; yendo = true; if (reduce) { e.preventDefault(); location.replace(a.href); } });
+  addEventListener("pageshow", (e) => { if (!e.persisted || !yendo) return; yendo = false; puse = false; cerrar(); });
   const pon = (i, dir = 0, desde = null) => {
-    cur = (i + fotos.length) % fotos.length; const n = fotos.length, vieja = capa, a = nueva(cur); capa = a;
+    quitaFin(); cur = (i + fotos.length) % fotos.length; const n = fotos.length, vieja = capa, a = nueva(cur); capa = a;
     ct.textContent = `${cur + 1} / ${n}`;
-    $$(".ph", esc).forEach((x) => { if (x !== vieja) x.remove(); }); esc.append(a);
+    $$(".ph,.v-fin", esc).forEach((x) => { if (x !== vieja) x.remove(); }); esc.append(a);
     const dx = parseFloat(vieja?.dataset.dx) || 0, W = esc.clientWidth;
     if (reduce || !vieja) vieja?.remove();
     if (!reduce && vieja && dir) {
@@ -134,10 +153,15 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
       const z = document.createElement("span"); z.className = "a"; z.textContent = s; dg.replaceChildren(...(y && dir && !reduce ? [y, z] : [z]));
       if (y && dir && !reduce) { y.className = "b"; y.animate([{ transform: "none" }, { transform: `translateY(${-dir * 100}%)` }], { duration: 620, easing: CURVA, fill: "forwards" }).onfinish = () => y.remove(); z.animate([{ transform: `translateY(${dir * 100}%)` }, { transform: "none" }], { duration: 620, easing: CURVA }); } }
     params(cur); const h = P[cur]?.h, pf = $(".fi-map .fi__t p", v); if (pf && F) pf.innerHTML = F.lugar[1] + (F.fecha ? `<span>${F.fecha}${h ? ", " + h : ""}</span>` : "");
-    clearTimeout(pon.t); pon.t = setTimeout(() => { if (!open || n < 2) return; pre(cur + (dir || 1)); pre(cur - (dir || 1)); if (n > 3) pre(cur + 2 * (dir || 1)); }, 250);
+    clearTimeout(pon.t); pon.t = setTimeout(() => { if (!open || n < 2) return; if (siguiente && cur > n - 3) new Image().src = siguiente.u; pre(cur + (dir || 1)); pre(cur - (dir || 1)); if (n > 3) pre(cur + 2 * (dir || 1)); }, 250);
   };
   const marca = () => { try { sessionStorage.setItem("rv-sw", "1"); } catch (e) {} hint.classList.remove("on"); clearTimeout(hT); };
-  const ir = (d) => { if (fotos.length < 2) return; marca(); pon(cur + d, d); };
+  const ir = (d) => {
+    if (fotos.length < 2 || yendo) return; marca();
+    if (fin) { if (d < 0) pon(fotos.length - 1, -1); else if (performance.now() - fin > 600) $(".vf", capa).click(); else vuelve(); return; }
+    if (d > 0 && siguiente && cur === fotos.length - 1) ponFin(); else pon(cur + d, d);
+  };
+  const vuelve = () => { const c = capa; if (!reduce && c.style.transform) c.animate([{ transform: c.style.transform }, { transform: "none" }], { duration: 420, easing: CURVA }); c.style.transform = ""; delete c.dataset.dx; };
   /* el visor ocupa una entrada del historial: «atrás» en el móvil lo cierra en vez de salir del álbum */
   let puse = false, vuelvo = false;
   const entra = () => { history.scrollRestoration = "manual"; history.pushState({ visor: 1 }, ""); puse = true; };
@@ -157,15 +181,15 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
     const im = $("img", fotos[cur]), r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) fotos[cur].scrollIntoView({ block: "center", behavior: "instant" });
     (prev && fotos.some((f) => f.contains(prev)) ? im : prev)?.focus?.({ preventScroll: true });
   };
-  const ficha = () => { const l = v.classList.toggle("limpio"); $(".fx", v)?.setAttribute("aria-pressed", !l); ajusta(true); };
-  const ajusta = (anim) => { if (!open || !capa) return; const r = capa.getBoundingClientRect(), b = caja(cur); capa.style.width = b.w + "px"; capa.style.height = b.h + "px"; const im = $("img", capa), g = grande(cur, b.w); if (!im.src.endsWith(g)) im.src = g;
+  const ficha = () => { if (fin) return; const l = v.classList.toggle("limpio"); $(".fx", v)?.setAttribute("aria-pressed", !l); ajusta(true); };
+  const ajusta = (anim) => { if (!open || !capa || fin) return; const r = capa.getBoundingClientRect(), b = caja(cur); capa.style.width = b.w + "px"; capa.style.height = b.h + "px"; const im = $("img", capa), g = grande(cur, b.w); if (!im.src.endsWith(g)) im.src = g;
     if (anim && !reduce) { const q = capa.getBoundingClientRect(); capa.animate([{ transform: `translate(${r.left + r.width / 2 - q.left - q.width / 2}px,${r.top + r.height / 2 - q.top - q.height / 2}px) scale(${r.width / q.width})` }, { transform: "none" }], { duration: 620, easing: CURVA }); } };
   new ResizeObserver(() => ajusta(false)).observe(esc);
   $(".x", v).onclick = cerrar; $(".p", v).onclick = () => ir(-1); $(".n", v).onclick = () => ir(1); if ($(".fx", v)) $(".fx", v).onclick = ficha;
   addEventListener("keydown", (e) => { if (!open) return;
     if (e.key === "Tab") { const fs = $$("button:not([tabindex='-1']), a[href]", v).filter((x) => x.offsetParent !== null && !x.closest("[inert]")); if (!fs.length) return; const a = fs[0], z = fs[fs.length - 1];
       if (!v.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
-    if (e.key === "Escape") cerrar(); else if (e.key === "ArrowLeft") ir(-1); else if (e.key === "ArrowRight") ir(1); else if (/^f$/i.test(e.key) && F && !e.ctrlKey && !e.metaKey) ficha(); });
+    if (e.key === "Escape") cerrar(); else if (e.key === "ArrowLeft") ir(-1); else if (e.key === "ArrowRight") { if (!(fin && e.repeat)) ir(1); } else if (/^f$/i.test(e.key) && F && !e.ctrlKey && !e.metaKey) ficha(); });
 
   /* arrastrar: la foto sigue al dedo (o al ratón); un toque la deja sola o vuelve a la ficha */
   let g = null;
@@ -175,8 +199,8 @@ ${hayP ? `<section class="fi fi-par" aria-label="Parámetros"><h2>Parámetros</h
     if (g.eje === 1 && fotos.length > 1) { g.d = dx; capa.dataset.dx = dx; capa.style.transform = `translateX(${dx}px) rotate(${dx * .006}deg)`; } });
   const suelta = (e) => { if (!g) return; const q = g; g = null; if (!capa) return;
     if (q.eje === 1) { const vel = Math.abs(q.d) / Math.max(1, performance.now() - q.t); if (e.type !== "pointercancel" && (Math.abs(q.d) > 70 || (Math.abs(q.d) > 24 && vel > .45))) return ir(q.d < 0 ? 1 : -1);
-      const c = capa; if (!reduce) c.animate([{ transform: c.style.transform }, { transform: "none" }], { duration: 420, easing: CURVA }); c.style.transform = ""; delete c.dataset.dx; return; }
-    if (!q.eje && e.type === "pointerup") { if (!e.target.closest(".ph")) cerrar(); else if (F && !mov.matches) ficha(); } };
+      return vuelve(); }
+    if (!q.eje && e.type === "pointerup" && !e.target.closest(".v-fin :is(a,button)")) { if (!e.target.closest(".ph")) cerrar(); else if (F && !mov.matches) ficha(); } };
   esc.addEventListener("pointerup", suelta); esc.addEventListener("pointercancel", suelta);
   window.abrir = abrir;
 })();

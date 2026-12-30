@@ -28,6 +28,8 @@ P = {
     "diseno-grafico-rayo-majadahonda": ("Rayo Majadahonda", "Rebranding 2024-2025", []),
     "diseno-grafico-spainformulaone": ("F1", "Diseños para spainformulaone", []),
     "herida-ferrea": ("Herida Férrea", "Reportaje social en Langreo", ["AiZ9f7SFUd8Qqp2IpdFApenAYJg"]),
+    "proyectos-audiovisuales-entrevista-pelayo-del-dago": ("El Polígrafo", "Entrevista de ficción", ["audiovisual/entrevista-pelayo"]),
+    "proyectos-audiovisuales-trafico-de-apuntes": ("Tráfico de apuntes", "Noticia de ficción", ["audiovisual/trafico-de-apuntes"]),
 }
 # álbumes y partidos creados con el Panel: su nombre y las tres primeras fotos
 def _nuevas():
@@ -80,7 +82,7 @@ def html(slug, w, t, f):
         cl = {1: ["a"], 2: ["b2", "c2"], 3: ["b", "a", "c"]}[len(f)]
         o = [0, 2, 1] if len(f) == 3 else range(len(f))
         img = "".join(f'<img class="f {cl[k]}" src="/img/{f[k]}.jpg">' for k in o) + "<style>.b2{transform:translate(-94%,3%) rotate(-5deg)}.c2{transform:translate(-6%,3%) rotate(5deg)}</style>"
-        if len(f) == 1 and slug in ("herida-ferrea", "proyectos-audiovisuales"):
+        if len(f) == 1 and (slug == "herida-ferrea" or slug.startswith("proyectos-audiovisuales")):
             img += "<style>.f{--ar:1.5;--h:400px}</style>"
     return f'<!doctype html><base href="/"><style>{CSS}</style><body style="--y:236px;--h:440px">{am}<p class="w">{w}</p>{img}<div class="g"></div><img class="l" src="/assets/logo-blanco-720.webp"><p class="t">{t}</p>'
 
