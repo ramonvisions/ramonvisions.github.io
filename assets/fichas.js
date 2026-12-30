@@ -1,7 +1,7 @@
-/* trabajos: la ficha que se señala se inclina y brilla bajo el ratón, y el fondo de la página toma su color */
+/* fichas de Trabajos y de las categorías: la que se señala se inclina y brilla bajo el ratón, y el fondo de la página toma su color */
 (() => {
-  const wk = document.querySelector(".wk"); if (!wk) return;
-  const fichas = [...wk.querySelectorAll(".tr__p")], capas = [...wk.querySelectorAll(".wk__fo i")];
+  const wk = document.querySelector(".wk, .ca:not(.ca--t)"); if (!wk) return;
+  const fichas = [...wk.querySelectorAll(".tr__p, .ca__m")], capas = [...wk.querySelectorAll(".es-am i")];
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, raton = matchMedia("(hover:hover) and (pointer:fine)").matches;
   /* fondo ya desenfocado de esa foto (img/amb/, lo crea ambientes.py) */
   let k = 0, u = "";

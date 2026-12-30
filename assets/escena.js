@@ -1,12 +1,12 @@
-/* escena.js — categorías (la palabra y el fondo siguen al álbum que se mira) y álbumes (el fondo toma el color de la foto del centro) */
+/* escena.js — tira de la portada (la palabra y el fondo siguen al álbum que se mira) y álbumes (el fondo toma el color de la foto del centro) */
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   /* fondo ya desenfocado de esa foto (img/amb/, lo crea _herramientas/ambientes.py) */
   const mini = (im) => ((im.getAttribute("srcset") || "").match(/\S+-400\.webp/) || [""])[0].replace("/img/w/", "/img/amb/").replace("-400.webp", ".webp");
   const fondo = (caja) => { const c = $$("i", caja); let k = 0, u = ""; return (n) => { if (n === u) return; u = n; if (!n) return c.forEach((x) => x.classList.remove("on")); const x = c[k ^= 1]; x.style.backgroundImage = `url("${n}")`; x.classList.add("on"); c[k ^ 1].classList.remove("on"); }; };
 
-  /* ---- categorías y tira de la portada ---- */
-  $$(".ca").forEach((ca) => {
+  /* ---- tira de la portada (las categorías van con fichas.js) ---- */
+  $$(".ca--t").forEach((ca) => {
     const ti = ca.querySelector(".ca__ti"), ms = $$(".ca__m", ca), ws = $$(".ca__w", ca), am = fondo(ca.querySelector(".es-am")); let cur = -2;
     const pon = (i, sinPalabra) => {
       if (i === cur) return; cur = i;

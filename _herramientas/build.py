@@ -283,7 +283,8 @@ def pagina(f):
     necesita = {"marca.js": 'class="ftr"' in s,
                 "portada.js": bool(re.search(r'class="intro-wrap', s)),
                 "galeria.js": bool(re.search(r'class="[^"]*\b(masonry|strip)\b', s)),
-                "regla.js": "data-rg=" in s}
+                "regla.js": "data-rg=" in s,
+                "fichas.js": bool(re.search(r'<main[^>]*class="[^"]*\bwk\b|<section class="ca ca--(?!t\b)', s))}
     for js, si in necesita.items():
         tag = f'<script src="/assets/{js}" defer></script>'
         s = re.sub(rf'<script src="/assets/{re.escape(js)}(\?v=\w+)?" defer></script>', "", s)
@@ -294,6 +295,8 @@ def pagina(f):
         s = s.replace("</head>", '<style data-src="/assets/visor.css"></style></head>', 1)
     if necesita["regla.js"] and 'data-src="/assets/regla.css"' not in s:
         s = s.replace("</head>", '<style data-src="/assets/regla.css"></style></head>', 1)
+    if necesita["fichas.js"] and 'data-src="/assets/fichas.css"' not in s:
+        s = s.replace("</head>", '<style data-src="/assets/fichas.css"></style></head>', 1)
     if f in FICHAS:
         s = fichas(s, f)
     if os.path.dirname(f) in PAGPAR:

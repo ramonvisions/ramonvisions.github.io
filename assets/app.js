@@ -14,12 +14,12 @@
     /* con el menú abierto, el tabulador da la vuelta: botón, páginas, logotipo y otra vez el botón */
     if (e.key === "Tab") { const l = [burger, ...$$(".hdr .nav a"), $(".hdr .logo")], i = l.indexOf(document.activeElement); e.preventDefault(); l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus(); }
   });
-  /* barra superior en ordenador: vuelve al subir, sin tener que llegar arriba del todo */
+  /* barra superior: vuelve al subir, sin tener que llegar arriba del todo (también en el móvil) */
   const raiz = document.documentElement, ancha = matchMedia("(min-width:810px) and (min-height:500.02px),(min-width:1000.02px)");
   let ya = scrollY, sube = 0, pend = false;
   const barra = () => {
     pend = false; const y = Math.max(0, scrollY), d = y - ya; ya = y;
-    if (y < 2 || !ancha.matches) { raiz.classList.remove("hd-fx", "hd-on", "hd-mv"); sube = 0; return; }
+    if (y < 2) { raiz.classList.remove("hd-fx", "hd-on", "hd-mv"); sube = 0; return; }
     const fija = raiz.classList.contains("hd-fx");
     if (!fija && y > 110) { raiz.classList.add("hd-fx"); requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add("hd-mv"))); }
     if (!d) return;

@@ -44,11 +44,11 @@ Contacto:
 
 Trabajos (`/works/`), desde el 30-12-2026:
 - Fichas agrupadas por tipo (Fotografía, Diseño gráfico, Audiovisual). Apagadas en gris; al pasar el ratón se encienden, se inclinan y el fondo toma su color. En táctil, siempre a color.
-- `assets/trabajos.css` y `assets/trabajos.js`. Cada proyecto es un `<article class="tr__p">` dentro del `.wk__c` de su tipo. La foto de la ficha es la `.a`. `data-g`: 0 deportiva, 1 eventos, 2 estudio, 3 diseño gráfico, 4 audiovisual.
+- `assets/fichas.css` y `assets/fichas.js` (también las categorías; `build.py` los pone solo donde hacen falta). Cada proyecto es un `<article class="tr__p">` dentro del `.wk__c` de su tipo. La foto de la ficha es la `.a`. `data-g`: 0 deportiva, 1 eventos, 2 estudio, 3 diseño gráfico, 4 audiovisual.
 - Añadir un proyecto es poner su `<article>`: las filas se reparten solas (CSS) y nunca queda un hueco. Lo hace el Panel.
 - El número de fotos (`data-cuenta`) lo pone `build.py` contando las del álbum.
 - El `<article>` conserva la palabra enorme (`.tr__w`) y las fotos `.b` y `.c`, ocultas: eran de la versión anterior (un proyecto por pantalla, al desplazarse) y las usa el Panel para las categorías.
-  Para volver a ella: `works/index.html`, `assets/trabajos.css` y `assets/trabajos.js` de la versión `a33aa8b`, con los proyectos que haya nuevos.
+  Para volver a ella: `works/index.html`, `assets/trabajos.css` y `assets/trabajos.js` de la versión `a33aa8b` (y quitar `fichas.js` de esa página), con los proyectos que haya nuevos.
 
 Sobre mí:
 - Arriba, tres fotos de Ramón (`.ft`: `ramon-calle`, `ramon-visor` y `ramon-rodaje`): una abierta y dos en franja. Se turnan solas; se abre la que se señala, y al tocar una o deslizar se queda fija. `--k` es la parte de la foto que se ve en la franja (para que salga la cara).
@@ -64,7 +64,7 @@ Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
 - La palabra enorme lleva `--k` = su ancho en letras (más alto = más pequeña).
 - Álbum: basta con añadir su `<figure>` dentro de `.masonry`. `build.py` reparte el mosaico (`g1`, `g2`, `g3` = foto grande), pone el número junto a la palabra
   y actualiza los contadores de Trabajos, las categorías y la portada. `--ar` en `<main>` es la proporción de las fotos.
-- Categoría: cada álbum es un `<a class="ca__m">` con 1 a 3 fotos (`.a` delante, `.b` y `.c` detrás) y su palabra es el `<p class="ca__w" data-w="N">` con el mismo orden.
+- Categoría: cada álbum es un `<a class="ca__m">` y se ve como una ficha, igual que en Trabajos (`fichas.css`). Lleva de 1 a 3 fotos (se ve la `.a`) y su palabra, `<p class="ca__w" data-w="N">`, que ya no se enseña ahí: las usan la tira de la portada y el Panel.
 - Los botones «Escríbeme» abren Contacto con la opción ya marcada: `/contacto#foto-deportiva` (el nombre de la opción en minúsculas, sin tildes y con guiones).
 - `surco/privacidad/index.html` es la política de privacidad de la app Surco. Es independiente, como Redes: lleva dentro su CSS y sus fuentes, y `build.py` no la toca. No está enlazada desde el resto de la web ni sale en Google (`noindex`): solo se llega con la dirección. Google Play y la app enlazan a esa dirección: no cambiarla.
 - `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca. Es la página de enlaces de la bio de Instagram (no la indexa Google y no lleva Analytics).
@@ -153,3 +153,5 @@ App para llevar la web sin tocar código: ver álbumes, crear álbumes y partido
 - Fechas de los álbumes: «11 de diciembre de 2026, Lugones», igual que en los partidos.
 - Herida Férrea usa el vídeo del canal de ramonvisions (`data-yt`).
 - Rayo Majadahonda fue un encargo del club: la página lo dice, porque el Aviso legal da por no oficial lo que no lo indique.
+- Barra superior: al subir un poco vuelve también en el móvil (`hd-fx` / `hd-on`, en `app.js` y `site.css`).
+- Portada: botón «Ver trabajos» (`.intro__ir`, en `portada.css`); se va en cuanto empieza la animación.

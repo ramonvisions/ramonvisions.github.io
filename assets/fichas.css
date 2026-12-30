@@ -1,0 +1,70 @@
+/* fichas de Trabajos y de las categorías: una por proyecto. Apagadas (gris); al pasar el ratón se encienden. En táctil, siempre a color.
+   En Trabajos cada ficha es un <article class="tr__p">; en las categorías, un <a class="ca__m">. Los escribe y mueve el Panel (panel.py),
+   con lo que usaban las versiones anteriores (palabra enorme, fotos .b y .c), que aquí no se enseña. build.py mete este archivo solo en esas páginas:
+   la tira de la portada (.ca--t) no lo lleva. Ver LEEME.md, «Trabajos». */
+
+/* ---- Trabajos: página ---- */
+.wk__fo{position:sticky;top:0;height:100lvh;margin-bottom:-100lvh;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 40%,#2b2f38 0,#1b1e25 42%,#0f1115 76%,#08090b 100%)}.wk__fo .es-am i.on{opacity:.75}
+.wk__ca{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:104px var(--la) 0}
+.wk .es-w{--fs:min(calc(var(--R)/5.6),30svh);justify-content:flex-start;margin-left:-.05em}
+.wk__le{margin:0 0 calc(min(calc(var(--R)/5.6),30svh)*.27);width:13em;font-size:clamp(17px,1.5vw,25px);line-height:1.25;letter-spacing:-.02em;font-weight:400;text-align:right;text-wrap:balance;color:var(--muted)}
+.wk__g{position:relative;z-index:1;padding:0 var(--la);margin-top:clamp(60px,6.6vw,116px)}.wk__ca+.wk__g{margin-top:clamp(10px,1.4vw,26px)}.wk__g:not(:has(article)){display:none}.wk__fin{position:relative;z-index:1;height:clamp(110px,13vw,210px);background:linear-gradient(rgba(8,9,11,0),#08090b)}
+.wk__h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px}.wk__h h2{font-size:clamp(28px,2.9vw,50px);line-height:1;letter-spacing:-.045em}
+.wk__l{display:flex;flex-wrap:wrap;gap:8px}.wk__l .chip.chip{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink);font-size:15px;transition:background .25s,color .25s}.wk__l .chip.chip:hover{background:var(--li);color:#131313}
+.wk__c{margin-top:clamp(18px,1.7vw,30px)}
+
+/* ---- categorías: el título enorme se queda quieto y las fichas le tapan el borde de abajo, como en los álbumes ---- */
+.ca{--tp:clamp(9px,1.7vw,30px);min-height:0;padding-bottom:0;overflow:visible}
+.ca .es-am{bottom:-60vh}.ca .es-am::after{height:75%}.ca+.es-tx{position:relative;z-index:1}
+.ca__w[data-w]{display:none}
+.ca__ti{margin-top:calc(-1*var(--tp));padding:0 var(--la);align-items:stretch;overflow:visible}
+.ca__m{display:block;width:auto}
+
+/* ---- la rejilla ---- */
+.wk__c,.ca__ti{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.15vw,20px)}
+/* ---- la ficha ---- */
+.tr__p,.ca__m{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#101216;box-shadow:0 0 0 1px rgba(255,255,255,.09);clip-path:inset(0 round 16px);transition:transform .45s cubic-bezier(.2,.8,.2,1),clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.tr__w,.tr__c,.tr__f .b,.tr__f .c,.ca__f .b,.ca__f .c{display:none}
+.tr__f,.ca__f{position:absolute;inset:0;width:auto;height:auto}
+.tr__f .a,.ca__f .a{width:100%;height:100%;object-fit:cover;object-position:50% 32%;border-radius:0;box-shadow:none;transition:filter .7s cubic-bezier(.2,.7,.2,1),opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+:is(.tr__p,.ca__m)::before,:is(.tr__p,.ca__m)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+:is(.tr__p,.ca__m)::before{background:linear-gradient(180deg,rgba(8,9,11,0) 36%,rgba(8,9,11,.5) 68%,rgba(8,9,11,.88) 100%)}
+:is(.tr__p,.ca__m)::after{opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.26),transparent 55%)}
+.tr__t,.ca__t{display:block;position:absolute;z-index:2;left:clamp(14px,1.5vw,26px);right:clamp(14px,1.5vw,26px);bottom:clamp(13px,1.35vw,23px);margin:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tr__t h3,.ca__t strong{display:block;margin:0;font:600 clamp(25px,2.25vw,40px)/1.02 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.045em;color:#f4f4f4;text-wrap:balance}
+.tr__n,.ca__t small{display:block;margin:7px 0 0;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.78)}
+/* el botón. En Trabajos es el enlace de toda la ficha; en las categorías la ficha ya es el enlace y solo se dibuja */
+.tr__p .btn.tr__b,.ca__f::after{position:absolute;z-index:3;right:clamp(12px,1.2vw,20px);top:clamp(12px,1.2vw,20px);margin:0;min-height:44px;padding:0 18px;overflow:visible;font-size:15px}
+.tr__p .btn.tr__b::before{content:"";position:absolute;inset:-100vmax}.tr__p .btn.tr__b::after{display:none}
+.ca__f::after{content:"Ver álbum";display:flex;align-items:center;border-radius:10px;background:#d2ff02;color:#131313;font-weight:500;letter-spacing:-.006em}
+[href$="/futbol"] .ca__f::after{content:"Ver partidos"}[href^="/diseno-grafico"] .ca__f::after{content:"Ver diseños"}[href$="/posters-deportivos"] .ca__f::after{content:"Ver pósters"}[href$="/rayo-majadahonda"] .ca__f::after{content:"Ver proyecto"}[href="/herida-ferrea"] .ca__f::after{content:"Ver reportaje"}
+@media(hover:hover) and (pointer:fine){
+.tr__f .a,.ca__f .a{filter:grayscale(1);opacity:.55}
+.tr__p .btn.tr__b,.ca__f::after{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),background .25s}
+:is(.tr__p:hover,.tr__p:has(:focus-visible),.ca__m:hover,.ca__m:focus-visible){z-index:2}
+:is(.tr__p:hover,.tr__p:has(:focus-visible),.ca__m:hover,.ca__m:focus-visible) .a{filter:none;opacity:1;transform:scale(1.06)}
+:is(.tr__p:hover,.tr__p:has(:focus-visible)) .btn.tr__b,:is(.ca__m:hover,.ca__m:focus-visible) .ca__f::after{opacity:1;transform:none}
+.tr__p:hover .tr__t,.ca__m:hover .ca__t{transform:translateY(-3px)}.luz::after{opacity:1}
+}
+.tr__p:has(:focus-visible),.ca__m:focus-visible{box-shadow:0 0 0 3px #fff;clip-path:none}
+@media(hover:none),(pointer:coarse){.tr__p .btn.tr__b{opacity:0}.ca__f::after{display:none}:is(.tr__p,.ca__m):active{transform:scale(.98)}}
+
+/* ---- las filas siempre se llenan, haya los proyectos que haya ---- */
+@media(min-width:810px){
+.tr__p,.ca__m{grid-column:span 2;aspect-ratio:6/5}:is(.tr__p,.ca__m):only-child{grid-column:1/-1;aspect-ratio:2.5}
+:is(.wk__c,.ca__ti)>:first-child:nth-last-child(3n+2),:is(.wk__c,.ca__ti)>:first-child:nth-last-child(3n+2)+*,
+:is(.wk__c,.ca__ti)>:first-child:nth-last-child(3n+4),:is(.wk__c,.ca__ti)>:first-child:nth-last-child(3n+4)+*,:is(.wk__c,.ca__ti)>:first-child:nth-last-child(3n+4)+*+*,:is(.wk__c,.ca__ti)>:first-child:nth-last-child(3n+4)+*+*+*{grid-column:span 3;aspect-ratio:8/5}
+}
+@media(max-width:809.98px){
+.wk__ca{display:block}.wk .es-w{--fs:calc(var(--R)/4.25)}.wk__le{margin:0;width:auto;text-align:left}.wk__ca+.wk__g{margin-top:40px}
+.wk__c,.ca__ti{grid-template-columns:repeat(2,minmax(0,1fr))}.ca__ti{margin-top:calc(-1*var(--tp));padding:0 var(--la)}
+.tr__p,.ca__m{aspect-ratio:4/5;border-radius:14px;clip-path:inset(0 round 14px)}
+.tr__t,.ca__t{left:12px;right:12px;bottom:12px}.tr__t h3,.ca__t strong{font-size:clamp(14px,4.6vw,30px)}.tr__n,.ca__t small{margin-top:5px;font-size:15px}
+/* a todo el ancho: la primera si son impares y, en las categorías, también las dos cuando solo hay dos */
+:is(.wk__c,.ca__ti)>:first-child:nth-last-child(odd),.ca__ti>:first-child:nth-last-child(2),.ca__ti>:first-child:nth-last-child(2)+*{grid-column:1/-1;aspect-ratio:4/3}
+:is(.wk__c,.ca__ti)>:first-child:nth-last-child(odd) :is(h3,strong),.ca__ti:has(>:first-child:nth-last-child(2)) strong{font-size:clamp(26px,7.4vw,46px)}
+:is(.wk__c,.ca__ti)>:first-child:nth-last-child(odd) :is(.tr__t,.ca__t),.ca__ti:has(>:first-child:nth-last-child(2)) .ca__t{left:16px;bottom:15px}
+}
+/* aparecen al bajar, de abajo arriba */
+:is(.tr__p,.ca__m).ini{clip-path:inset(100% 0 0 0 round 16px)}
+@media(prefers-reduced-motion:reduce){:is(.wk,.ca) *,:is(.tr__p,.ca__m),:is(.tr__p,.ca__m)::after,.ca__f::after{transition:none!important}:is(.tr__p,.ca__m):hover .a{transform:none}}
