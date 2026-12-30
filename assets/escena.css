@@ -59,7 +59,9 @@ html:not(.js) .ca__w:not(.on){display:none}
 .al .masonry{position:relative;z-index:1;max-width:none;padding:0 var(--la);margin-top:calc(min(calc(var(--R)/var(--k)),38svh)*var(--tq,-.39));grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.15vw,20px);grid-auto-flow:dense}
 .al .masonry figure{aspect-ratio:var(--ar,3/4)}.al .masonry figure.g1,.al .masonry figure.g2{grid-row:span 2;aspect-ratio:auto}.al .masonry .g1{grid-column:1/span 2}.al .masonry .g2{grid-column:3/span 2}.al .masonry .g3{grid-column:2/span 2;aspect-ratio:var(--ar,3/4)}
 .al .masonry img{aspect-ratio:auto;height:100%;border-radius:12px;background:#1c1d20}.al .masonry figure.rvf{border-radius:12px}.al .masonry img[data-en]{object-fit:contain;background:#1c1d20 var(--en) center/cover}
-.al .es-fin{position:relative;height:clamp(150px,18vw,260px);margin-top:clamp(-140px,-11vw,-94px);background:linear-gradient(rgba(8,9,11,0),#08090b)}@media(min-width:810px){.al--l>.es-w{padding-top:clamp(64px,8.4svh,90px)}}@media(min-width:810px) and (max-height:560px){.al--l>.es-w{padding-top:88px}}
+.al .es-fin{position:relative;height:clamp(150px,18vw,260px);margin-top:clamp(-140px,-11vw,-94px);background:linear-gradient(rgba(8,9,11,0),#08090b)}
+/* textos largos (.al--l): van en la fila de «Volver» y el título empieza debajo, así nunca se pisan */
+@media(min-width:810px){.al--l .al__ca{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.al--l .es-le{position:static;width:min(31em,58vw);max-width:none}.al--l>.es-w{padding-top:clamp(6px,1.4svh,16px)}}
 /* ---- fútbol: una ficha por partido (las escribe build.py desde _herramientas/partidos.json) ---- */
 .al:has(.pts)>.es-w{--fs:min(calc(var(--R)/var(--k)),25svh)}.pts{position:relative;z-index:1;margin:calc(min(calc(var(--R)/var(--k)),25svh)*-.3) var(--la) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.15vw,20px)}
 .pt{display:grid;grid-template-rows:auto 1fr;overflow:hidden;border-radius:16px;color:var(--ink);background:#121418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);-webkit-tap-highlight-color:transparent}
