@@ -364,11 +364,11 @@ html:has(body.nav-open){overflow:hidden}
 }
 /* Estelas en Flor, debajo de "Sobre mí" */
 .estelas{margin-top:clamp(24px,4vw,56px)}
-/* menú del móvil: palabras enormes, como los títulos del resto de la web */
-@media(max-width:809px),(max-height:500px) and (max-width:1000px){.nav-open .nav{gap:2px}.nav-open .nav a{font:600 clamp(40px,min(15.2vw,12.6svh),76px)/1.04 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em}
+/* menú del móvil (30-12-2026: más pequeño, a petición de Ramón) */
+@media(max-width:809px),(max-height:500px) and (max-width:1000px){.nav-open .nav{gap:0}.nav-open .nav a{font:600 clamp(32px,min(10.2vw,6svh),50px)/1.04 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em}
 /* aire a los lados para que la caja no recorte la última letra; el margen negativo deja el texto donde estaba */
 .hdr .nav .roll{padding-inline:.14em;margin-inline:-.14em}}
-@media(max-height:500px) and (min-width:560px) and (max-width:1000px){.nav{padding-block:76px 20px}.nav-open .nav{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:start;gap:10px 40px}.nav-open .nav a{font-size:clamp(34px,13svh,56px)}}
+@media(max-height:500px) and (min-width:560px) and (max-width:1000px){.nav{padding-block:76px 20px}.nav-open .nav{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:start;gap:4px 40px}.nav-open .nav a{font-size:clamp(28px,9svh,38px)}}
 /* ---- barra superior: los enlaces en una fila (en el móvil y el móvil tumbado, menú a pantalla completa) ---- */
 @media(min-width:810px) and (min-height:500.02px),(min-width:1000.02px){
 .hdr{align-items:center;padding-top:22px}
@@ -412,10 +412,10 @@ html:has(body.nav-open){overflow:hidden}
 .ftr .ftr__bot .chip{position:absolute;right:0;top:0;width:48px;height:48px;min-height:0;margin:0;padding:0;font-size:0;gap:0;justify-content:center;align-items:center;border-radius:12px}.ftr__bot .chip svg{width:18px;height:18px;margin:0}}
 /* menú del móvil: abajo, Hablemos y las redes */
 .nav__x{display:none}
-@media(max-width:809px),(max-height:500px) and (max-width:1000px){.nav-open .nav__x{display:grid;gap:10px;margin-top:auto;padding-top:26px}.nav__re{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.nav-open .nav .nav__x a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;border-radius:12px;font:500 16px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;opacity:1}.nav-open .nav .nav__re a{font-size:15px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}.nav-open .nav .nav__ha{background:#d2ff02;color:#131313;font-weight:600}.nav__x a::after{display:none!important}
+@media(max-width:809px),(max-height:500px) and (max-width:1000px){.nav-open .nav__x{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px}.nav__re{display:flex;gap:8px}
+.nav-open .nav .nav__x a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:10px;font:500 16px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;opacity:1}.nav-open .nav .nav__re a{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}.nav-open .nav .nav__ha{padding:0 20px;background:#d2ff02;color:#131313;font-weight:600}.nav__x a::after{display:none!important}
 .nav{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
-@media(max-height:500px) and (min-width:560px) and (max-width:1000px){.nav-open .nav__x{grid-column:1/-1;grid-template-columns:1fr 2fr;width:100%;padding-top:10px}}
+@media(max-height:500px) and (min-width:560px) and (max-width:1000px){.nav-open .nav__x{grid-column:1/-1;width:100%;padding-top:10px}}
 /* ---- marca viva: logo y mapa (marca.js) ---- */
 .mk-t{fill:none;stroke:#d2ff02;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}.mk-lo .mk-r{opacity:0}
 .mk-pa,.mk-ab,.mk-ir{transform-box:view-box}.mk-pa,.mk-ab{transform-origin:430px 176.6px}.mk-ir{transition:transform .42s cubic-bezier(.2,.9,.25,1)}
@@ -436,6 +436,6 @@ html:has(body.nav-open){overflow:hidden}
 .mk-ma.mk-va .mk-pi{animation:mkPi .62s linear 1.75s forwards}@keyframes mkPi{0%{opacity:0;transform:translateY(-70px);animation-timing-function:cubic-bezier(.5,0,.9,.5)}20%{opacity:1}48%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}70%{opacity:1;transform:translateY(-7px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{opacity:1;transform:none}}
 .mk-ma.mk-va .mk-on circle{animation:mkOn 2.6s cubic-bezier(.2,.6,.4,1) 2.05s infinite}.mk-ma.mk-va .mk-on circle+circle{animation-delay:3.35s}@keyframes mkOn{0%{opacity:.9;transform:scale(.3)}80%,100%{opacity:0;transform:scale(3.4)}}
 @media(min-width:810px) and (max-width:1099.98px){.ftr__bot{position:relative;padding-right:64px;min-height:48px;align-items:center}.ftr .ftr__bot .chip{position:absolute;right:0;top:0;width:48px;height:48px;min-height:0;margin:0;padding:0;font-size:0;gap:0;justify-content:center;border-radius:12px}.ftr__bot .chip svg{width:18px;height:18px;margin:0}}
-@media(max-width:809px) and (max-height:700px) and (orientation:portrait){.nav{padding-top:84px}.nav-open .nav>a{font-size:clamp(34px,min(15.2vw,10.4svh),76px)!important}.nav-open .nav__x{padding-top:14px}.nav-open .nav .nav__x a{min-height:46px}}
+@media(max-width:809px) and (max-height:700px) and (orientation:portrait){.nav{padding-top:84px}.nav-open .nav__x{padding-top:14px}}
 body.nav-open .ck{visibility:hidden}
 .ck.esp{visibility:hidden;animation:none}

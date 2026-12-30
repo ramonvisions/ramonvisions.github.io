@@ -54,9 +54,8 @@ Sobre mí:
 - Arriba, tres fotos de Ramón (`.ft`: `ramon-calle`, `ramon-visor` y `ramon-rodaje`): una abierta y dos en franja. Se turnan solas; se abre la que se señala, y al tocar una o deslizar se queda fija. `--k` es la parte de la foto que se ve en la franja (para que salga la cara).
 
 Mi equipo (resto de la página, sin el 3D):
-- `assets/mi-equipo.css` y `assets/mi-equipo.js`: portada y anillo de focales. Las fotos del anillo están en `data-fotos` de la sección `.fo`:
-  [focal real de la foto, nombre en `img/w/`, texto alternativo], de menor a mayor focal. Por encima de la última se recorta esa foto y la ficha lo dice:
-  cuando haya fotos hechas con el 70-200, añadirlas ahí (y cambiar el 135 de «Recorte de una a 135 mm» en el JS).
+- `assets/mi-equipo.css` y `assets/mi-equipo.js`: portada y Software (`.sof`): una ficha por programa en `mi-equipo/index.html`, con un dibujo propio en SVG de para qué lo usa (no los logos de las marcas).
+- El 30-12-2026 Ramón pidió quitar el anillo de focales («De 18 a 200 mm»), que estaba en ese sitio. Para recuperarlo: `mi-equipo/index.html`, `assets/mi-equipo.css` y `assets/mi-equipo.js` en el commit `5e70114`.
 
 Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
 - `assets/escena.css` y `assets/escena.js`: palabra enorme, fondo que toma el color de la foto, abanicos, mosaico y bloque verde de cierre.

@@ -1,4 +1,4 @@
-/* mi equipo: portada con palabra enorme y la cámara 3D debajo, en el mismo fondo; después, anillo de focales. El 3D va aparte (equipo-3d.css) */
+/* mi equipo: portada con palabra enorme y la cámara 3D debajo, en el mismo fondo; después, el software. El 3D va aparte (equipo-3d.css) */
 .me{--li:#d2ff02;--ink:#ededed;--muted:rgba(255,255,255,.68);--faint:rgba(255,255,255,.3);--la:max(var(--pad),calc((100vw - var(--w))/2 + var(--pad)));--R:calc(100vw - 2*var(--la));color:var(--ink);background:#08090b}
 .me__po{position:relative;padding:clamp(84px,11svh,124px) var(--la) 0;background:radial-gradient(ellipse 70% 90% at 50% 100%,#3a3f4a 0,#22262e 42%,#101216 78%,#08090b 100%)}
 .me__po::after{content:"";position:absolute;left:0;right:0;top:100%;height:90vh;background:radial-gradient(ellipse 70% 100% at 50% 0,#3a3f4a 0,#22262e 42%,#101216 78%,#08090b 100%);pointer-events:none}
@@ -10,39 +10,32 @@
 .me .e3{position:relative;z-index:1}.e3-on .me .e3{margin-top:calc(min(calc(var(--R)/4.75),40svh)*-.15 - 10vh)}.e3-on .me__po{z-index:2;background:none;pointer-events:none}.e3-on .me__po a{pointer-events:auto}.e3-on .me__po::after{content:none}
 
 body:has(.me) .ftr{margin-top:0}
-/* ---- anillo de focales ---- */
-.fo{position:relative;isolation:isolate;height:max(100svh,680px);overflow:hidden;--ph:min(50svh,34vw);--an:clamp(112px,15svh,150px);margin-top:clamp(20px,5vw,80px)}
-.fo__am{position:absolute;inset:-12%;background:center/cover;opacity:0;transition:opacity .9s}.fo__am.on{opacity:.85}.fo__am+.fo__am::after{content:none}.fo::before{content:"";position:absolute;inset:0 0 auto;height:min(46%,70svh);z-index:1;background:linear-gradient(#08090b,rgba(8,9,11,.86) 28%,rgba(8,9,11,.4) 64%,rgba(8,9,11,0));pointer-events:none}.fo>*:not(.fo__am){z-index:1}
-.fo__n{position:absolute;left:0;right:0;top:calc(100% - var(--an) - var(--ph) - 3.4vw - 26px);margin:0;transform:translateY(-50%);display:flex;justify-content:center;font:600 min(30vw,46svh)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.07em;color:#e4e4e4;font-variant-numeric:tabular-nums;pointer-events:none}
-.fo__n i{width:0;overflow:visible;white-space:nowrap;align-self:flex-start;margin-top:.9em;font-style:normal;font-size:.16em;letter-spacing:-.03em;color:var(--li);margin-left:.3em}
-.fo__f{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;position:absolute;left:50%;bottom:calc(var(--an) + 26px);height:var(--ph);aspect-ratio:3/4;transform:translateX(-50%);border-radius:14px;overflow:hidden;background:#1c1d20;box-shadow:0 30px 80px -20px rgba(0,0,0,.75)}
-.fo__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s}.fo__f img.on{opacity:1;z-index:1;will-change:transform}
-.fo__t{position:absolute;left:var(--la);bottom:calc(var(--an) + 26px);width:min(23vw,370px);z-index:2}
-.fo h2{font-size:clamp(30px,3.5vw,60px);line-height:1;letter-spacing:-.05em;text-wrap:balance}.fo__t p{margin:14px 0 0;font-size:clamp(16px,1.25vw,20px);line-height:1.38;font-weight:400;letter-spacing:-.012em;color:var(--muted);text-wrap:pretty}
-.me .btn{margin-top:20px;min-height:48px;padding:0 22px;border-radius:10px;background:var(--li);color:#131313;font-size:16px}.me .btn:hover{background:#e2ff52}
-.fo__d{position:absolute;right:var(--la);bottom:calc(var(--an) + 26px);width:clamp(250px,21vw,330px);margin:0;border-radius:18px;background:rgba(20,21,24,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);z-index:2;overflow:hidden}
-.fo__d svg{display:block;width:100%;height:auto}.fo__d path{fill:var(--li)}.fo__d circle{fill:#ededed}
-.fo__d>div{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;min-height:48px;padding:8px 18px;border-top:1px solid rgba(255,255,255,.13)}.fo__d dt{font-size:13px;color:var(--muted)}.fo__d dd{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.012em;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:6px}
-.fo__d dd span{color:rgba(255,255,255,.55);transition:color .3s}.fo__d dd .on{color:var(--li);font-weight:600}
-/* el anillo: números grabados y goma estriada, como en el objetivo */
-.fo__an{position:absolute;left:0;right:0;bottom:0;height:var(--an);background:linear-gradient(#000,#1d1e21 18%,#2a2c30 48%,#131417 82%,#000);box-shadow:0 -1px 0 rgba(255,255,255,.14);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;z-index:3}.fo__an:active{cursor:grabbing}
-.fo__an::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0,transparent 32% 68%,#000);opacity:.85;pointer-events:none}
-.fo__an::before{content:"";position:absolute;left:50%;top:0;width:3px;height:30%;margin-left:-1.5px;border-radius:0 0 3px 3px;background:var(--li);z-index:2}
-.fo__ti{position:absolute;left:50%;top:0;bottom:0;width:var(--wr);will-change:transform}.fo__ti::after{content:"";position:absolute;left:-60vw;right:-60vw;bottom:0;height:38%;background:repeating-linear-gradient(90deg,#050506 0 5px,#33353a 5px 8px,#17181b 8px 14px);opacity:.8}
-.fo__an{--wr:clamp(900px,115vw,2300px)}
-.fo__ti span{position:absolute;top:30%;transform:translateX(-50%);font:600 clamp(20px,1.9vw,30px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;color:#fff}.fo__ti i{position:absolute;top:0;width:1.5px;height:12%;background:rgba(255,255,255,.5)}.fo__ti .g{height:20%;background:#fff}
-.fo input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}.fo input:focus-visible+.fo__an{outline:2px solid #fff;outline-offset:-3px}
-@media(min-width:1100px) and (max-height:820px){.e3-on .me .e3{margin-top:calc(min(calc(var(--R)/4.75),40svh)*-.15 - 6vh)}.fo{--ph:min(44svh,34vw)}.fo__n{font-size:min(30vw,38svh)}.fo__d svg{display:none}.fo__d>div:first-of-type{border-top:0}}
+/* ---- software ---- */
+.sof{--fs:min(calc(var(--R)/4.5),40svh);position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,12svh,150px) var(--la) clamp(72px,11vw,150px)}
+.sof::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 72% 46% at 50% 42%,#2b303a 0,#191c22 46%,#0d0f12 76%,#08090b 100%);pointer-events:none}
+.sof__le{margin:0 0 clamp(6px,1vw,16px) calc(var(--fs)*.05);font-size:clamp(17px,1.35vw,22px);line-height:1.28;letter-spacing:-.018em;font-weight:400;color:var(--muted)}
+.me .sof h2{margin:0;font:600 var(--fs)/1 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.06em;color:#e4e4e4;text-align:center;white-space:nowrap}
+.sof__g{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,16px);margin-top:calc(var(--fs)*-.24)}
+.sof__c{display:flex;flex-direction:column;min-width:0;padding:clamp(16px,1.6vw,26px);border-radius:18px;background:#131417;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:background .4s,box-shadow .4s}
+.sof__c svg{display:block;width:100%;height:auto;margin:clamp(4px,1vw,16px) 0 clamp(26px,4vw,64px);overflow:visible}
+.sof__c p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.4;font-weight:400;letter-spacing:-.012em;color:var(--muted);text-wrap:pretty}.sof__c .sof__q{color:var(--li);line-height:1.2}
+.sof__c h3{margin:6px 0 10px;font-size:clamp(23px,2.1vw,36px);line-height:1.05;letter-spacing:-.045em;color:var(--ink)}
+.sof svg :not(.v){vector-effect:non-scaling-stroke}.sof .l,.sof .f{fill:none;stroke:rgba(255,255,255,.17)}.sof .d{stroke-dasharray:3 4}.sof .h{fill:rgba(255,255,255,.09)}.sof .b{fill:rgba(255,255,255,.13)}.sof .p{fill:var(--li)}
+.sof .v{fill:none;stroke:var(--li);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.sof .f{fill:#1e2025;stroke:rgba(255,255,255,.3)}.sof .t{fill:rgba(210,255,2,.16);stroke:var(--li);stroke-width:2.6;stroke-linejoin:round}.sof .c1{transform:translateY(-30px)}.sof .c3{transform:translateY(30px)}
+/* cada dibujo se traza al llegar a su ficha, y otra vez al pasar el ratón (mi-equipo.js) */
+.viva .v{stroke-dashoffset:1}.viva .p{opacity:0}.viva .c{transform:none}.viva .k{opacity:1;transform:translateX(-96px)}.viva .v.k{stroke-dashoffset:0}
+.viva .on .v{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1)}.viva .on .p{opacity:1;transition:opacity .4s .75s}.viva .on .c{transition:transform .9s cubic-bezier(.16,1,.3,1) .1s}.viva .on .c1{transform:translateY(-30px)}.viva .on .c3{transform:translateY(30px)}.viva .on .k{transform:none;transition:transform 1.5s cubic-bezier(.4,0,.2,1)}
+@media(hover:hover){.sof__c:hover{background:#1a1c20;box-shadow:inset 0 0 0 1px rgba(210,255,2,.45)}}
+@media(min-width:1100px) and (max-height:820px){.e3-on .me .e3{margin-top:calc(min(calc(var(--R)/4.75),40svh)*-.15 - 6vh)}}
 @media(max-width:1099.98px){
 .me__po{padding-top:94px}.me__ti{--fs:calc(var(--R)/4.4);width:auto}.me__le{position:fixed;left:var(--la);top:auto;bottom:26px;max-width:13em;font-size:clamp(22px,6vw,32px);line-height:1.14;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
 .e3-on .me .e3{margin-top:calc(var(--R)/4.4*-.15)}
-.fo::after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(rgba(8,9,11,0),#08090b);pointer-events:none}
-.fo{height:auto;padding:70px var(--la) 24px;display:flex;flex-direction:column;--ph:min(42svh,96vw);--an:112px}
-.fo__t{position:static;width:auto;max-width:560px}.fo__t .btn{display:none}.fo h2{font-size:clamp(40px,11vw,64px)}
-.fo__n{position:relative;top:auto;transform:none;margin-top:10px;font-size:min(40vw,300px);line-height:.86}
-.fo__f{position:relative;left:auto;bottom:auto;transform:none;margin:-9vw auto 0;box-shadow:none}
-.fo__an{position:relative;order:1;width:auto;margin:18px calc(var(--la)*-1) 0;flex:none}
-.fo__d{position:relative;right:auto;bottom:auto;order:2;width:100%;max-width:560px;margin:18px auto 0}.fo__d svg{display:none}.fo__d>div:first-of-type{border-top:0}
+.sof{--fs:calc(var(--R)/4.3);padding-top:70px}
 }
-@media(prefers-reduced-motion:reduce){.me h1 b{animation:none}.fo *{transition:none!important}}
+@media(max-width:899.98px){.sof__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:809.98px){.sof__c{padding:14px 14px 18px;border-radius:14px}.sof__c svg{margin:2px 0 24px}.sof__c h3{margin:5px 0 8px;font-size:clamp(17px,5.05vw,30px)}}
+@media(max-width:559.98px){.sof .v{stroke-width:4}}
+@media(max-width:339.98px){.sof__g{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.me h1 b{animation:none}.sof *{transition:none!important}}
 @media(max-width:1099.98px) and (orientation:landscape) and (max-height:560px){.me__le{display:none}}
