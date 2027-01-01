@@ -106,6 +106,7 @@ const IC = {
   formatos: '<rect x="3.500" y="4" width="9.500" height="7" rx="1.500"/><rect x="3.500" y="14" width="7" height="6.500" rx="1.500"/><rect x="16" y="8" width="5" height="12.500" rx="1.500"/>',
   mas: '<path d="M12 5.500v13M5.500 12h13"/>', menos: '<path d="M5.500 12h13"/>', si: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', abre: '<path d="m6 9.500 6 6 6-6"/>',
   copiar: '<rect x="8" y="8" width="12.500" height="12.500" rx="2.500"/><path d="M16 8V6a2.500 2.500 0 0 0-2.500-2.500H6A2.500 2.500 0 0 0 3.500 6v7.500A2.500 2.500 0 0 0 6 16h2"/>',
+  compartir: '<circle cx="17.500" cy="5.500" r="2.700"/><circle cx="6.500" cy="12" r="2.700"/><circle cx="17.500" cy="18.500" r="2.700"/><path d="m8.900 10.600 6.200-3.700M8.900 13.400l6.200 3.700"/>',
   enviar: '<path d="M21 3 10.500 13.500M21 3l-6.500 18-4-7.500L3 9.500z"/>', pdf: '<path d="M6 3h8l5 5v13H6zM14 3v5h5M12.500 11.500v6M10 15l2.500 2.500L15 15"/>',
 };
 const ico = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n] || IC.imagen}</svg>`;
@@ -293,7 +294,7 @@ function hoja() {
     const ahora = [t.tUnico, t.tMes]; $$("[data-t]", H).forEach((b) => sube(b, antes[b.dataset.t], ahora[b.dataset.t])); antes = ahora;
   }
   $("#tras").innerHTML = !t.L.length ? "" : `<div class="tras__o">${inter("habitual", P.habitual, "Cliente habitual", `−${G.clienteHabitual} % en lo que no lleve ya descuento`)}${inter("iva", P.iva, "Añadir IVA", `${G.iva} % sobre el total`)}</div>
-<div class="tras__b"><button class="b b--li" type="button" data-h="copia">${ico("copiar")}Copiar presupuesto</button><a class="b" data-h="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(texto(true))}">${ico("enviar")}WhatsApp</a><button class="b" type="button" data-h="pdf">${ico("pdf")}PDF</button><button class="b" type="button" data-h="vacia">Vaciar</button></div>`;
+<div class="tras__b">${G.whatsapp ? `<a class="b b--li" data-h="ramon" target="_blank" rel="noopener noreferrer" href="${esc(enlace(1))}">${ico("enviar")}Enviar a Ramón</a>` : ""}<a class="b" data-h="comparte" target="_blank" rel="noopener noreferrer" href="${esc(enlace())}">${ico("compartir")}Compartir</a><button class="b" type="button" data-h="copia">${ico("copiar")}Copiar</button><button class="b" type="button" data-h="pdf">${ico("pdf")}PDF</button><button class="b" type="button" data-h="vacia">Vaciar</button></div>`;
   $(".barra span").textContent = resumen(); barra();
 }
 /* el total sube o baja hasta la cifra nueva */
@@ -313,7 +314,9 @@ function texto(wa) {
   L.push("", ...letra(t), "", G.web, G.correo);
   return L.join("\n").replace(/\u00a0/g, " ");
 }
-$("#hoja").addEventListener("input", (e) => { if (e.target.id === "cliente") { P.cliente = e.target.value; guarda(); const w = $('[data-h="wa"]'); if (w) w.href = "https://wa.me/?text=" + encodeURIComponent(texto(true)); } });
+/* «Enviar a Ramón» abre su WhatsApp con el presupuesto escrito; «Compartir» deja elegir a quién mandarlo */
+const enlace = (ramon) => `https://wa.me/${ramon ? G.whatsapp : ""}?text=` + encodeURIComponent(ramon ? `Hola, Ramón. Me interesa este presupuesto.\n\n${texto(true)}\n\nDía y lugar: ` : texto(true));
+$("#hoja").addEventListener("input", (e) => { if (e.target.id === "cliente") { P.cliente = e.target.value; guarda(); $$('#tras a[data-h]').forEach((a) => a.href = enlace(a.dataset.h === "ramon")); } });
 $("#hoja").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.q) { const i = +b.dataset.q; P.lineas.splice(i, 1); if (edita === i) edita = -1; else if (edita > i) edita--; guarda(); pinta(); hoja(); di("Quitado. " + (P.lineas.length ? resumen() : "El presupuesto está vacío")); }
@@ -323,12 +326,14 @@ $("#tras").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-h],[data-sw]"); if (!b) return;
   if (b.dataset.sw) { const k = b.dataset.sw; P[k] = !P[k]; guarda(); hoja(); $(`#tras [data-sw="${k}"]`).focus({ preventScroll: true }); return; }
   const h = b.dataset.h;
+  /* en el móvil sale el menú de compartir del teléfono (para elegir entre WhatsApp y WhatsApp Business); si no lo hay, WhatsApp */
+  if (h === "comparte" && navigator.share && matchMedia("(pointer:coarse)").matches) { e.preventDefault(); try { await navigator.share({ text: texto(true) }); } catch (x) { if (x.name !== "AbortError") location.href = b.href; } return; }
   if (h === "pdf") { const a = document.title; document.title = "Presupuesto ramonvisions" + (P.cliente.trim() ? " " + P.cliente.trim().replace(/[^\p{L}\d ._-]/gu, "") : ""); print(); document.title = a; }
   if (h === "vacia") { if (b.dataset.seguro) { P = { lineas: [], cliente: "", habitual: false, iva: P.iva }; edita = -1; guarda(); pinta(); hoja(); di("Presupuesto vacío"); } else { b.dataset.seguro = 1; b.textContent = "¿Seguro?"; setTimeout(() => { if (b.isConnected) { delete b.dataset.seguro; b.textContent = "Vaciar"; } }, 3000); } }
   if (h === "copia") {
     let ok = true; const x = texto();
     try { await navigator.clipboard.writeText(x); } catch { const a = Object.assign(document.createElement("textarea"), { value: x }); a.style.position = "fixed"; document.body.append(a); a.select(); ok = document.execCommand("copy"); a.remove(); }
-    b.innerHTML = ico(ok ? "si" : "copiar") + (ok ? "Copiado" : "No se ha podido copiar"); di(ok ? "Presupuesto copiado" : "No se ha podido copiar"); setTimeout(() => { if (b.isConnected) b.innerHTML = ico("copiar") + "Copiar presupuesto"; }, 1800);
+    b.innerHTML = ico(ok ? "si" : "copiar") + (ok ? "Copiado" : "No se pudo"); di(ok ? "Presupuesto copiado" : "No se ha podido copiar"); setTimeout(() => { if (b.isConnected) b.innerHTML = ico("copiar") + "Copiar"; }, 1800);
   }
 });
 

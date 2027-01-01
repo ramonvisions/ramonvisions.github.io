@@ -76,6 +76,7 @@ Servicios y presupuestos (`/presupuestos/`, 1-1-2027):
 - Si `tarifas.js` queda mal escrito, la página dice la línea. También avisa de packs más caros que por separado, extras que no existen y `id` repetidos.
 - La cantidad coge sola el pack que mejor sale (`coste()` en `presupuestos.js`). Orden del cálculo: trabajo y extras, urgencia, descuento por meses, desplazamiento, cliente habitual, IVA.
 - El presupuesto en curso se guarda en el navegador (`localStorage`, clave `rv-presupuesto`): no sale del dispositivo. Sin Analytics.
+- «Enviar a Ramón» abre su WhatsApp con el presupuesto escrito (número en `general.whatsapp` de `tarifas.js`; si se borra, el botón no sale). «Compartir» deja elegir a quién mandarlo: en el móvil abre el menú de compartir y en el ordenador, WhatsApp.
 - Si se cambia `presupuestos.css` o `presupuestos.js`, subir el número de `?v=` en `presupuestos/index.html`. Con `tarifas.js` no hace falta.
 - Es un archivo público, como toda la web: nada de costes ni márgenes ahí.
 

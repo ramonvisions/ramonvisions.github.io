@@ -26,6 +26,7 @@ window.TARIFAS = {
     validez: 30,                 // días que vale un presupuesto
     iva: 21,                     // % que suma el botón «Añadir IVA»
     correo: "ramonvisions@gmail.com",
+    whatsapp: "34637016483",     // adonde llega «Enviar a Ramón»: con 34 delante, sin espacios ni +
     web: "ramonvisions.github.io",
     salida: "Langreo",           // desde dónde se cuentan los kilómetros
     km: { incluidos: 25, precio: 0.35 },   // km de ida sin coste y precio de cada km de más
