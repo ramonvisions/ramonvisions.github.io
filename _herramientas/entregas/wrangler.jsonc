@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "entregas",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "r2_buckets": [{ "binding": "FOTOS", "bucket_name": "ramonvisions-entregas" }],
+  // Cada hora borra lo que ha caducado.
+  "triggers": { "crons": ["17 * * * *"] },
+  // Tope de espacio: por debajo de los 10 GB gratis de Cloudflare, para que nunca cobre.
+  "vars": { "TOPE_GB": "9.5" },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "entregas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Entregas de fotos de ramonvisions: sube, comparte el enlace y caduca solo",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test pruebas/*.test.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.45.0" },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_PASSWORD": { "description": "La contraseña con la que entrarás tú a subir fotos. Usa una larga (12 caracteres o más) que no uses en otro sitio." },
+      "FOTOS": { "description": "El almacén donde se guardan las fotos hasta que caducan." }
+    }
+  }
+}
