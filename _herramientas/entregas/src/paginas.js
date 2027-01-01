@@ -19,12 +19,12 @@ export const paginaFalta = () => hoja({
   cuerpo: `<canvas class="topo" data-semilla="falta"></canvas><main class="caja"><div class="logo">${LOGO}</div><h1>Falta la contraseña</h1><p>En Cloudflare, abre este Worker, entra en Settings, Variables and Secrets, y añade un secreto llamado <b>ADMIN_PASSWORD</b> con la contraseña que quieras usar.</p></main>`,
 });
 
-export const paginaAcceso = () => hoja({
-  titulo: "Entregas de ramonvisions", clase: "solo", js: "/acceso.js",
+export const paginaAcceso = (error = "") => hoja({
+  titulo: "Entregas de ramonvisions", clase: "solo", js: "/comun.js",
   cuerpo: `<canvas class="topo" data-semilla="acceso"></canvas><main class="caja"><div class="logo">${LOGO}</div>
-<form id="acceso"><input type="text" name="usuario" value="ramonvisions" autocomplete="username" hidden>
-<label for="clave">Contraseña</label><div class="junto"><input id="clave" type="password" autocomplete="current-password" required><button class="b b--li">Entrar</button></div>
-<p class="error" role="alert" hidden></p></form></main>`,
+<form id="acceso" method="post" action="/api/entrar"><input type="text" name="usuario" value="ramonvisions" autocomplete="username" hidden>
+<label for="clave">Contraseña</label><div class="junto"><input id="clave" name="clave" type="password" autocomplete="current-password" required autofocus><button class="b b--li">Entrar</button></div>
+${error ? `<p class="error" role="alert">${esc(error)}</p>` : ""}</form></main>`,
 });
 
 export const paginaPanel = () => hoja({

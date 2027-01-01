@@ -14,6 +14,7 @@ before(async () => {
 after(() => mf.dispose());
 const pide = (r, o = {}) => mf.dispatchFetch(U + r, { redirect: "manual", ...o, headers: { Origin: U, ...(cookie ? { Cookie: cookie } : {}), ...o.headers } });
 const fuera = (r, o = {}) => mf.dispatchFetch(U + r, o);
+const entrar = (clave) => pide("/api/entrar", { method: "POST", body: new URLSearchParams({ clave }) });
 const claves = async () => (await cubo.list()).objects.map((o) => o.key).sort();
 
 async function subir(titulo = "Partido", nombre = "a.jpg", tipo = "image/jpeg") {
@@ -35,9 +36,11 @@ test("sin contraseña no se entra, ni desde otra web", async () => {
   assert.equal((await pide("/api/entregas")).status, 401);
   assert.equal((await pide("/api/entregas", { method: "POST", body: "{}" })).status, 401);
   assert.equal((await pide("/api/entregas", { headers: { Cookie: `sesion=${Date.now() + 1e9}.${"0".repeat(64)}` } })).status, 401);
-  const r = await pide("/api/entrar", { method: "POST", body: JSON.stringify({ clave: CLAVE }) });
-  assert.equal(r.status, 200); cookie = r.headers.get("Set-Cookie").split(";")[0];
+  const r = await entrar(CLAVE);
+  assert.equal(r.status, 303); assert.match(r.headers.get("Set-Cookie"), /SameSite=Lax/); cookie = r.headers.get("Set-Cookie").split(";")[0];
   assert.equal((await pide("/api/entregas")).status, 200);
+  assert.match(await (await pide("/?dentro")).text(), /id="nueva"/);
+  assert.match(await (await fuera("/?dentro")).text(), /Permite las cookies/, "si el navegador no guarda la sesión, lo dice");
   assert.equal((await pide("/api/entregas", { method: "POST", body: "{}", headers: { Origin: "https://otra.web" } })).status, 403);
 });
 
@@ -97,7 +100,6 @@ test("un archivo que no es foto ni vídeo nunca se abre como página", async () 
 });
 
 test("ocho contraseñas mal y toca esperar", async () => {
-  const prueba = (clave) => pide("/api/entrar", { method: "POST", body: JSON.stringify({ clave }) });
-  for (let i = 0; i < 8; i++) assert.equal((await prueba("mal" + i)).status, 401);
-  assert.equal((await prueba(CLAVE)).status, 429);
+  for (let i = 0; i < 8; i++) assert.equal((await entrar("mal" + i)).status, 401);
+  assert.equal((await entrar(CLAVE)).status, 429);
 });

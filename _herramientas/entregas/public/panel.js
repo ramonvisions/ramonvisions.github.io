@@ -1,6 +1,7 @@
 import { $, avisar, copiar, caduca, ojo, apertura, peso, plural } from "./comun.js";
 import { planear, trozo, nombresUnicos, MAX_ARCHIVO } from "./zip.js";
 
+if (location.search) history.replaceState(null, "", "/");
 const sec = $("#nueva"), err = $("#datos .error"), TROZO = 16 * 1024 * 1024;
 const paso = (p) => { sec.dataset.paso = p; };
 let fotos = [], espacio = { usado: 0, tope: 9.5e9 }, corte = null;

@@ -43,13 +43,14 @@ async function atender(req, env, ctx) {
   if (ruta.startsWith("/e/")) return publico(req, env, ctx, url);
 
   if (!env.ADMIN_PASSWORD) return html(paginaFalta(), 503);
-  if (ruta === "/" && (met === "GET" || met === "HEAD")) return html((await conSesion(req, env)) ? paginaPanel() : paginaAcceso());
+  if (ruta === "/" && (met === "GET" || met === "HEAD")) return html((await conSesion(req, env)) ? paginaPanel() : paginaAcceso(url.searchParams.has("dentro") ? "La contraseña es correcta, pero el navegador no ha guardado la sesión. Permite las cookies de esta página y vuelve a entrar." : ""));
 
+  if (ruta === "/api/entrar" && met === "GET") return new Response(null, { status: 303, headers: { Location: "/" } });
   if (ruta.startsWith("/api/")) {
     if (met !== "GET" && req.headers.get("Origin") !== url.origin) throw new Fallo(403, "Petición de otro sitio.");
     if (ruta === "/api/entrar" && met === "POST") return entrar(req, env);
     if (!(await conSesion(req, env))) throw new Fallo(401, "La sesión ha caducado. Vuelve a entrar.");
-    if (ruta === "/api/salir" && met === "POST") return json({ ok: true }, 200, { "Set-Cookie": "sesion=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict" });
+    if (ruta === "/api/salir" && met === "POST") return json({ ok: true }, 200, { "Set-Cookie": "sesion=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" });
     return panel(req, env, ruta.slice(5).split("/"), url);
   }
   return html(paginaCaducada(), 404);
@@ -78,15 +79,17 @@ async function entrar(req, env) {
   const clave = "a/" + (await firma(env, "ip" + (req.headers.get("CF-Connecting-IP") || "local"))).slice(0, 32);
   const previo = await env.FOTOS.head(clave);
   const n = previo && Date.now() - previo.uploaded.getTime() < CASTIGO ? +(previo.customMetadata?.n || 0) : 0;
-  if (n >= INTENTOS) throw new Fallo(429, "Demasiados intentos. Espera 15 minutos.");
-  const { clave: dada } = await req.json().catch(() => ({}));
+  if (n >= INTENTOS) return html(paginaAcceso("Demasiados intentos. Espera 15 minutos."), 429);
+  const dada = (await req.formData().catch(() => null))?.get("clave");
   if (typeof dada !== "string" || !(await iguales(env, dada, env.ADMIN_PASSWORD))) {
     await env.FOTOS.put(clave, "", { customMetadata: { n: String(n + 1) } });
-    throw new Fallo(401, "Esa no es la contraseña.");
+    return html(paginaAcceso("Esa no es la contraseña."), 401);
   }
   if (previo) await env.FOTOS.delete(clave);
   const fin = String(Date.now() + SESION);
-  return json({ ok: true }, 200, { "Set-Cookie": `sesion=${fin}.${await firma(env, fin)}; Path=/; Max-Age=${SESION / 1000}; HttpOnly; Secure; SameSite=Strict` });
+  // Formulario normal, sin JavaScript. La cookie es Lax y no Strict: con Strict, si llegas
+  // desde un enlace de otra app, hay navegadores que no la mandan al recargar y no te dejan entrar.
+  return new Response(null, { status: 303, headers: { Location: "/?dentro", "Cache-Control": "no-store", "Set-Cookie": `sesion=${fin}.${await firma(env, fin)}; Path=/; Max-Age=${SESION / 1000}; HttpOnly; Secure; SameSite=Lax` } });
 }
 
 /* ---------- panel (solo con sesión) ---------- */
