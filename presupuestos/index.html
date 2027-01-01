@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090b">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>ramonvisions — Servicios y presupuestos</title>
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="presupuestos.css?v=1">
+<script>addEventListener("error",function(e){if(/tarifas\.js/.test(e.filename||""))window.FALLO={linea:e.lineno,texto:e.message}},true)</script>
+<script src="tarifas.js" defer></script>
+<script src="presupuestos.js?v=1" defer></script>
+</head>
+<body>
+<a class="salta" href="#calculadora">Ir a la calculadora</a>
+<header class="cab">
+  <div class="ac" aria-hidden="true"><i></i><i></i></div>
+  <canvas class="topo" aria-hidden="true"></canvas>
+  <a class="logo" href="/" aria-label="ramonvisions, ir a la web" translate="no"><img src="/assets/logo-blanco-720.webp" alt="" width="180" height="55"></a>
+  <h1>Servicios y presupuestos</h1>
+  <div class="cab__p">
+    <p>Todo lo que hago y lo que cuesta. Consulta una tarifa o prepara un presupuesto y mándalo.</p>
+    <label class="busca"><span class="oculto">Buscar un servicio</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input type="search" id="busca" placeholder="Partido, story, cartel…" autocomplete="off" enterkeyhint="search"></label>
+  </div>
+</header>
+<nav class="nav" aria-label="Apartados"></nav>
+<main id="main">
+  <div id="aviso-datos"></div>
+  <div id="fichas"></div>
+  <p class="nada" hidden></p>
+  <section class="calc" id="calculadora" aria-labelledby="t-calc">
+    <div class="calc__t"><h2 id="t-calc">Calculadora.</h2><p>Elige el trabajo, añádelo y repite si hay más de uno. El presupuesto se guarda solo en este dispositivo.</p></div>
+    <div class="calc__c">
+      <form class="mesa" id="mesa" novalidate></form>
+      <div class="hoja-c">
+        <article class="hoja" id="hoja" aria-label="Presupuesto"></article>
+        <div class="tras" id="tras"></div>
+      </div>
+    </div>
+  </section>
+  <section class="cond" id="condiciones" aria-labelledby="t-cond">
+    <div class="sec__t"><h2 id="t-cond">Condiciones.</h2><p>Lo que vale para todos los trabajos, y el motivo de cada valor.</p></div>
+    <dl id="lista-cond"></dl>
+  </section>
+</main>
+<footer class="pie"><p id="revisado"></p><a href="/">Ir a la web</a></footer>
+<a class="barra" href="#calculadora" hidden><span></span><b>Ver presupuesto</b></a>
+<div class="oculto" id="voz" role="status" aria-live="polite"></div>
+<noscript><p class="nada">Esta página necesita JavaScript para mostrar las tarifas.</p></noscript>
+</body>
+</html>

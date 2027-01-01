@@ -70,6 +70,15 @@ Estilo común (portada, categorías, álbumes, Herida Férrea, legales y 404):
 - `redes/index.html` es independiente: lleva su propio CSS y `build.py` no la toca. Es la página de enlaces de la bio de Instagram (no la indexa Google y no lleva Analytics).
   Solo el logo y cinco botones. El efecto es el ojo del logo: se abre en grande, pasa a su sitio, parpadea, mira alrededor y sigue al dedo o al ratón. El logo va en dos imágenes sin el ojo (`assets/logo-ramon.webp` y `assets/logo-visi-ns.webp`) y el ojo está dibujado en SVG dentro de la página. Por el fondo se mueven despacio dos manchas suaves del color de acento (`.ac`). Con «reducir movimiento» todo se queda quieto.
 
+Servicios y presupuestos (`/presupuestos/`, 1-1-2027):
+- Independiente, como Redes: `build.py` no la toca, no está enlazada desde ninguna página, no sale en el sitemap y lleva `noindex`. No añadirla a `robots.txt`: ahí quedaría anunciada.
+- **Precios, servicios, packs, extras y condiciones: solo en `presupuestos/tarifas.js`.** Las fichas, la calculadora y la hoja del cliente salen de ahí. Las instrucciones están al principio del archivo.
+- Si `tarifas.js` queda mal escrito, la página dice la línea. También avisa de packs más caros que por separado, extras que no existen y `id` repetidos.
+- La cantidad coge sola el pack que mejor sale (`coste()` en `presupuestos.js`). Orden del cálculo: trabajo y extras, urgencia, descuento por meses, desplazamiento, cliente habitual, IVA.
+- El presupuesto en curso se guarda en el navegador (`localStorage`, clave `rv-presupuesto`): no sale del dispositivo. Sin Analytics.
+- Si se cambia `presupuestos.css` o `presupuestos.js`, subir el número de `?v=` en `presupuestos/index.html`. Con `tarifas.js` no hace falta.
+- Es un archivo público, como toda la web: nada de costes ni márgenes ahí.
+
 Aspecto general:
 - La web es siempre oscura (`--bg:#08090b` en `site.css`), también con el dispositivo en modo claro.
 - El menú de móvil sale también con el móvil tumbado. Las reglas de «móvil tumbado» están en `trabajos.css`, `sobre-mi.css` y `contacto.css`.

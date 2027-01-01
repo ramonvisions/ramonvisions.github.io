@@ -1,6 +1,6 @@
 """Construye la web a partir de las páginas HTML ya existentes (no hace falta nada más que Python 3).
 
-Qué hace en cada página (salvo /redes/, que es independiente):
+Qué hace en cada página (salvo /redes/ y /presupuestos/, que son independientes):
   1. Pone la cabecera de _partials/cabecera.html y el pie de _partials/pie.html,
      marcando en el menú la sección actual (ACTUAL, abajo).
   2. Carga assets/portada.js y assets/galeria.js solo en las páginas que los usan, y mete
@@ -26,7 +26,7 @@ os.chdir(ROOT)
 # página -> enlace del menú que se marca como actual
 ACTUAL = {"index.html": "/", "works/index.html": "/works", "sobre-mi/index.html": "/sobre-mi",
           "mi-equipo/index.html": "/mi-equipo", "contacto/index.html": "/contacto"}
-EXCLUIR = {"redes/index.html", "surco/privacidad/index.html"}
+EXCLUIR = {"redes/index.html", "presupuestos/index.html", "surco/privacidad/index.html"}
 
 # álbumes en el orden de Trabajos: página, nombre (con | si va en dos líneas en el móvil), foto, --k (ancho del nombre en em), servicio de Contacto
 ALBUMES = json.load(open("_herramientas/albumes.json"))
